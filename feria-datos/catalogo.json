@@ -1,0 +1,439 @@
+{
+ "fecha": "2026-12-05",
+ "productos": [
+  {
+   "id": "portallaves-puerta",
+   "hoja": "portallaves friends",
+   "nombre": "Portallaves puerta morada",
+   "categoria": "Casa",
+   "hay": null,
+   "precio": 250,
+   "bajoPedido": false,
+   "foto": "puerta.webp",
+   "notas": "Con ganchos para 5 llaves"
+  },
+  {
+   "id": "sueter",
+   "hoja": "sueter navideno personalizado",
+   "nombre": "Suéter navideño con nombre",
+   "categoria": "Navidad",
+   "hay": null,
+   "precio": 30,
+   "bajoPedido": false,
+   "foto": "sueter.webp",
+   "notas": "Adorno con el nombre que quieras",
+   "enlace": "disenar/?producto=sueter"
+  },
+  {
+   "id": "huesito",
+   "hoja": "huesito navideno personalizado",
+   "nombre": "Huesito navideño con nombre",
+   "categoria": "Navidad",
+   "hay": null,
+   "precio": 40,
+   "bajoPedido": false,
+   "foto": "huesito.webp",
+   "notas": "Para el árbol de tu perrito"
+  },
+  {
+   "id": "nacimiento",
+   "hoja": "mini nacimiento 4 pzs",
+   "nombre": "Mini nacimiento",
+   "categoria": "Navidad",
+   "hay": null,
+   "precio": 40,
+   "bajoPedido": false,
+   "foto": "nacimiento.webp",
+   "notas": "4 piezas"
+  },
+  {
+   "id": "renos",
+   "hoja": "set renos navidenos",
+   "nombre": "Set de renos navideños",
+   "categoria": "Navidad",
+   "hay": null,
+   "precio": 220,
+   "bajoPedido": false,
+   "foto": "renos.webp",
+   "notas": "3 renos con gorro y bufanda"
+  },
+  {
+   "id": "sacapuntas",
+   "hoja": "sacapuntas gigante",
+   "nombre": "Sacapuntas gigante (portalápices)",
+   "categoria": "Escuela",
+   "hay": null,
+   "precio": 170,
+   "bajoPedido": false,
+   "foto": "sacapuntas.webp"
+  },
+  {
+   "id": "giant-beads",
+   "hoja": "giant beads",
+   "nombre": "Cuentas gigantes con letra",
+   "categoria": "Llaveros",
+   "hay": null,
+   "precio": 120,
+   "bajoPedido": false,
+   "foto": "giant-beads.webp"
+  },
+  {
+   "id": "clicker-corazon",
+   "hoja": "clicker snap heart",
+   "nombre": "Clicker corazón",
+   "categoria": "Clickers",
+   "hay": null,
+   "precio": 15,
+   "bajoPedido": false,
+   "foto": "clicker-corazon.webp"
+  },
+  {
+   "id": "clicker-gato-bota",
+   "hoja": "clicker bota gato navideno",
+   "nombre": "Clicker gatito navideño · bota",
+   "categoria": "Navidad",
+   "hay": null,
+   "precio": 25,
+   "bajoPedido": false,
+   "foto": "gato-bota.webp"
+  },
+  {
+   "id": "letra-gato",
+   "hoja": "letra para clicker gato navideno",
+   "nombre": "Letra para clicker gatito",
+   "categoria": "Navidad",
+   "hay": null,
+   "precio": 10,
+   "bajoPedido": false,
+   "foto": "gato-letra.webp",
+   "notas": "Agrégale la inicial"
+  },
+  {
+   "id": "clicker-gato-regalo",
+   "hoja": "clicker regalo gato navideno",
+   "nombre": "Clicker gatito navideño · regalo",
+   "categoria": "Navidad",
+   "hay": null,
+   "precio": 25,
+   "bajoPedido": false,
+   "foto": "gato-regalo.webp"
+  },
+  {
+   "id": "arbol-gato",
+   "hoja": "arbol gato navideno",
+   "nombre": "Árbol de gatitos navideño",
+   "categoria": "Navidad",
+   "hay": null,
+   "precio": 40,
+   "bajoPedido": false,
+   "foto": "gato-arbol.webp"
+  },
+  {
+   "id": "abrelatas-verde",
+   "hoja": "abrelatas grinch",
+   "nombre": "Abrelatas navideño verde",
+   "categoria": "Navidad",
+   "hay": null,
+   "precio": 25,
+   "bajoPedido": false
+  },
+  {
+   "id": "separador-buho",
+   "hoja": "separador de libros hedwig",
+   "nombre": "Separador búho blanco",
+   "categoria": "Escuela",
+   "hay": null,
+   "precio": 50,
+   "bajoPedido": false
+  },
+  {
+   "id": "separador-elfo",
+   "hoja": "separador de libros dobby",
+   "nombre": "Separador elfo",
+   "categoria": "Escuela",
+   "hay": null,
+   "precio": 40,
+   "bajoPedido": false
+  },
+  {
+   "id": "separador-sombrero",
+   "hoja": "separador de libros sombrero seleccionador",
+   "nombre": "Separador sombrero mágico",
+   "categoria": "Escuela",
+   "hay": null,
+   "precio": 40,
+   "bajoPedido": false
+  },
+  {
+   "id": "abrelatas-flor",
+   "hoja": "abrelatas flor",
+   "nombre": "Abrelatas flor",
+   "categoria": "Llaveros",
+   "hay": null,
+   "precio": 25,
+   "bajoPedido": false,
+   "foto": "abrelatas-flor.webp",
+   "notas": "Llavero que abre latas"
+  },
+  {
+   "id": "portalatas",
+   "hoja": "portalatas",
+   "nombre": "Portalatas termo",
+   "categoria": "Casa",
+   "hay": null,
+   "precio": 170,
+   "bajoPedido": false,
+   "foto": "portalatas.webp"
+  },
+  {
+   "id": "mascota-virtual",
+   "hoja": "tamagotchi",
+   "nombre": "Llavero mascota virtual",
+   "categoria": "Llaveros",
+   "hay": null,
+   "precio": 50,
+   "bajoPedido": false,
+   "foto": "mascota.webp",
+   "notas": "Decorativo"
+  },
+  {
+   "id": "cordon",
+   "hoja": "cordon con llavero",
+   "nombre": "Cordón con llavero",
+   "categoria": "Llaveros",
+   "hay": null,
+   "precio": 20,
+   "bajoPedido": false,
+   "foto": "llavero-cordon.webp",
+   "notas": "Arma el tuyo con letras y charms",
+   "enlace": "disenar/?producto=llavero"
+  },
+  {
+   "id": "charm",
+   "hoja": "charm",
+   "nombre": "Charm para llavero",
+   "categoria": "Llaveros",
+   "hay": null,
+   "precio": 10,
+   "bajoPedido": false,
+   "foto": "llavero-cordon.webp",
+   "notas": "Estrella, corazón, copo y más",
+   "enlace": "disenar/?producto=llavero"
+  },
+  {
+   "id": "letra",
+   "hoja": "letra",
+   "nombre": "Letra para llavero",
+   "categoria": "Llaveros",
+   "hay": null,
+   "precio": 10,
+   "bajoPedido": false,
+   "foto": "llavero-cordon.webp",
+   "notas": "Letra de dos capas",
+   "enlace": "disenar/?producto=llavero"
+  },
+  {
+   "id": "portalapices-sueter",
+   "hoja": "portalapices sueter navideno",
+   "nombre": "Portalápices suéter navideño",
+   "categoria": "Navidad",
+   "hay": null,
+   "precio": 100,
+   "bajoPedido": false,
+   "foto": "portalapices.webp"
+  },
+  {
+   "id": "bandeja-santa",
+   "hoja": "bandeja cinturon de santa",
+   "nombre": "Bandeja cinturón de Santa",
+   "categoria": "Navidad",
+   "hay": null,
+   "precio": 120,
+   "bajoPedido": false,
+   "foto": "bandeja.webp",
+   "notas": "Para dulces"
+  },
+  {
+   "id": "clicker-futbol",
+   "hoja": "clicker futbol",
+   "nombre": "Clicker balón de fútbol",
+   "categoria": "Clickers",
+   "hay": null,
+   "precio": 20,
+   "bajoPedido": false,
+   "foto": "clicker-futbol.webp"
+  },
+  {
+   "id": "portaligas",
+   "hoja": "portaligas deporte",
+   "nombre": "Portaligas deportivo",
+   "categoria": "Casa",
+   "hay": null,
+   "precio": 30,
+   "bajoPedido": false,
+   "foto": "portaligas.webp",
+   "notas": "Fútbol, básquet o vóley"
+  },
+  {
+   "id": "portaligas-nombre",
+   "hoja": "personalizado extra portaligas",
+   "nombre": "Nombre extra para portaligas",
+   "categoria": "Casa",
+   "hay": null,
+   "precio": 10,
+   "bajoPedido": false,
+   "foto": "portaligas.webp",
+   "notas": "Personalízalo"
+  },
+  {
+   "id": "llavero-tv",
+   "hoja": "llavero tv retro",
+   "nombre": "Llavero tele retro con foto",
+   "categoria": "Llaveros",
+   "hay": null,
+   "precio": 40,
+   "bajoPedido": false,
+   "foto": "tv-retro.webp",
+   "notas": "Con tu foto"
+  },
+  {
+   "id": "llavero-termo",
+   "hoja": "llavero owala mini",
+   "nombre": "Llavero mini termo",
+   "categoria": "Llaveros",
+   "hay": null,
+   "precio": 40,
+   "bajoPedido": false
+  },
+  {
+   "id": "estuchera-marcatextos",
+   "hoja": "estuchera stabilo",
+   "nombre": "Estuchera marcatextos gigante",
+   "categoria": "Escuela",
+   "hay": null,
+   "precio": 100,
+   "bajoPedido": false
+  },
+  {
+   "id": "separador-clip",
+   "hoja": "separador de libro clip gigante",
+   "nombre": "Separador clip gigante",
+   "categoria": "Escuela",
+   "hay": null,
+   "precio": 20,
+   "bajoPedido": false,
+   "foto": "separador-clip.webp"
+  },
+  {
+   "id": "separador-cierre",
+   "hoja": "separador de libro cierre",
+   "nombre": "Separador cierre",
+   "categoria": "Escuela",
+   "hay": null,
+   "precio": 20,
+   "bajoPedido": false,
+   "foto": "separador-cierre.webp"
+  },
+  {
+   "id": "fidget-cierre",
+   "hoja": "fidget cierre gigante",
+   "nombre": "Cierre gigante antiestrés",
+   "categoria": "Juegos",
+   "hay": null,
+   "precio": 50,
+   "bajoPedido": false,
+   "foto": "fidget-cierre.webp"
+  },
+  {
+   "id": "cajita-bloque",
+   "hoja": "cajita lego",
+   "nombre": "Cajita bloque de construcción",
+   "categoria": "Casa",
+   "hay": null,
+   "precio": 30,
+   "bajoPedido": false,
+   "foto": "cajita-bloque.webp"
+  },
+  {
+   "id": "slinky-santa",
+   "hoja": "slinky gorro santa",
+   "nombre": "Resorte gorro de Santa",
+   "categoria": "Navidad",
+   "hay": null,
+   "precio": 45,
+   "bajoPedido": false,
+   "foto": "slinky.webp"
+  },
+  {
+   "id": "varita-pulpo",
+   "hoja": "varita pulpo",
+   "nombre": "Varita pulpo giratoria",
+   "categoria": "Juegos",
+   "hay": null,
+   "precio": 40,
+   "bajoPedido": false,
+   "foto": "varita-pulpo.webp"
+  },
+  {
+   "id": "mini-maleta",
+   "hoja": "mini maleta",
+   "nombre": "Llavero mini maleta",
+   "categoria": "Llaveros",
+   "hay": null,
+   "precio": 45,
+   "bajoPedido": false,
+   "foto": "maletita.webp"
+  },
+  {
+   "id": "alcancia-casete",
+   "hoja": "alcancia casette retro",
+   "nombre": "Alcancía casete retro",
+   "categoria": "Casa",
+   "hay": null,
+   "precio": 250,
+   "bajoPedido": false,
+   "foto": "alcancia-casete.webp"
+  },
+  {
+   "id": "pluma-lapiz",
+   "hoja": "pluma lapiz",
+   "nombre": "Pluma lápiz gigante",
+   "categoria": "Escuela",
+   "hay": null,
+   "precio": 35,
+   "bajoPedido": false,
+   "foto": "pluma-lapiz.webp"
+  },
+  {
+   "id": "portacepillo-bloque",
+   "hoja": "portacepillo lego",
+   "nombre": "Portacepillos bloque",
+   "categoria": "Casa",
+   "hay": null,
+   "precio": 150,
+   "bajoPedido": false,
+   "foto": "portacepillo-bloque.webp"
+  },
+  {
+   "id": "portacepillo-gatito",
+   "hoja": "portacepillo gatito",
+   "nombre": "Portacepillos gatito",
+   "categoria": "Casa",
+   "hay": null,
+   "precio": 130,
+   "bajoPedido": false,
+   "foto": "portacepillo-gatito.webp"
+  },
+  {
+   "id": "fichas-conchita",
+   "hoja": "fichas de juego para loteria 10 pzs",
+   "nombre": "Fichas conchita para lotería",
+   "categoria": "Juegos",
+   "hay": null,
+   "precio": 40,
+   "bajoPedido": false,
+   "foto": "fichas-conchita.webp",
+   "notas": "10 piezas"
+  }
+ ]
+}

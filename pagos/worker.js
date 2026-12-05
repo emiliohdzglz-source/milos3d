@@ -10,6 +10,7 @@
  *   GH_TOKEN           — Token de GitHub que publica en el sitio (2 pasos)
  *   TOTP_<NOMBRE>      — Semilla base32 de cada persona (TOTP_ALE, TOTP_EMILIOPAPA…)
  *   TALLER_CLAVE       — Clave compartida entre el panel y el puente de casa
+ *   FERIA_CLAVE        — Llave de las pantallas de la feria (solo ellas mandan cobros a la terminal)
  *
  * Variables (en wrangler.toml):
  *   ORIGENES           — dominios permitidos, separados por coma
@@ -29,6 +30,7 @@
  *   POST /taller/reportar       el puente dice cómo le fue y cómo va la máquina
  *   GET  /taller/trabajos       el panel consulta la cola y el estado de las máquinas
  *   GET  /ventas                lo que se vendió solo desde la tienda
+ *   /feria/…                    cobros de la feria (terminal Point y QR), con la llave FERIA_CLAVE
  *
  * Sólo las personas de la constante ADMINS (más abajo) pueden recibir el token.
  * Esa lista se cambia editando este archivo y volviendo a publicar el Worker.
@@ -52,7 +54,7 @@ function cors(request, env) {
   return {
     "Access-Control-Allow-Origin": ok ? origen : permitidos[0],
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Allow-Headers": "Content-Type, X-Feria-Clave",
     "Access-Control-Max-Age": "86400",
     "Vary": "Origin"
   };
@@ -237,6 +239,15 @@ async function webhook(request, env) {
   const tipo = body?.type || body?.topic || url.searchParams.get("type") || url.searchParams.get("topic");
   const pagoId = body?.data?.id || url.searchParams.get("data.id") || url.searchParams.get("id");
 
+  if (tipo === "order" && pagoId) {                    // cobros de la terminal de la feria
+    if (!await firmaValida(request, env, String(pagoId).toLowerCase())) return new Response("firma inválida", { status: 401 });
+    if (env.MP_ACCESS_TOKEN) {
+      const ro = await fetch(`${MP}/v1/orders/${encodeURIComponent(pagoId)}`, { headers: { "Authorization": `Bearer ${env.MP_ACCESS_TOKEN}` } });
+      const o = ro.ok ? await ro.json() : null;
+      if (o?.external_reference?.startsWith("feria-")) await guardarFeria(env, o.external_reference, { estado: estadoOrden(o), actualizado: new Date().toISOString() });
+    }
+    return new Response("ok", { status: 200 });
+  }
   if (tipo !== "payment" || !pagoId) return new Response("ok", { status: 200 });
   if (!await firmaValida(request, env, pagoId)) {
     console.warn("Webhook con firma inválida");
@@ -250,6 +261,10 @@ async function webhook(request, env) {
   if (!r.ok) return new Response("ok", { status: 200 });
   const p = await r.json();
 
+  if (String(p?.external_reference || "").startsWith("feria-")) {   // QR de la feria
+    await guardarFeria(env, p.external_reference, { estado: p.status === "approved" ? "pagado" : p.status, operacion: String(p.id), actualizado: new Date().toISOString() });
+    return new Response("ok", { status: 200 });
+  }
   const folio = p?.metadata?.folio || String(p?.external_reference || "").split("-")[1];
   if (folio) {
     await guardar(env, folio, {
@@ -544,6 +559,181 @@ async function tallerTrabajos(url, env) {
   return json({ trabajos, maquinas });
 }
 
+/* ==========================================================
+   FERIA (milos3d.com/feria): cobrar sin filas
+   - La pantalla del kiosco manda el monto DIRECTO a la terminal Point (Orders API, modo PDV):
+     el cliente solo acerca su tarjeta y la pantalla se libera sola al aprobarse.
+   - O el cliente paga con su celular escaneando un QR (liga de Checkout Pro).
+   - Solo las pantallas con la llave del kiosco (secreto FERIA_CLAVE, se teclea una vez en
+     el menú del equipo) pueden mandar cobros: nadie de fuera puede poner montos en la terminal.
+   Terminal por omisión: variable MP_TERMINAL (wrangler.toml) o la que elija cada pantalla.
+   ========================================================== */
+const MAX_FERIA = 20000;
+
+function feriaOk(request, env) {
+  const k = request.headers.get("X-Feria-Clave") || "";
+  return !!env.FERIA_CLAVE && igualesEnTiempoFijo(k, env.FERIA_CLAVE);
+}
+const mpH = (env, extra) => ({ "Authorization": `Bearer ${env.MP_ACCESS_TOKEN}`, "Content-Type": "application/json", ...(extra || {}) });
+const folioFeria = f => String(f || "").replace(/[^A-Za-z0-9-]/g, "").slice(0, 20);
+const refFeria = folio => `feria-${folio}-${crypto.randomUUID().slice(0, 8)}`;
+
+async function guardarFeria(env, ref, datos) {
+  if (!env.PAGOS) return;
+  try {
+    const previo = JSON.parse((await env.PAGOS.get(`feria:${ref}`)) || "{}");
+    await env.PAGOS.put(`feria:${ref}`, JSON.stringify({ ...previo, ...datos }), { expirationTtl: 60 * 60 * 24 * 120 });
+  } catch (e) { console.error("KV feria", e); }
+}
+
+function leerCobroFeria(b) {
+  const folio = folioFeria(b?.folio);
+  const total = Math.round((Number(b?.total) || 0) * 100) / 100;
+  const titulo = String(b?.titulo || "Pedido feria").slice(0, 100);
+  const errores = [];
+  if (!folio) errores.push("falta el folio");
+  if (!(total > 0) || total > MAX_FERIA) errores.push("monto inválido");
+  return { folio, total, titulo, errores };
+}
+
+async function feriaTerminal(request, env) {
+  const b = await request.json().catch(() => ({}));
+  const c = leerCobroFeria(b);
+  if (c.errores.length) return json({ error: c.errores.join(", ") }, 400);
+  const terminal = String(b?.terminal || env.MP_TERMINAL || "").trim();
+  if (!/^[A-Za-z0-9_]{6,80}$/.test(terminal)) return json({ error: "Esta pantalla no tiene terminal elegida." }, 400);
+  const ref = refFeria(c.folio);
+  const r = await fetch(`${MP}/v1/orders`, {
+    method: "POST",
+    headers: mpH(env, { "X-Idempotency-Key": crypto.randomUUID() }),
+    body: JSON.stringify({
+      type: "point", external_reference: ref, expiration_time: "PT10M",
+      description: `MILO'S 3D feria ${c.folio}`.slice(0, 150),
+      transactions: { payments: [{ amount: c.total.toFixed(2) }] },
+      config: { point: { terminal_id: terminal, print_on_terminal: "no_ticket" } }
+    })
+  });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok || !d.id) {
+    console.error("MP order", r.status, JSON.stringify(d).slice(0, 400));
+    const ocupada = /already|queued|busy|pending/i.test(JSON.stringify(d));
+    return json({ error: ocupada ? "La terminal tiene otro cobro pendiente. Cancélalo en la terminal e intenta de nuevo." : "La terminal no recibió el cobro. Revisa que esté encendida, con internet y en modo PDV." }, 502);
+  }
+  await guardarFeria(env, ref, { tipo: "terminal", folio: c.folio, total: c.total, titulo: c.titulo, orden: d.id, terminal, estado: "esperando", creado: new Date().toISOString() });
+  return json({ orden: d.id, ref });
+}
+
+function estadoOrden(o) {
+  const s = o?.status, det = o?.status_detail;
+  if (s === "processed" && (det === "accredited" || !det)) return "pagado";
+  if (s === "canceled") return "cancelado";
+  if (s === "expired") return "expirado";
+  if (s === "failed" || s === "refunded") return "fallido";
+  if (s === "action_required") return "revisar";
+  return "esperando";                       // created | at_terminal
+}
+
+async function feriaTerminalEstado(url, env) {
+  const orden = String(url.searchParams.get("orden") || "");
+  if (!/^ORD[A-Za-z0-9]{6,60}$/.test(orden)) return json({ error: "orden inválida" }, 400);
+  const r = await fetch(`${MP}/v1/orders/${orden}`, { headers: mpH(env) });
+  const o = await r.json().catch(() => ({}));
+  if (!r.ok) return json({ estado: "esperando", nota: "sin respuesta de Mercado Pago" });
+  const estado = estadoOrden(o);
+  const pago = o?.transactions?.payments?.[0] || {};
+  const salida = { estado, enTerminal: o.status === "at_terminal", metodo: pago?.payment_method?.type || null, operacion: String(pago?.reference_id || pago?.reference?.id || pago?.id || "") };
+  if (estado !== "esperando" && o.external_reference) await guardarFeria(env, o.external_reference, { estado, ...salida, actualizado: new Date().toISOString() });
+  return json(salida);
+}
+
+async function feriaTerminalCancelar(request, env) {
+  const b = await request.json().catch(() => ({}));
+  const orden = String(b?.orden || "");
+  if (!/^ORD[A-Za-z0-9]{6,60}$/.test(orden)) return json({ error: "orden inválida" }, 400);
+  const r = await fetch(`${MP}/v1/orders/${orden}/cancel`, {
+    method: "POST", headers: mpH(env, { "X-Idempotency-Key": crypto.randomUUID(), "x-allow-cancelable-status": "at_terminal" })
+  });
+  return json({ ok: r.ok || r.status === 202, status: r.status });
+}
+
+async function feriaQr(request, env) {
+  const b = await request.json().catch(() => ({}));
+  const c = leerCobroFeria(b);
+  if (c.errores.length) return json({ error: c.errores.join(", ") }, 400);
+  const sitio = (env.SITIO || "https://www.milos3d.com").replace(/\/+$/, "");
+  const ref = refFeria(c.folio);
+  const r = await fetch(`${MP}/checkout/preferences`, {
+    method: "POST", headers: mpH(env, { "X-Idempotency-Key": ref }),
+    body: JSON.stringify({
+      items: [{ title: `MILO'S 3D feria · ${c.titulo}`.slice(0, 120), quantity: 1, unit_price: c.total, currency_id: "MXN" }],
+      external_reference: ref, statement_descriptor: "MILOS3D", binary_mode: true,
+      back_urls: { success: `${sitio}/gracias.html?pago=exito&folio=${c.folio}`, pending: `${sitio}/gracias.html?pago=pendiente&folio=${c.folio}`, failure: `${sitio}/gracias.html?pago=error&folio=${c.folio}` },
+      auto_return: "approved",
+      notification_url: `${new URL(request.url).origin}/webhook`,
+      metadata: { feria: ref },
+      expires: true, expiration_date_to: new Date(Date.now() + 20 * 60000).toISOString()
+    })
+  });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok || !d.init_point) { console.error("MP pref feria", r.status, JSON.stringify(d).slice(0, 300)); return json({ error: "No se pudo crear el cobro con QR." }, 502); }
+  await guardarFeria(env, ref, { tipo: "qr", folio: c.folio, total: c.total, titulo: c.titulo, estado: "esperando", creado: new Date().toISOString() });
+  return json({ url: d.init_point, ref });
+}
+
+async function feriaQrEstado(url, env) {
+  const ref = String(url.searchParams.get("ref") || "");
+  if (!/^feria-[A-Za-z0-9-]{3,40}$/.test(ref)) return json({ error: "ref inválida" }, 400);
+  const r = await fetch(`${MP}/v1/payments/search?external_reference=${encodeURIComponent(ref)}&sort=date_created&criteria=desc`, { headers: mpH(env) });
+  const d = await r.json().catch(() => ({}));
+  const pagos = d?.results || [];
+  const ok = pagos.find(p => p.status === "approved");
+  const salida = ok ? { estado: "pagado", metodo: ok.payment_type_id, operacion: String(ok.id) }
+    : pagos.some(p => p.status === "rejected") ? { estado: "rechazado" } : { estado: "esperando" };
+  if (ok) await guardarFeria(env, ref, { ...salida, actualizado: new Date().toISOString() });
+  return json(salida);
+}
+
+async function feriaTerminales(env) {
+  const r = await fetch(`${MP}/terminals/v1/list?limit=50&offset=0`, { headers: mpH(env) });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) return json({ error: "Mercado Pago no dio la lista de terminales (¿ya está ligada a una sucursal y caja?)." }, 502);
+  return json({ terminales: (d?.data?.terminals || []).map(t => ({ id: t.id, modo: t.operating_mode, caja: t.external_pos_id || t.pos_id })), omision: env.MP_TERMINAL || null });
+}
+
+async function feriaTerminalModo(request, env) {
+  const b = await request.json().catch(() => ({}));
+  const id = String(b?.terminal || ""), modo = b?.modo === "STANDALONE" ? "STANDALONE" : "PDV";
+  if (!/^[A-Za-z0-9_]{6,80}$/.test(id)) return json({ error: "terminal inválida" }, 400);
+  const r = await fetch(`${MP}/terminals/v1/setup`, { method: "PATCH", headers: mpH(env), body: JSON.stringify({ terminals: [{ id, operating_mode: modo }] }) });
+  const d = await r.json().catch(() => ({}));
+  return json({ ok: r.ok, modo, detalle: r.ok ? "Reinicia la terminal para que tome el cambio." : JSON.stringify(d).slice(0, 200) }, r.ok ? 200 : 502);
+}
+
+async function feriaPagos(url, env) {
+  if (!env.PAGOS) return json({ pagos: [] });
+  const dia = String(url.searchParams.get("dia") || new Date().toISOString().slice(0, 10));
+  const lista = await env.PAGOS.list({ prefix: "feria:" });
+  const todos = (await Promise.all(lista.keys.map(k => env.PAGOS.get(k.name).then(v => { try { return { ref: k.name.slice(6), ...JSON.parse(v) }; } catch { return null; } }))))
+    .filter(x => x && String(x.creado || "").slice(0, 10) === dia);
+  return json({ pagos: todos.sort((a, b) => String(b.creado).localeCompare(String(a.creado))) });
+}
+
+async function feria(request, url, env) {
+  if (!env.MP_ACCESS_TOKEN) return json({ error: "Mercado Pago no está configurado." }, 503);
+  if (!feriaOk(request, env)) return json({ error: "Esta pantalla no tiene la llave del kiosco." }, 401);
+  const ruta = url.pathname.slice(7), m = request.method;
+  if (ruta === "terminal" && m === "POST") return feriaTerminal(request, env);
+  if (ruta === "terminal/estado" && m === "GET") return feriaTerminalEstado(url, env);
+  if (ruta === "terminal/cancelar" && m === "POST") return feriaTerminalCancelar(request, env);
+  if (ruta === "terminal/modo" && m === "POST") return feriaTerminalModo(request, env);
+  if (ruta === "terminales" && m === "GET") return feriaTerminales(env);
+  if (ruta === "qr" && m === "POST") return feriaQr(request, env);
+  if (ruta === "qr/estado" && m === "GET") return feriaQrEstado(url, env);
+  if (ruta === "pagos" && m === "GET") return feriaPagos(url, env);
+  if (ruta === "probar" && m === "GET") return json({ ok: true });
+  return json({ error: "no encontrado" }, 404);
+}
+
 /* ---------- Router ---------- */
 export default {
   async fetch(request, env) {
@@ -563,8 +753,14 @@ export default {
           historial: !!env.PAGOS,
           panel: !!env.GH_TOKEN,
           taller: !!(env.TALLER_CLAVE && env.PAGOS),
+          feria: !!env.FERIA_CLAVE, terminal: env.MP_TERMINAL || null,
           ...estado2FA(env)
         }, 200, cabeceras);
+      }
+
+      if (url.pathname.startsWith("/feria/")) {
+        const r = await feria(request, url, env);
+        return new Response(r.body, { status: r.status, headers: { ...Object.fromEntries(r.headers), ...cabeceras } });
       }
 
       if (url.pathname === "/ventas" && request.method === "GET") {

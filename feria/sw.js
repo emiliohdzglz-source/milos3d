@@ -2,7 +2,7 @@
    - Páginas: primero la red (para ver cambios), si no hay red, la copia guardada.
    - Archivos con huella (assets/), fotos, íconos, fuentes: de la copia, se guardan al primer uso.
    - Videos: se guardan COMPLETOS y se sirven por rangos (Safari y Chrome piden el video a pedazos). */
-const VERSION = 'feria-v9';
+const VERSION = 'feria-v10';
 const CASCARON = ['./', './armar/', './catalogo/', './disenar/', './manifest.webmanifest', './icons/icono-192.png', './img/logo.webp', './fx/pelicula.jpg'];
 
 self.addEventListener('install', e => {
@@ -46,7 +46,7 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const u = new URL(req.url);
-  if (u.origin !== location.origin || !u.pathname.startsWith('/feria/')) {
+  if (u.origin !== location.origin || !/^\/feria(-datos)?\//.test(u.pathname)) {
     // fuentes de Google: copia guardada
     if (/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)) {
       e.respondWith(caches.open(VERSION).then(async c => (await c.match(req)) || fetch(req).then(r => { c.put(req, r.clone()); return r; })));

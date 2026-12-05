@@ -1,0 +1,155 @@
+{
+ "fecha": "2026-12-05",
+ "colores": [
+  {
+   "nombre": "Rosa pastel",
+   "hex": "#f7a8c4"
+  },
+  {
+   "nombre": "Menta",
+   "hex": "#7fd8c8"
+  },
+  {
+   "nombre": "Baby blue",
+   "hex": "#a9d8ea"
+  },
+  {
+   "nombre": "Morado",
+   "hex": "#8e6bc8"
+  },
+  {
+   "nombre": "Turquesa",
+   "hex": "#19b5b0"
+  },
+  {
+   "nombre": "Azul rey",
+   "hex": "#1b4fd0"
+  },
+  {
+   "nombre": "Rojo",
+   "hex": "#d93025"
+  },
+  {
+   "nombre": "Verde",
+   "hex": "#3fa45b"
+  },
+  {
+   "nombre": "Rosa fosfo",
+   "hex": "#ff2d87"
+  },
+  {
+   "nombre": "Amarillo",
+   "hex": "#f2d33c"
+  },
+  {
+   "nombre": "Naranja",
+   "hex": "#ff8c42"
+  },
+  {
+   "nombre": "Blanco",
+   "hex": "#f7f7f2"
+  }
+ ],
+ "bases": {
+  "Rosa pastel": {
+   "Inicio": 17,
+   "Inicio sin llavero": 26,
+   "Medio": 20,
+   "Final": 12
+  },
+  "Menta": {
+   "Inicio": 0,
+   "Inicio sin llavero": 12,
+   "Medio": 0,
+   "Final": 0
+  },
+  "Baby blue": {
+   "Inicio": 24,
+   "Inicio sin llavero": 0,
+   "Medio": 24,
+   "Final": 9
+  },
+  "Morado": {
+   "Inicio": 10,
+   "Inicio sin llavero": 12,
+   "Medio": 3,
+   "Final": 1
+  },
+  "Turquesa": {
+   "Inicio": 10,
+   "Inicio sin llavero": 12,
+   "Medio": 0,
+   "Final": 9
+  },
+  "Azul rey": {
+   "Inicio": 8,
+   "Inicio sin llavero": 12,
+   "Medio": 2,
+   "Final": 4
+  },
+  "Rojo": {
+   "Inicio": 16,
+   "Inicio sin llavero": 12,
+   "Medio": 24,
+   "Final": 19
+  },
+  "Verde": {
+   "Inicio": 24,
+   "Inicio sin llavero": 0,
+   "Medio": 17,
+   "Final": 9
+  },
+  "Rosa fosfo": {
+   "Inicio": 11,
+   "Inicio sin llavero": 27,
+   "Medio": 0,
+   "Final": 5
+  },
+  "Amarillo": {
+   "Inicio": 14,
+   "Inicio sin llavero": 14,
+   "Medio": 22,
+   "Final": 9
+  },
+  "Naranja": {
+   "Inicio": 8,
+   "Inicio sin llavero": 13,
+   "Medio": 17,
+   "Final": 0
+  },
+  "Blanco": {
+   "Inicio": 20,
+   "Inicio sin llavero": 0,
+   "Medio": 22,
+   "Final": 10
+  }
+ },
+ "letras": {
+  "ninas": {
+   "A": 9,
+   "E": 18,
+   "G": 12,
+   "I": 10,
+   "J": 12,
+   "K": 10,
+   "N": 9,
+   "O": 12,
+   "R": 10,
+   "S": 8,
+   "T": 8,
+   "U": 14,
+   "X": 5,
+   "Y": 12
+  },
+  "ninos": {
+   "A": 0,
+   "I": 6,
+   "J": 12,
+   "L": 7,
+   "O": 10,
+   "R": 11,
+   "S": 14,
+   "T": 12
+  }
+ }
+}
