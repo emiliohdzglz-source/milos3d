@@ -433,6 +433,49 @@ Bambu, PLA Basic, Yellow, 0.4"></textarea>
       </div>
     </section>
 
+    <!-- ---------- FERIA (milos3d.com/feria) · lo maneja feria.js ---------- -->
+    <section class="view" id="view-feria" hidden>
+      <div class="view-head">
+        <h2 class="view-title">🎄 Feria</h2>
+        <button class="btn btn-mini btn-ghost" id="fer-traer">🔄 Traer lo último</button>
+      </div>
+      <p class="hint" style="margin-bottom:12px">Precios, existencias y fotos de lo que se ve en
+        <b>milos3d.com/feria</b>. Lo que cambies aquí se guarda en este celular hasta que toques
+        <b>Publicar en la feria</b>.</p>
+      <div class="totals" id="fer-totales"></div>
+      <div class="fer-aviso" id="fer-aviso" hidden></div>
+      <button class="btn btn-primary btn-block" id="fer-publicar" disabled>✅ Todo está publicado</button>
+
+      <div class="card" style="margin-top:14px">
+        <h3 class="card-title">📗 Subir los Excel</h3>
+        <label class="btn btn-ghost btn-block">📗 Subir Excel de precios
+          <input type="file" id="fer-xls-precios" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+        </label>
+        <label class="btn btn-ghost btn-block">🔘 Subir Excel de clickers
+          <input type="file" id="fer-xls-clickers" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+        </label>
+        <p class="hint"><b>Lista de precios Milos.xlsx</b> e <b>inventario clickers.xlsx</b>, desde Archivos,
+          iCloud, WhatsApp o la compu. Antes de cambiar nada te enseña qué va a cambiar.</p>
+      </div>
+
+      <input type="search" id="fer-busca" placeholder="🔎 Buscar producto…" autocomplete="off">
+      <div class="seg" id="fer-filtro" style="margin-top:12px">
+        <button class="seg-btn active" data-f="todos">Todos</button>
+        <button class="seg-btn" data-f="sinfoto">Falta foto</button>
+        <button class="seg-btn" data-f="ocultos">Ocultos</button>
+        <button class="seg-btn" data-f="cambios">Sin publicar</button>
+      </div>
+      <button class="btn btn-ghost btn-block" id="fer-agregar" style="margin:0 0 14px">➕ Agregar producto</button>
+      <div id="fer-list" class="list"></div>
+
+      <div class="card" style="margin-top:14px">
+        <h3 class="card-title">🔘 Clickers</h3>
+        <div id="fer-clickers"></div>
+      </div>
+
+      <button class="btn btn-primary btn-block" id="fer-publicar2" disabled>✅ Todo está publicado</button>
+    </section>
+
     <!-- ---------- AJUSTES ---------- -->
     <section class="view" id="view-ajustes" hidden>
       <h2 class="view-title">Ajustes</h2>
@@ -679,6 +722,7 @@ Bambu, PLA Basic, Yellow, 0.4"></textarea>
     <button class="tab" data-view="catalogo"><span>📦</span>Catálogo</button>
     <button class="tab" data-view="cotiza"><span>🧾</span>Cotizar</button>
     <button class="tab" data-view="pedidos"><span>🛠️</span>Pedidos</button>
+    <button class="tab" data-view="feria"><span>🎄</span>Feria</button>
     <button class="tab" data-view="ajustes"><span>⚙️</span>Ajustes</button>
   </nav>
 </div>
@@ -699,5 +743,7 @@ Bambu, PLA Basic, Yellow, 0.4"></textarea>
 
 <script src="seguridad.js"></script>
 <script src="admin.js"></script>
+<script src="xlsx.js"></script>
+<script src="feria.js"></script>
 </body>
 </html>

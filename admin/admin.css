@@ -554,3 +554,39 @@ textarea { resize: vertical; line-height: 1.45; }
 }
 .aviso-respaldo p { margin: 0 0 10px; font-size: 14px; line-height: 1.45; color: #ffd98a; }
 .aviso-respaldo b { color: #ffc45c; }
+
+/* ---------- 🎄 Feria ---------- */
+.fer-card {
+  background: linear-gradient(180deg, var(--panel), var(--panel-2));
+  border: 1px solid var(--border); border-radius: var(--radius); padding: 12px;
+}
+.fer-card.fer-apagado { opacity: .6; }
+.fer-top { display: flex; gap: 12px; align-items: center; }
+.fer-top .item-img { width: 72px; height: 72px; }
+.fer-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+.badge.fer-falta { background: rgba(255,95,109,.16); color: var(--bad); }
+.badge.fer-oculto { background: rgba(159,176,208,.16); color: var(--dim); }
+.fer-campos { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; margin-top: 12px; }
+.fer-campos label { margin-bottom: 4px; }
+.fer-campos input { font-size: 20px; font-weight: 700; padding: 12px; }
+.fer-campos input:disabled { opacity: .45; }
+.fer-nose { grid-column: 1 / -1; margin: 4px 0 2px; font-size: 16px; color: var(--text); min-height: 40px; }
+.fer-nose input { width: 24px; height: 24px; margin: 0; }
+#view-feria .check input[type="checkbox"] { width: 24px; height: 24px; flex: none; margin: 0; padding: 0; -webkit-appearance: checkbox; appearance: auto; accent-color: var(--cyan); }
+.fer-acciones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.fer-acciones .btn { min-height: 48px; padding: 10px 8px; font-size: 15px; }
+.btn.fer-on { border-color: rgba(255,176,32,.5); color: var(--warn); background: rgba(255,176,32,.10); }
+.fer-card .det label { margin-top: 10px; }
+.fer-previa { width: 100%; max-width: 420px; aspect-ratio: 1; object-fit: cover; border-radius: 14px; display: block; margin: 0 auto; background: rgba(255,255,255,.04); }
+.fer-h4 { font-family: var(--font-body); font-size: 16px; color: var(--cyan); margin: 16px 0 8px; }
+.fer-rev { margin-bottom: 8px; align-items: flex-start; }
+.fer-rev .grow { white-space: normal; }
+.fer-rev small { color: var(--dim); font-size: 14px; }
+.fer-hex { width: 40px; height: 40px; padding: 0; margin: 0; border-radius: 50%; flex: none; cursor: pointer; overflow: hidden; }
+.fer-hex::-webkit-color-swatch-wrapper { padding: 0; }
+.fer-hex::-webkit-color-swatch { border: none; border-radius: 50%; }
+#fer-clickers .mini .grow { white-space: normal; }
+#view-feria .list-mini .mini .grow { white-space: normal; }
+.fer-aviso { margin: 12px 0; padding: 12px 14px; border-radius: 12px; background: rgba(255,176,32,.10); border: 1px solid rgba(255,176,32,.35); }
+.fer-aviso p { margin: 0 0 8px; font-size: 15px; line-height: 1.45; color: #ffd98a; }
+.fer-aviso b { color: #ffc45c; }

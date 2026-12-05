@@ -456,6 +456,7 @@ function irA(v) {
   pintarAvisoRespaldo();
   if (v === "inventario") renderInventario();
   if (v === "ajustes") pintarAjustes();
+  if (v === "feria") feriaAbrir();   // feria.js
 }
 
 /* ==========================================================

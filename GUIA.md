@@ -422,6 +422,93 @@ Cómo se instala y se arranca: **`taller/README.md`**.
 > un simulador, pero **nunca se ha conectado a una U1 de verdad**. La primera
 > vez, prueba con una pieza chica y quédate mirando.
 
+## 🎄 Feria
+
+La pestaña **🎄 Feria** del panel maneja lo que se ve en **milos3d.com/feria**
+(el stand de KRISTALL): precios, cuántas piezas hay, fotos y el inventario de
+clickers. Todo se hace desde el celular; no hace falta la compu.
+
+> **Nada sale solo.** Lo que cambies se guarda en *tu* celular (si se cierra la
+> app a la mitad no se pierde) y la feria no lo ve hasta que tocas
+> **🚀 Publicar en la feria**. Arriba siempre dice cuántos cambios llevas sin publicar.
+
+### Cambiar un precio o lo que hay
+
+Busca el producto (o filtra **Falta foto**, **Ocultos**, **Sin publicar**) y
+escribe en su tarjeta:
+
+- **Precio $** — lo que cuesta. Vacío = sin precio.
+- **Hay** — cuántas piezas tienes. Si no las has contado, deja palomeado
+  **No sé / pregunta**: en la feria sale *"pregunta en el stand"*.
+- **🙈 Ocultar en la feria** — se agotó o ya no lo vas a vender. No se borra;
+  **👁️ Mostrar** lo regresa.
+- **Más datos** — nombre que ve el cliente, categoría, notas (lo chiquito abajo
+  del nombre) y *bajo pedido*.
+
+**➕ Agregar producto** da de alta uno nuevo (nombre, precio y categoría); la foto
+se la pones después.
+
+### Ponerle foto
+
+En la tarjeta, **📷 Foto**: te deja tomarla con la cámara o escogerla de tu
+galería. El panel la endereza, la recorta cuadrada al centro y la deja ligera.
+Te la enseña antes: **Usar esta foto** o **Otra**. Se sube al publicar.
+
+> Tip: el producto al centro, con fondo liso y buena luz. Lo que quede en las
+> orillas se recorta.
+
+Los que no tienen foto traen la etiqueta roja **FALTA FOTO**.
+
+### Subir el Excel de precios
+
+**📗 Subir Excel de precios** y escoges *Lista de precios Milos.xlsx* (de
+Archivos, iCloud, WhatsApp o la compu). Antes de cambiar nada te enseña:
+
+- **Cambian** — cada precio viejo → nuevo.
+- **Nuevos** — productos que están en el Excel y no en la feria. Entran en
+  *Otro* y sin foto: después les pones foto y categoría.
+- **Ya no están en el Excel** — no se borran; si ya no los vendes, toca
+  **Ocultar** en cada uno.
+
+Tocas **Usar estos precios** y luego **Publicar**.
+
+> El Excel **sólo manda el precio** (columna B) y, si algún día le pones una
+> columna C con cuántos hay, también eso. **No toca** nombres, fotos, categorías
+> ni notas que hayas arreglado en el panel. El panel empareja cada renglón por
+> cómo se llama en el Excel (sin importar mayúsculas ni acentos): si le cambias
+> el nombre en el Excel, saldría como producto nuevo. Para evitarlo, en
+> **Más datos → Cómo se llama en el Excel** pon el nombre nuevo.
+
+### Subir el Excel de clickers
+
+**🔘 Subir Excel de clickers** con *inventario clickers.xlsx*. Lee la fecha del
+conteo, las bases de cada color (Inicio, Inicio sin llavero, Medio, Final) y las
+letras de niñas y niños, y te enseña qué cambió.
+
+- **Color nuevo** — te pregunta de qué tono es (toca el círculo y escoge).
+  Los colores que ya existían conservan su tono.
+- **Letra repetida** — sale un aviso, por ejemplo *"En niñas la E aparece dos
+  veces (18 y 8): corrígelo en el Excel"*. Mientras, se queda el primer número.
+
+Tocas **Usar este inventario** y luego **Publicar**. El tono de cualquier color
+también se cambia abajo, en la tarjeta **🔘 Clickers**.
+
+### Publicar
+
+**🚀 Publicar en la feria** enseña la lista de todo lo que cambia (precio viejo →
+nuevo, fotos, ocultos, clickers). Si está bien, **🚀 Publicar**. Al terminar dice
+**"Listo, en 1–2 minutos se ve en la feria"**: es lo que tarda GitHub en
+actualizar el sitio. La pantalla del stand hay que recargarla.
+
+- Si Ale y Emilio editan al mismo tiempo, **no se pisan**: al publicar, el panel
+  trae lo último y encima pone sólo lo que tú moviste.
+- Si se va el internet a la mitad, tus cambios siguen en el celular; vuelve a
+  tocar **Publicar**.
+- **🔄 Traer lo último** baja lo que está publicado. **Descartar mis cambios**
+  tira lo que no has publicado.
+- Publicar desde aquí **sólo escribe** en la carpeta `feria-datos/` (los dos
+  archivos y las fotos). La tienda normal no se toca.
+
 ## 🧯 Qué protege esto y qué no
 
 Para que no te sorprenda nada:
