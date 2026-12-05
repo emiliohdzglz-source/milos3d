@@ -2,8 +2,8 @@
    - Páginas: primero la red (para ver cambios), si no hay red, la copia guardada.
    - Archivos con huella (assets/), fotos, íconos, fuentes: de la copia, se guardan al primer uso.
    - Videos: se guardan COMPLETOS y se sirven por rangos (Safari y Chrome piden el video a pedazos). */
-const VERSION = 'feria-v4';
-const CASCARON = ['./', './armar/', './catalogo/', './manifest.webmanifest', './icons/icono-192.png', './img/logo.webp'];
+const VERSION = 'feria-v5';
+const CASCARON = ['./', './armar/', './catalogo/', './manifest.webmanifest', './icons/icono-192.png', './img/logo.webp', './fx/pelicula.jpg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CASCARON).catch(() => {})).then(() => self.skipWaiting()));
@@ -56,6 +56,13 @@ self.addEventListener('fetch', e => {
   if (esVideo(u)) {
     const url = u.origin + u.pathname;
     e.respondWith(videoCompleto(url).then(r => r ? porRango(req, r) : fetch(req)));
+    return;
+  }
+  // datos (catálogo, inventario, lista de canciones): primero la red, para que los cambios se vean al momento
+  if (/\.json$/i.test(u.pathname) && !u.pathname.endsWith('manifest.webmanifest')) {
+    const clave = u.origin + u.pathname;
+    e.respondWith(fetch(req).then(r => { if (r.ok) { const k = r.clone(); caches.open(VERSION).then(c => c.put(clave, k)); } return r; })
+      .catch(() => caches.match(clave).then(r => r || new Response('null', { status: 404 }))));
     return;
   }
   if (req.mode === 'navigate') {
