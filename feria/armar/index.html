@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>Arma tu clicker · MILO'S 3D</title>
+  <meta name="description" content="Arma tu clicker con nombre: elige bases, colores y letras, gíralo en 360° y ve el precio al momento.">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="manifest" href="/feria/manifest.webmanifest">
+  <link rel="icon" href="/feria/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/feria/icons/apple-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="MILO'S 3D">
+  <script type="module" crossorigin src="/feria/assets/armar-DyLXliHq.js"></script>
+  <link rel="modulepreload" crossorigin href="/feria/assets/modulepreload-polyfill-P2Xu9kJm.js">
+  <link rel="stylesheet" crossorigin href="/feria/assets/armar-Dorbrx_E.css">
+</head>
+<body>
+  <div class="fondo" aria-hidden="true"></div>
+  <canvas id="lienzo" aria-label="Tu clicker en 3D: arrastra para girarlo"></canvas>
+
+  <header class="barra">
+    <a href="/feria/" class="vidrio volver" aria-label="Volver a la portada">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <img src="/feria/img/logo.webp" alt="MILO'S 3D" class="logo">
+    <div class="titulo"><b>Arma tu clicker</b><small id="inv-fecha"></small></div>
+  </header>
+
+  <aside class="cotiza vidrio" aria-live="polite">
+    <div class="cotiza-fila"><b id="c-texto">Tu clicker</b><strong id="c-precio">—</strong></div>
+    <small id="c-detalle"></small>
+    <small id="c-estado"></small>
+    <small id="c-avisos" class="avisos"></small>
+    <div class="cotiza-botones">
+      <button id="c-borrar" class="secundario" aria-label="Empezar de nuevo">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="c-pedir" class="grande" disabled>Pedir este</button>
+    </div>
+  </aside>
+
+  <div id="ayuda" class="ayuda">
+    <b>Toca una pieza para agregarla</b>
+    <span>o arrástrala con el dedo: se pega sola como imán. Gira el clicker con un dedo.</span>
+  </div>
+
+  <section id="bandeja" class="bandeja vidrio" data-pestana="bases">
+    <nav class="pestañas">
+      <button data-pestana="bases" class="activo">Bases</button>
+      <button data-pestana="letras">Letras</button>
+      <button data-pestana="simbolos">Símbolos</button>
+      <button data-pestana="nombre">Nombre</button>
+    </nav>
+    <div id="bandeja-contenido" class="contenido"></div>
+  </section>
+
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "MILO'S 3D · Feria navideña",
+  "short_name": "MILO'S 3D",
+  "description": "Lo disponible, arma tu clicker y paga en el pabellón.",
+  "id": "/feria/",
+  "start_url": "/feria/?app=1",
+  "scope": "/feria/",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#080a0f",
+  "theme_color": "#080a0f",
+  "lang": "es-MX",
+  "categories": ["shopping"],
+  "icons": [
+    { "src": "icons/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icono-mascara-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Arma tu clicker", "url": "/feria/armar/", "icons": [{ "src": "icons/icono-192.png", "sizes": "192x192" }] }
+  ]
+}
