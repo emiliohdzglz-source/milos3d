@@ -13,13 +13,27 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="MILO'S 3D">
-  <script type="module" crossorigin src="/feria/assets/armar-B_cnL9U_.js"></script>
+  <script type="module" crossorigin src="/feria/assets/armar-fYo0xrUa.js"></script>
   <link rel="modulepreload" crossorigin href="/feria/assets/modulepreload-polyfill-P2Xu9kJm.js">
-  <link rel="stylesheet" crossorigin href="/feria/assets/armar-Dorbrx_E.css">
+  <link rel="modulepreload" crossorigin href="/feria/assets/sonido-DfwMcJ8K.js">
+  <link rel="stylesheet" crossorigin href="/feria/assets/armar-wn1By9E3.css">
 </head>
 <body>
   <div class="fondo" aria-hidden="true"></div>
   <canvas id="lienzo" aria-label="Tu clicker en 3D: arrastra para girarlo"></canvas>
+
+  <div class="vista">
+    <button id="v-libre" class="vidrio v-boton" aria-pressed="false">
+      <svg class="v-abrir" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg class="v-cerrar" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <span class="v-abrir">Ver en 3D</span><span class="v-cerrar">Seguir armando</span>
+    </button>
+    <button id="v-centrar" class="vidrio v-boton" aria-label="Centrar el clicker">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="currentColor"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <span>Centrar</span>
+    </button>
+  </div>
+  <div id="v-pista" class="v-pista" aria-live="polite">Un dedo lo gira · pellizca para acercarte · dos dedos lo mueven · toca una tecla para hacer clic</div>
 
   <header class="barra">
     <a href="/feria/" class="vidrio volver" aria-label="Volver a la portada">
