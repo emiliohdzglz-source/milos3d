@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="75" height="75" viewBox="0 0 75 75" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Menu &#194;&#183; grid button">
+<rect x="0.5" y="0.5" width="74" height="74" rx="37" stroke="white" stroke-opacity="0.9"/>
+<circle id="Dot" cx="29.25" cy="29.25" r="2.25" fill="white"/>
+<circle id="Dot_2" cx="37.75" cy="29.25" r="2.25" fill="white"/>
+<circle id="Dot_3" cx="46.25" cy="29.25" r="2.25" fill="white"/>
+<circle id="Dot_4" cx="29.25" cy="37.75" r="2.25" fill="white"/>
+<circle id="Dot_5" cx="37.75" cy="37.75" r="2.25" fill="white"/>
+<circle id="Dot_6" cx="46.25" cy="37.75" r="2.25" fill="white"/>
+<circle id="Dot_7" cx="29.25" cy="46.25" r="2.25" fill="white"/>
+<circle id="Dot_8" cx="37.75" cy="46.25" r="2.25" fill="white"/>
+<circle id="Dot_9" cx="46.25" cy="46.25" r="2.25" fill="white"/>
+</g>
+</svg>

@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1500" height="800" viewBox="0 0 1500 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+<ellipse id="Scrim &#194;&#183; headline" cx="750" cy="400" rx="750" ry="400" fill="url(#paint0_radial_0_533)"/>
+<defs>
+<radialGradient id="paint0_radial_0_533" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(750 400) scale(750 400)">
+<stop stop-color="#05080F" stop-opacity="0.7"/>
+<stop offset="1" stop-color="#05080F" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>

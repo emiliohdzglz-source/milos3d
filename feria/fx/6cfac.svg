@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="320" height="280" viewBox="0 0 320 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Fire glow &#194;&#183; core" style="mix-blend-mode:screen">
+<ellipse cx="160" cy="140" rx="160" ry="140" fill="url(#paint0_radial_0_272)"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_0_272" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(160 140) scale(160 140)">
+<stop stop-color="#FF9E38" stop-opacity="0.55"/>
+<stop offset="0.5" stop-color="#FF731F" stop-opacity="0.18"/>
+<stop offset="1" stop-color="#FF661A" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>

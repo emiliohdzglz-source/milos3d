@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="59" height="59" viewBox="0 0 59 59" fill="none" xmlns="http://www.w3.org/2000/svg">
+<foreignObject x="-12" y="-12" width="83" height="83"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(6px);clip-path:url(#bgblur_0_0_543_clip_path);height:100%;width:100%"></div></foreignObject><g id="Dots button" data-figma-bg-blur-radius="12">
+<rect width="59" height="59" rx="29.5" fill="white" fill-opacity="0.1"/>
+<circle id="Dot" cx="22.75" cy="22.75" r="1.75" fill="white"/>
+<circle id="Dot_2" cx="29.75" cy="22.75" r="1.75" fill="white"/>
+<circle id="Dot_3" cx="36.75" cy="22.75" r="1.75" fill="white"/>
+<circle id="Dot_4" cx="22.75" cy="29.75" r="1.75" fill="white"/>
+<circle id="Dot_5" cx="29.75" cy="29.75" r="1.75" fill="white"/>
+<circle id="Dot_6" cx="36.75" cy="29.75" r="1.75" fill="white"/>
+<circle id="Dot_7" cx="22.75" cy="36.75" r="1.75" fill="white"/>
+<circle id="Dot_8" cx="29.75" cy="36.75" r="1.75" fill="white"/>
+<circle id="Dot_9" cx="36.75" cy="36.75" r="1.75" fill="white"/>
+</g>
+<defs>
+<clipPath id="bgblur_0_0_543_clip_path" transform="translate(12 12)"><rect width="59" height="59" rx="29.5"/>
+</clipPath></defs>
+</svg>

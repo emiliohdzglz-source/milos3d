@@ -1,0 +1,15 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Glint" clip-path="url(#clip0_0_671)">
+<path id="Vector" d="M13 0L14.3 11.7L26 13L14.3 14.3L13 26L11.7 14.3L0 13L11.7 11.7L13 0Z" fill="url(#paint0_linear_0_671)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_671" x1="0" y1="0" x2="26" y2="26" gradientUnits="userSpaceOnUse">
+<stop stop-color="#9FE8FF"/>
+<stop offset="0.5" stop-color="white"/>
+<stop offset="1" stop-color="#FFC2F0"/>
+</linearGradient>
+<clipPath id="clip0_0_671">
+<rect width="26" height="26" fill="white"/>
+</clipPath>
+</defs>
+</svg>
