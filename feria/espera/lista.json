@@ -1,0 +1,90 @@
+{
+ "nota": "Videos y fotos de la pantalla de espera de pago. Solo piezas que vendemos, con su nombre real.",
+ "items": [
+  {
+   "src": "espera/clicker-coleccion-8-nombres-833711c2.mp4",
+   "tipo": "video",
+   "texto": "Clicker con tu nombre · ármalo en el armador"
+  },
+  {
+   "src": "espera/clicker-elena-emma-verde-b11399ca.mp4",
+   "tipo": "video",
+   "texto": "Clicker con tu nombre · ármalo en el armador"
+  },
+  {
+   "src": "espera/clicker-emma-popart-grid-0710bca5.mp4",
+   "tipo": "video",
+   "texto": "Clicker con tu nombre · ármalo en el armador"
+  },
+  {
+   "src": "espera/clicker-estrella-nota-snap-e917e3ba.mp4",
+   "tipo": "video",
+   "texto": "Clicker con tu nombre · ármalo en el armador"
+  },
+  {
+   "src": "espera/clicker-iconos-naranja-28b08b97.mp4",
+   "tipo": "video",
+   "texto": "Clicker con tu nombre · ármalo en el armador"
+  },
+  {
+   "src": "espera/clicker-mony-azul-3e8af472.mp4",
+   "tipo": "video",
+   "texto": "Clicker con tu nombre · ármalo en el armador"
+  },
+  {
+   "src": "espera/clicker-pop-rojo-c2267343.mp4",
+   "tipo": "video",
+   "texto": "Clicker con tu nombre · ármalo en el armador"
+  },
+  {
+   "src": "espera/clicker-sofia-flatlay-rosa-eac8703d.mp4",
+   "tipo": "video",
+   "texto": "Clicker con tu nombre · ármalo en el armador"
+  },
+  {
+   "src": "espera/clicker-sofia-negro-reflejo-c2b74768.mp4",
+   "tipo": "video",
+   "texto": "Clicker con tu nombre · ármalo en el armador"
+  },
+  {
+   "src": "espera/clicker-mony-llavero-render-41600619.webp",
+   "tipo": "foto",
+   "texto": "Clicker con tu nombre · ármalo en el armador"
+  },
+  {
+   "src": "espera/clicker-pop-render-855626ac.webp",
+   "tipo": "foto",
+   "texto": "Clicker con tu nombre · ármalo en el armador"
+  },
+  {
+   "src": "espera/clicker-coleccion-8-nombres-983fe0bd.webp",
+   "tipo": "foto",
+   "texto": "Clickers con nombre · el que tú quieras"
+  },
+  {
+   "src": "espera/casete-rosa-render-a558a74c.webp",
+   "tipo": "foto",
+   "texto": "Alcancía casete retro · $250"
+  },
+  {
+   "src": "espera/lapiz-gigante-render-76d55c45.webp",
+   "tipo": "foto",
+   "texto": "Pluma lápiz gigante · $35"
+  },
+  {
+   "src": "espera/sacapuntas-gigante-render-a25b2be1.webp",
+   "tipo": "foto",
+   "texto": "Sacapuntas gigante (portalápices) · $170"
+  },
+  {
+   "src": "espera/renos-navidad-render-1cfdf757.webp",
+   "tipo": "foto",
+   "texto": "Set de renos navideños · $220"
+  },
+  {
+   "src": "espera/mascota-virtual-morada-render-ce2f719f.webp",
+   "tipo": "foto",
+   "texto": "Llavero mascota virtual · $50"
+  }
+ ]
+}
