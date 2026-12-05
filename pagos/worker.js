@@ -11,6 +11,7 @@
  *   TOTP_<NOMBRE>      — Semilla base32 de cada persona (TOTP_ALE, TOTP_EMILIOPAPA…)
  *   TALLER_CLAVE       — Clave compartida entre el panel y el puente de casa
  *   FERIA_CLAVE        — Llave de las pantallas de la feria (solo ellas mandan cobros a la terminal)
+ *   OPENAI_API_KEY, HIGGSFIELD_KEY (id:secreto), TRIPO_API_KEY — estudio IA del panel (ver ia.js)
  *
  * Variables (en wrangler.toml):
  *   ORIGENES           — dominios permitidos, separados por coma
@@ -31,10 +32,14 @@
  *   GET  /taller/trabajos       el panel consulta la cola y el estado de las máquinas
  *   GET  /ventas                lo que se vendió solo desde la tienda
  *   /feria/…                    cobros de la feria (terminal Point y QR), con la llave FERIA_CLAVE
+ *   /ia/…                       estudio IA (ChatGPT, Higgsfield, Tripo) y cotizador con laminador — ver ia.js
+ *   /taller/laminar/…           la Mac de la casa recoge y lamina (taller/laminador.js)
  *
  * Sólo las personas de la constante ADMINS (más abajo) pueden recibir el token.
  * Esa lista se cambia editando este archivo y volviendo a publicar el Worker.
  */
+
+import { ia, casaLaminador } from "./ia.js";
 
 const MP = "https://api.mercadopago.com";
 const MAX_TOTAL = 200000;   // tope de seguridad, en pesos
@@ -54,7 +59,7 @@ function cors(request, env) {
   return {
     "Access-Control-Allow-Origin": ok ? origen : permitidos[0],
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type, X-Feria-Clave",
+    "Access-Control-Allow-Headers": "Content-Type, X-Feria-Clave, X-Panel-Token",
     "Access-Control-Max-Age": "86400",
     "Vary": "Origin"
   };
@@ -765,6 +770,11 @@ export default {
 
       if (url.pathname === "/ventas" && request.method === "GET") {
         const r = await ventas(url, env);
+        return new Response(r.body, { status: r.status, headers: { ...Object.fromEntries(r.headers), ...cabeceras } });
+      }
+
+      if (url.pathname.startsWith("/ia/") || url.pathname.startsWith("/taller/laminar/")) {
+        const r = url.pathname.startsWith("/ia/") ? await ia(request, url, env) : await casaLaminador(request, url, env);
         return new Response(r.body, { status: r.status, headers: { ...Object.fromEntries(r.headers), ...cabeceras } });
       }
 

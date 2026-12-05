@@ -477,6 +477,90 @@ Bambu, PLA Basic, Yellow, 0.4"></textarea>
     </section>
 
     <!-- ---------- AJUSTES ---------- -->
+    <!-- ---------- ESTUDIO (cotizar con el laminador, ChatGPT, Higgsfield, Tripo) · lo maneja estudio.js ---------- -->
+    <section class="view" id="view-estudio" hidden>
+      <div class="view-head"><h2 class="view-title">✨ Estudio</h2></div>
+      <div id="es-salud" class="card es-salud-card"><p class="hint">Revisando servicios…</p></div>
+
+      <div class="card" id="es-lam-card">
+        <h3 class="card-title">🧮 Cotizar una pieza</h3>
+        <p class="hint" style="margin-top:0">Sube el <b>STL, 3MF u OBJ</b>. La Mac de la casa lo lamina con el perfil de la
+          Snapmaker U1 y te da gramos, tiempo y el precio con tu regla ($1 por gramo + $5 por hora).
+          Los 3MF de MakerWorld se laminan pieza por pieza.</p>
+        <div class="grid2">
+          <label>Material
+            <select id="es-material"><option>PLA</option><option>PLA Silk</option><option>PLA Matte</option><option>PETG</option><option>TPU</option></select>
+          </label>
+          <label>Relleno %
+            <input type="number" id="es-relleno" inputmode="numeric" min="0" max="100" value="15">
+          </label>
+          <label>Piezas iguales
+            <input type="number" id="es-piezas" inputmode="numeric" min="1" value="1">
+          </label>
+          <label>Tamaño mm <small>(opcional)</small>
+            <input type="number" id="es-tamano" inputmode="numeric" min="0" max="260" placeholder="como viene">
+          </label>
+        </div>
+        <div class="seg" id="es-calidad">
+          <button class="seg-btn" data-c="fina">Fina 0.12</button>
+          <button class="seg-btn active" data-c="normal">Normal 0.20</button>
+          <button class="seg-btn" data-c="rapida">Rápida 0.28</button>
+        </div>
+        <label class="check"><input type="checkbox" id="es-soportes"> Con soportes</label>
+        <label class="btn btn-primary btn-block">📂 Elegir archivo y cotizar
+          <input type="file" id="es-modelo" accept=".stl,.3mf,.obj,model/stl,model/3mf,application/octet-stream" hidden>
+        </label>
+        <div id="es-lam-res" hidden></div>
+        <div id="es-historial"></div>
+      </div>
+
+      <div class="card" id="es-foto-card">
+        <h3 class="card-title">📸 Foto de estudio · ChatGPT</h3>
+        <p class="hint" style="margin-top:0">Toma la foto de la pieza como sea; ChatGPT le pone fondo y luz de catálogo sin cambiar la pieza.</p>
+        <div class="es-fotos" id="es-foto-fotos"></div>
+        <label class="btn btn-ghost btn-block">📷 Tomar o elegir foto
+          <input type="file" id="es-foto-in" accept="image/*" multiple hidden>
+        </label>
+        <label>Estilo<select id="es-foto-estilo"></select></label>
+        <label>Algo más <small>(opcional)</small><textarea id="es-foto-extra" rows="2" placeholder="Ej: que se vea el nombre ELENA de frente"></textarea></label>
+        <label>Formato<select id="es-foto-tam"><option value="1024x1024">Cuadrada</option><option value="1024x1536">Vertical</option><option value="1536x1024">Horizontal</option></select></label>
+        <button class="btn btn-primary btn-block" id="es-foto-go">✨ Hacer foto</button>
+        <div id="es-foto-res" hidden></div>
+      </div>
+
+      <div class="card" id="es-video-card">
+        <h3 class="card-title">🎬 Video · Higgsfield</h3>
+        <p class="hint" style="margin-top:0">Una foto de la pieza → video corto para redes o para la pantalla de la feria.</p>
+        <div class="es-fotos" id="es-video-fotos"></div>
+        <label class="btn btn-ghost btn-block">📷 Foto de la pieza
+          <input type="file" id="es-video-in" accept="image/*" hidden>
+        </label>
+        <label>Qué hacer<select id="es-video-modelo"></select></label>
+        <div id="es-video-avanzado" hidden>
+          <label>Ruta del modelo<input type="text" id="es-video-ruta" placeholder="kling-video/v2.5-turbo/pro/image-to-video" autocapitalize="off"></label>
+          <label>Datos extra (JSON)<textarea id="es-video-json" rows="2" placeholder='{"duration": 5}'></textarea></label>
+        </div>
+        <label>Indicaciones <small>(opcional)</small><textarea id="es-video-prompt" rows="2"></textarea></label>
+        <button class="btn btn-primary btn-block" id="es-video-go">🎬 Hacer</button>
+        <div id="es-video-res" hidden></div>
+      </div>
+
+      <div class="card" id="es-tripo-card">
+        <h3 class="card-title">🧊 De foto a modelo 3D · Tripo</h3>
+        <p class="hint" style="margin-top:0">Una foto (o hasta 4: frente, izquierda, atrás, derecha) o una descripción → modelo 3D →
+          STL/3MF para imprimir, y lo cotiza aquí mismo.</p>
+        <div class="es-fotos" id="es-tripo-fotos"></div>
+        <label class="btn btn-ghost btn-block">📷 Fotos de la pieza
+          <input type="file" id="es-tripo-in" accept="image/*" multiple hidden>
+        </label>
+        <label>…o descríbela <small>(si no hay foto)</small><textarea id="es-tripo-texto" rows="2" placeholder="Ej: a cute chubby penguin keychain with a scarf"></textarea></label>
+        <label class="check"><input type="checkbox" id="es-tripo-detalle"> Más detalle de forma</label>
+        <label class="check"><input type="checkbox" id="es-tripo-textura"> Con colores (solo para ver; para imprimir no hace falta)</label>
+        <button class="btn btn-primary btn-block" id="es-tripo-go">🧊 Hacer modelo</button>
+        <div id="es-tripo-res" hidden></div>
+      </div>
+    </section>
+
     <section class="view" id="view-ajustes" hidden>
       <h2 class="view-title">Ajustes</h2>
 
@@ -723,6 +807,7 @@ Bambu, PLA Basic, Yellow, 0.4"></textarea>
     <button class="tab" data-view="cotiza"><span>🧾</span>Cotizar</button>
     <button class="tab" data-view="pedidos"><span>🛠️</span>Pedidos</button>
     <button class="tab" data-view="feria"><span>🎄</span>Feria</button>
+    <button class="tab" data-view="estudio"><span>✨</span>Estudio</button>
     <button class="tab" data-view="ajustes"><span>⚙️</span>Ajustes</button>
   </nav>
 </div>
@@ -745,5 +830,6 @@ Bambu, PLA Basic, Yellow, 0.4"></textarea>
 <script src="admin.js"></script>
 <script src="xlsx.js"></script>
 <script src="feria.js"></script>
+<script src="estudio.js"></script>
 </body>
 </html>

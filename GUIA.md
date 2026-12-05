@@ -509,6 +509,40 @@ actualizar el sitio. La pantalla del stand hay que recargarla.
 - Publicar desde aquí **sólo escribe** en la carpeta `feria-datos/` (los dos
   archivos y las fotos). La tienda normal no se toca.
 
+## ✨ Estudio (cotizar con el laminador, fotos, videos y 3D)
+
+Pestaña **✨ Estudio** del panel. Funciona con el panel abierto con tu código de 2 pasos.
+
+**🧮 Cotizar una pieza.** Subes el STL, 3MF u OBJ (de MakerWorld, de Tripo o tuyo), eliges material,
+relleno, calidad y cuántas piezas, y en segundos ves **gramos, tiempo y el precio con tu regla**
+($1 por gramo + $5 por hora). Lo lamina la **Mac de la casa** con Snapmaker Orca y el perfil de la
+Snapmaker U1. Los 3MF se laminan pieza por pieza y te enseña el desglose; las piezas repetidas se
+cuentan una vez y se multiplican. **Hacer cotización con esto** pasa gramos y tiempo a ➕ Nuevo.
+Si la Mac está apagada, lo que mandes espera en la cola (un día) y se lamina al prenderla.
+
+**📸 Foto de estudio (ChatGPT).** Foto del celular → foto de catálogo (fondo blanco, gris, navideña o
+sin fondo). La pieza no se cambia: solo fondo y luz. 💾 Guardar la manda a Fotos/Archivos.
+
+**🎬 Video (Higgsfield).** Una foto → video de 5–6 s de la pieza girando, o una imagen. Higgsfield
+borra sus videos a los 7 días: guárdalo.
+
+**🧊 De foto a 3D (Tripo).** Una foto (o 4: frente, izquierda, atrás, derecha) o una descripción →
+modelo 3D → ⬇️ STL / 3MF, o 🧮 Cotizar con el tamaño que digas. Revisa la vista antes de imprimir.
+
+**Lo que se pone una sola vez (Emilio, en la terminal de la Mac):**
+
+```
+cd ~/MILOS3D/pagos
+npx wrangler secret put OPENAI_API_KEY     # platform.openai.com → API keys
+npx wrangler secret put HIGGSFIELD_KEY     # console.higgsfield.ai → API key, se pega como  ID:SECRETO
+npx wrangler secret put TRIPO_API_KEY      # developers.tripo3d.ai → API keys
+zsh ~/MILOS3D/taller/instalar-laminador.sh # pide la clave del taller y deja el laminador encendido
+```
+
+Cada servicio cobra de su propio saldo (OpenAI, Higgsfield y Tripo son de prepago). Para que un
+botón trabado o un celular robado no vacíe los saldos, el servicio corta en **150 usos al día** por
+servicio (el Estudio enseña cuántos van).
+
 ## 🧯 Qué protege esto y qué no
 
 Para que no te sorprenda nada:

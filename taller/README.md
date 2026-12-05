@@ -121,6 +121,25 @@ launchctl load ~/Library/LaunchAgents/com.milos3d.puente.plist
 </dict></plist>
 ```
 
+## El laminador (cotizar desde el panel)
+
+`laminador.js` es el hermano del puente: no habla con impresoras, **lamina**. El panel
+(✨ Estudio → Cotizar) sube un STL/3MF/OBJ al servicio; esta Mac lo recoge, lo lamina con
+**Snapmaker Orca** (perfil Snapmaker U1, boquilla 0.4) y regresa gramos y tiempo.
+
+```
+zsh taller/instalar-laminador.sh          # una vez: pide la clave del taller y lo deja corriendo
+node taller/laminador.js --prueba pieza.stl PLA normal   # probar un archivo sin el panel
+tail -f ~/Library/Logs/milos3d-laminador.log
+```
+
+- Usa la misma **clave del taller** que el puente (se guarda en
+  `~/Library/Application Support/MILOS3D/laminador.json`, permiso 600).
+- Los 3MF se desarman en piezas y se lamina cada una: los ajustes de Bambu que traen
+  hacen fallar al laminador de la U1. Piezas iguales se laminan una vez y se multiplican.
+- Calidades: fina 0.12 · normal 0.20 · rápida 0.28. Materiales: PLA, PLA Silk, PLA Matte,
+  PETG HF, TPU 95A. Relleno y soportes los manda el panel.
+
 ## Cuando algo falla
 
 | Lo que ves | Qué pasa |
