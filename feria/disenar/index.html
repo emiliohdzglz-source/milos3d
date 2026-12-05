@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>Diseña con tu nombre · MILO'S 3D</title>
+  <meta name="description" content="Suéter navideño con tu nombre o llavero con letras y charms: míralo en 3D y ve el precio al momento.">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="manifest" href="/feria/manifest.webmanifest">
+  <link rel="icon" href="/feria/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/feria/icons/apple-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="MILO'S 3D">
+  <script type="module" crossorigin src="/feria/assets/disenar-DQ11bwNf.js"></script>
+  <link rel="modulepreload" crossorigin href="/feria/assets/kiosco-DysFxnhO.js">
+  <link rel="modulepreload" crossorigin href="/feria/assets/fredoka-bold-DiuqmPSP.js">
+  <link rel="modulepreload" crossorigin href="/feria/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="modulepreload" crossorigin href="/feria/assets/pedido-BTNoD-6f.js">
+  <link rel="stylesheet" crossorigin href="/feria/assets/kiosco-CSKpdcpb.css">
+  <link rel="stylesheet" crossorigin href="/feria/assets/pedido-D3SbNQaT.css">
+  <link rel="stylesheet" crossorigin href="/feria/assets/disenar-CcjJLJsb.css">
+  <link rel="stylesheet" crossorigin href="/feria/assets/armar-CgQm6RNE.css">
+</head>
+<body>
+  <div class="fondo" aria-hidden="true"></div>
+  <canvas id="lienzo" aria-label="Tu diseño en 3D: arrastra para girarlo"></canvas>
+
+  <div class="vista">
+    <button id="v-libre" class="vidrio v-boton" aria-pressed="false">
+      <svg class="v-abrir" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg class="v-cerrar" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <span class="v-abrir">Ver en 3D</span><span class="v-cerrar">Seguir diseñando</span>
+    </button>
+    <button id="v-centrar" class="vidrio v-boton" aria-label="Centrar">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="currentColor"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <span>Centrar</span>
+    </button>
+  </div>
+  <div id="v-pista" class="v-pista" aria-live="polite">Un dedo lo gira · pellizca para acercarte · dos dedos lo mueven</div>
+
+  <header class="barra">
+    <a href="/feria/" class="vidrio volver" aria-label="Volver a la portada">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <img src="/feria/img/logo.webp" alt="MILO'S 3D" class="logo">
+    <div class="titulo"><b>Diseña con tu nombre</b><small id="d-fecha"></small></div>
+  </header>
+
+  <aside class="cotiza vidrio" aria-live="polite">
+    <div class="cotiza-fila"><b id="c-texto">Tu diseño</b><strong id="c-precio">—</strong></div>
+    <small id="c-detalle"></small>
+    <small id="c-estado"></small>
+    <div class="cotiza-botones">
+      <button id="c-borrar" class="secundario" aria-label="Empezar de nuevo">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="c-pedir" class="grande" disabled>Pedir este</button>
+    </div>
+  </aside>
+
+  <section id="bandeja" class="bandeja vidrio">
+    <div class="productos" role="tablist" aria-label="Qué quieres diseñar">
+      <button data-producto="sueter" role="tab">Suéter con nombre</button>
+      <button data-producto="llavero" role="tab">Llavero con nombre</button>
+    </div>
+    <nav class="pestañas" id="pestanas"></nav>
+    <div id="bandeja-contenido" class="contenido"></div>
+  </section>
+
+</body>
+</html>
