@@ -19,7 +19,7 @@ const FER_INV = "feria-datos/inventario-clickers.json";
 const FER_CATEGORIAS = ["Navidad", "Llaveros", "Clickers", "Escuela", "Casa", "Juegos", "Otro"];
 const FER_TIPOS = ["Inicio", "Inicio sin llavero", "Medio", "Final"];
 // Lo único que esta pantalla tiene permitido escribir en el repositorio.
-const FER_PERMITIDO = /^feria-datos\/(catalogo\.json|inventario-clickers\.json|fotos\/[a-z0-9][a-z0-9-]*\.(webp|jpg))$/;
+const FER_PERMITIDO = /^feria-datos\/(catalogo\.json|inventario-clickers\.json|fotos\/[a-z0-9][a-z0-9-]*\.(webp|jpg)|videos\/[a-z0-9][a-z0-9-]*\.mp4)$/;
 
 /* FER = { base: {catalogo, inventario}, catalogo, inventario, fotos: { id: {archivo, dataURL} }, cambiado } */
 let FER = null;
@@ -133,6 +133,7 @@ function ferCambiosProducto(p, b) {
   if (!!p.bajoPedido !== !!b.bajoPedido) l.push(p.bajoPedido ? "Ahora es bajo pedido" : "Ya no es bajo pedido");
   if (!!p.oculto !== !!b.oculto) l.push(p.oculto ? "Se oculta en la feria" : "Vuelve a verse en la feria");
   if (!ferIgual(p.foto, b.foto)) l.push(FER.fotos[p.id] ? "Foto nueva" : "Cambia la foto");
+  if (!ferIgual(p.video, b.video)) l.push(p.video ? "Video nuevo" : "Se quita el video");
   if (!ferIgual(p.hoja, b.hoja)) l.push(`Nombre en el Excel: “${p.hoja}”`);
   return l;
 }
@@ -694,3 +695,78 @@ async function ferPublicar() {
     if (c) { c.hex = e.target.value; ferGuardar(); ferPintarResumen(); }
   });
 })();
+
+
+/* ==========================================================
+   DESDE EL ESTUDIO: una foto o un video hecho con IA va directo
+   a un producto de la feria.
+   · La foto se recorta cuadrada igual que las del celular y se
+     sube al tocar Publicar.
+   · El video pesa demasiado para guardarlo en el celular: se sube
+     a feria-datos/videos/ en ese momento, y el producto apunta a él
+     en cuanto se publique.
+   ========================================================== */
+async function ferDesdeEstudio(tipo, url) {
+  let blob;
+  try {
+    busy(tipo === "video" ? "Bajando el video…" : "Preparando la foto…");
+    blob = await (await fetch(url)).blob();
+  } catch (e) {
+    unbusy();
+    return mostrarHoja("No pude traer el archivo", `
+      <p class="hint">El servicio no deja bajarlo directo desde aquí. Toca <b>💾 Guardar</b>
+        y luego súbelo desde la tarjeta del producto en <b>Feria</b>.</p>`,
+      `<button class="btn btn-primary" onclick="cerrarHoja()">Entendido</button>`);
+  }
+  if (tipo === "video") {
+    if (!ghOk()) { unbusy(); return toast("Conecta el sitio primero (entra con tu código de 2 pasos)"); }
+    if (blob.size > 40e6) { unbusy(); return toast("El video pesa más de 40 MB: hazlo más corto"); }
+  }
+  if (!FER) { busy("Abriendo el catálogo de la feria…"); await ferCargar(false); }
+  unbusy();
+  if (!FER) return toast("No pude abrir el catálogo de la feria");
+
+  let foto = null;
+  if (tipo === "foto") {
+    try { foto = await ferProcesarFoto(new File([blob], "estudio", { type: blob.type || "image/png" })); }
+    catch (e) { return toast("No se pudo leer esa imagen"); }
+  }
+  const muestra = foto ? `<img src="${foto.dataURL}" alt="" class="fer-previa">`
+    : `<video src="${URL.createObjectURL(blob)}" class="fer-previa" autoplay muted loop playsinline></video>`;
+  mostrarHoja(tipo === "video" ? "¿A qué producto va el video?" : "¿A qué producto va la foto?", `
+    ${muestra}
+    <input type="search" id="fer-dest-busca" placeholder="Buscar producto…" autocomplete="off" style="margin:14px 0 10px">
+    <div class="list-mini" id="fer-dest-lista"></div>`);
+  const pintar = (q) => {
+    const n = (t) => String(t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+    const lista = FER.catalogo.productos.filter(p => !q || n(p.nombre).includes(n(q))).slice(0, 40);
+    $("#fer-dest-lista").innerHTML = lista.map(p => `
+      <button class="mini" data-dest="${esc(p.id)}" style="border:none;width:100%;text-align:left;cursor:pointer;font:inherit">
+        <span class="grow"><b>${esc(p.nombre)}</b><small>${esc(p.categoria || "")}${p.foto ? " · ya tiene foto" : ""}${p.video ? " · ya tiene video" : ""}</small></span>
+      </button>`).join("") || `<p class="hint">No hay productos con ese nombre.</p>`;
+  };
+  pintar("");
+  $("#fer-dest-busca").addEventListener("input", e => pintar(e.target.value));
+  $("#fer-dest-lista").addEventListener("click", async e => {
+    const b = e.target.closest("[data-dest]"); if (!b) return;
+    const id = b.dataset.dest, p = ferProd(id); if (!p) return;
+    cerrarHoja();
+    if (foto) {
+      const archivo = `${slug(id)}-${Date.now()}.${foto.ext}`;
+      FER.fotos[id] = { archivo, dataURL: foto.dataURL };
+      ferPoner(id, { foto: "/feria-datos/fotos/" + archivo });
+    } else {
+      try {
+        busy("Subiendo el video…");
+        const datos = await new Promise((ok, mal) => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.onerror = mal; fr.readAsDataURL(blob); });
+        const archivo = `${slug(id)}-${Date.now()}.mp4`;
+        await ferEscribir(`feria-datos/videos/${archivo}`, String(datos).split(",")[1], `Feria: video de ${p.nombre} (${yo()})`);
+        ferPoner(id, { video: "/feria-datos/videos/" + archivo });
+        unbusy();
+      } catch (err) { unbusy(); return toast("No se pudo subir el video: " + err.message); }
+    }
+    ferGuardar(); ferPintar();
+    irA("feria");
+    toast((foto ? "Foto" : "Video") + ` lista para ${p.nombre} · falta publicar`);
+  });
+}

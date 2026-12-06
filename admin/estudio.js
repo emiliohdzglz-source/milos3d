@@ -183,7 +183,8 @@ function esTarjetaImagen(url, nombre) {
       <button class="btn btn-ghost grow" data-es-guardar="${esc(url)}" data-nombre="${esc(nombre)}">💾 Guardar</button>
       <button class="btn btn-ghost grow" data-es-mandar="video" data-url="${esc(url)}">🎬 Video</button>
       <button class="btn btn-ghost grow" data-es-mandar="tripo" data-url="${esc(url)}">🧊 3D</button>
-    </div></div>`;
+    </div>
+    <button class="btn btn-primary btn-block" data-es-feria="foto" data-url="${esc(url)}">🎄 Poner en un producto de la feria</button></div>`;
 }
 
 async function esGuardar(url, nombre) {
@@ -260,6 +261,7 @@ async function esVideo() {
         caja.innerHTML = d.video
           ? `<div class="es-res"><video class="es-img" src="${esc(d.video)}" controls playsinline loop autoplay muted></video>
               <button class="btn btn-ghost btn-block" data-es-guardar="${esc(d.video)}" data-nombre="milos3d-video">💾 Guardar video</button>
+              <button class="btn btn-primary btn-block" data-es-feria="video" data-url="${esc(d.video)}">🎄 Poner en un producto de la feria</button>
               <p class="hint">Higgsfield lo borra en 7 días: guárdalo.</p></div>`
           : d.imagenes.map(u => esTarjetaImagen(u, "milos3d-higgsfield")).join("");
         return;
@@ -369,6 +371,7 @@ async function esTripoAccion(accion, id) {
     if (b.dataset.esUsar) esUsarEnNuevo(JSON.parse(b.dataset.esUsar));
     else if (b.dataset.esQuitar) { const [d, i] = b.dataset.esQuitar.split(":"); ES_FOTOS[d].splice(+i, 1); esPintarFotos(); }
     else if (b.dataset.esGuardar) esGuardar(b.dataset.esGuardar, b.dataset.nombre);
+    else if (b.dataset.esFeria) ferDesdeEstudio(b.dataset.esFeria, b.dataset.url);   // feria.js
     else if (b.dataset.esMandar) {
       const d = b.dataset.esMandar;
       ES_FOTOS[d] = d === "video" ? [b.dataset.url] : [...ES_FOTOS[d], b.dataset.url].slice(-4);
