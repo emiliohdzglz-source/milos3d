@@ -147,7 +147,17 @@
    "hay": null,
    "precio": 50,
    "bajoPedido": false,
-   "foto": "/feria-datos/fotos/separador-buho-estudio.webp"
+   "foto": "/feria-datos/fotos/separador-buho-estudio.webp",
+   "fotos": [
+    {
+     "foto": "/feria-datos/fotos/separador-buho-estudio.webp",
+     "texto": "Fuera del libro"
+    },
+    {
+     "foto": "/feria-datos/fotos/separador-buho-libro.webp",
+     "texto": "Dentro del libro"
+    }
+   ]
   },
   {
    "id": "separador-elfo",
@@ -157,7 +167,17 @@
    "hay": null,
    "precio": 40,
    "bajoPedido": false,
-   "foto": "/feria-datos/fotos/separador-elfo-estudio.webp"
+   "foto": "/feria-datos/fotos/separador-elfo-estudio.webp",
+   "fotos": [
+    {
+     "foto": "/feria-datos/fotos/separador-elfo-estudio.webp",
+     "texto": "Fuera del libro"
+    },
+    {
+     "foto": "/feria-datos/fotos/separador-elfo-libro.webp",
+     "texto": "Dentro del libro"
+    }
+   ]
   },
   {
    "id": "separador-sombrero",
@@ -167,7 +187,17 @@
    "hay": null,
    "precio": 40,
    "bajoPedido": false,
-   "foto": "/feria-datos/fotos/separador-sombrero-estudio.webp"
+   "foto": "/feria-datos/fotos/separador-sombrero-estudio.webp",
+   "fotos": [
+    {
+     "foto": "/feria-datos/fotos/separador-sombrero-estudio.webp",
+     "texto": "Fuera del libro"
+    },
+    {
+     "foto": "/feria-datos/fotos/separador-sombrero-libro.webp",
+     "texto": "Dentro del libro"
+    }
+   ]
   },
   {
    "id": "abrelatas-flor",
@@ -327,7 +357,17 @@
    "hay": null,
    "precio": 20,
    "bajoPedido": false,
-   "foto": "/feria-datos/fotos/separador-clip-real.webp"
+   "foto": "/feria-datos/fotos/separador-clip-solo.webp",
+   "fotos": [
+    {
+     "foto": "/feria-datos/fotos/separador-clip-solo.webp",
+     "texto": "Fuera del libro"
+    },
+    {
+     "foto": "/feria-datos/fotos/separador-clip-real.webp",
+     "texto": "Dentro del libro"
+    }
+   ]
   },
   {
    "id": "separador-cierre",
@@ -337,7 +377,21 @@
    "hay": null,
    "precio": 20,
    "bajoPedido": false,
-   "foto": "/feria-datos/fotos/separador-cierre-estudio.webp"
+   "foto": "/feria-datos/fotos/separador-cierre-solo.webp",
+   "fotos": [
+    {
+     "foto": "/feria-datos/fotos/separador-cierre-solo.webp",
+     "texto": "Fuera del libro"
+    },
+    {
+     "foto": "/feria-datos/fotos/separador-cierre-estudio.webp",
+     "texto": "En la esquina del libro"
+    },
+    {
+     "foto": "/feria-datos/fotos/separador-cierre-real.webp",
+     "texto": "Dentro del libro"
+    }
+   ]
   },
   {
    "id": "fidget-cierre",
