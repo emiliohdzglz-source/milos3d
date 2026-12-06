@@ -362,6 +362,16 @@ function initLock() {
 async function abrirBoveda(llave) {
   LLAVE = llave;
   SECRETOS = (await SEG.leerBoveda(llave, DB.boveda)) || {};
+  // Si este aparato aún no sabe que hay 2 pasos, se lo pregunta al servicio
+  if (!DB.ajustes.dosPasos && !SECRETOS.ghToken && pagosBase()) {
+    try {
+      const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 6000);
+      const j = await (await fetch(pagosBase() + "/salud", { signal: ctl.signal })).json();
+      clearTimeout(t);
+      DB.ajustes.dosPasos = !!(j.panel && j.usuarios2FA?.length);
+      guardar();
+    } catch (e) { /* sin servicio: sigue como antes */ }
+  }
   if (DB.ajustes.dosPasos && pagosBase()) {   // el token lo entrega el servicio, no el celular
     paso("codigo");
     setTimeout(() => $("#cod-2fa").focus(), 250);
