@@ -3053,7 +3053,7 @@ function menuCotizacion(id) {
     <button class="btn btn-ghost btn-block" onclick="cerrarHoja();cambiarEstado('${id}','aprobada')">✅ Marcar aprobada</button>
     <button class="btn btn-ghost btn-block" onclick="cerrarHoja();pedidoDesdeCotizacion('${id}')">🛠️ Convertir en pedido</button>
     <button class="btn btn-ghost btn-block" onclick="cerrarHoja();registrarPago('${id}')">💰 Registrar cobro</button>
-    ${DB.ajustes.pagosURL ? `<button class="btn btn-ghost btn-block" onclick="cerrarHoja();revisarPago('${id}')">🔄 ¿Ya pagó con tarjeta?</button>` : ""}
+    ${pagosBase() ? `<button class="btn btn-ghost btn-block" onclick="cerrarHoja();revisarPago('${id}')">🔄 ¿Ya pagó con tarjeta?</button>` : ""}
     <button class="btn btn-ghost btn-block" onclick="cerrarHoja();cambiarEstado('${id}','cancelada')">🚫 Cancelar</button>
     <button class="btn btn-danger btn-block" onclick="cerrarHoja();borrarCotizacion('${id}')">🗑️ Borrar</button>
   `, `<button class="btn btn-ghost" onclick="cerrarHoja()">Cerrar</button>`);
@@ -3087,7 +3087,7 @@ function editarCotizacion(id) {
       <label>Descuento<input type="number" inputmode="decimal" id="q-desc" value="${c.descuento || ""}"></label>
     </div>
     <label>Notas para el cliente<textarea id="q-nota" rows="2" placeholder="Tiempo de entrega, condiciones…">${esc(c.nota)}</textarea></label>
-    ${DB.ajustes.pagosURL ? `<p class="hint">💳 Esta cotización llevará botón de pago con tarjeta.</p>`
+    ${pagosBase() ? `<p class="hint">💳 Esta cotización llevará botón de pago con tarjeta.</p>`
       : `<label>Link de pago de Mercado Pago <span class="muted small">(opcional)</span>
            <input type="url" id="q-link" value="${esc(c.linkPago || "")}" placeholder="Genéralo en la app de Mercado Pago">
          </label>`}
@@ -3135,7 +3135,7 @@ function linkCotizacion(c) {
     i: c.items.map(x => ({ n: x.nombre, p: num(x.precio), q: num(x.qty), d: x.nota || "", im: x.imagen || "" })),
     e: num(c.envio), x: num(c.descuento), t: c.nota,
     w: DB.ajustes.whatsapp, lp: c.linkPago || DB.ajustes.linkPago, dp: DB.ajustes.datosPago,
-    pg: (DB.ajustes.pagosURL || "").trim(),
+    pg: pagosBase(),
     a: num(DB.ajustes.anticipo), tot: t.total
   };
   return `${location.origin}/cotizacion.html#q=${b64url(JSON.stringify(payload))}`;
@@ -3219,7 +3219,8 @@ function registrarPago(id) {
 }
 
 /* ---------- Mercado Pago ---------- */
-function pagosBase() { return (DB.ajustes.pagosURL || "").trim().replace(/\/+$/, ""); }
+const PAGOS_POR_OMISION = "https://milos3d-pagos.emilio-hdz-glz.workers.dev";
+function pagosBase() { return ((DB.ajustes.pagosURL || "").trim() || PAGOS_POR_OMISION).replace(/\/+$/, ""); }
 
 async function probarPagos() {
   const base = pagosBase();
