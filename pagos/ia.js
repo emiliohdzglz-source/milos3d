@@ -46,6 +46,10 @@ function igual(a, b) {
 }
 
 const panelOk = (request, env) => !!env.GH_TOKEN && igual(request.headers.get("X-Panel-Token"), env.GH_TOKEN);
+/* Las pantallas de la feria (llave del kiosco = FERIA_CLAVE) solo pueden laminar y usar Tripo con foto;
+   ChatGPT y Higgsfield siguen siendo solo del panel. Tienen su propio tope diario (IA_TOPE_FERIA). */
+const feriaOk = (request, env) => !!env.FERIA_CLAVE && igual(request.headers.get("X-Feria-Clave"), env.FERIA_CLAVE);
+const RUTAS_FERIA = new Set(["salud", "tripo", "tripo/estado", "tripo/convertir", "tripo/bajar", "laminar", "laminar/tripo", "laminar/estado"]);
 const casaOk = (env, clave) => !!env.TALLER_CLAVE && igual(clave, env.TALLER_CLAVE);
 const hoy = () => new Date(Date.now() - 6 * 3600e3).toISOString().slice(0, 10);   // día de México
 const nuevoId = () => `${Date.now().toString(36)}-${crypto.randomUUID().slice(0, 8)}`;
@@ -59,10 +63,12 @@ const poner = (env, k, v, ttl = LAM_TTL) => env.PAGOS.put(k, JSON.stringify(v), 
 
 /* ---------- Tope diario ---------- */
 async function gastar(env, servicio) {
-  const tope = Number(env.IA_TOPE_DIA) || 150;
+  const tope = servicio.startsWith("feria-") ? (Number(env.IA_TOPE_FERIA) || 80) : (Number(env.IA_TOPE_DIA) || 150);
   const k = `ia:uso:${hoy()}:${servicio}`;
   const n = Number(await env.PAGOS.get(k)) || 0;
-  if (n >= tope) throw new Error(`Ya se usaron ${n} de ${tope} del día en ${servicio}. Mañana se reinicia (o sube IA_TOPE_DIA).`);
+  if (n >= tope) throw new Error(servicio.startsWith("feria-")
+    ? `Por hoy ya se hicieron ${n} modelos en la feria (tope ${tope}). Mañana se reinicia; pídele al equipo.`
+    : `Ya se usaron ${n} de ${tope} del día en ${servicio}. Mañana se reinicia (o sube IA_TOPE_DIA).`);
   await env.PAGOS.put(k, String(n + 1), { expirationTtl: 60 * 60 * 48 });
 }
 
@@ -204,9 +210,12 @@ async function tripoDatos(r, quien) {
   return d.data || d;
 }
 
-async function tripoCrear(request, env) {
+async function tripoCrear(request, env, feria = false) {
   if (!env.TRIPO_API_KEY) return json({ error: "Falta la llave de Tripo en el servicio (TRIPO_API_KEY)." }, 503);
   const b = await request.json().catch(() => ({}));
+  // la feria: solo una foto → modelo, con el modelo de omisión (nada de texto libre ni de escoger modelo)
+  if (feria) { b.imagenes = (Array.isArray(b.imagenes) ? b.imagenes : []).slice(0, 1); b.prompt = ""; b.modelo = ""; b.detalle = false; }
+  if (feria && !b.imagenes.length) return json({ error: "Toma o sube una foto." }, 400);
   const modelo = String(b.modelo || env.TRIPO_MODELO || "v3.1-20260211");
   const extra = {
     model: modelo,
@@ -214,7 +223,7 @@ async function tripoCrear(request, env) {
     pbr: !!b.textura,
     ...(b.detalle ? { geometry_quality: "detailed" } : {})
   };
-  await gastar(env, "tripo");
+  await gastar(env, feria ? "feria-tripo" : "tripo");
   let ruta, cuerpo;
   const fotos = (Array.isArray(b.imagenes) ? b.imagenes : []).slice(0, 4);
   if (fotos.length) {
@@ -321,18 +330,20 @@ async function encolar(env, nombre, bytes, opciones, origen) {
   return t;
 }
 
-async function lamSubir(request, url, env) {
+async function lamSubir(request, url, env, feria = false) {
   const nombre = String(url.searchParams.get("nombre") || "").slice(0, 120);
   if (!EXT_OK.test(nombre)) return json({ error: "Sube un archivo .stl, .3mf u .obj" }, 400);
   const bytes = await request.arrayBuffer();
   const o = Object.fromEntries(url.searchParams);
-  const t = await encolar(env, nombre, bytes, o, "panel");
+  if (feria) await gastar(env, "feria-laminar");
+  const t = await encolar(env, nombre, bytes, o, feria ? "feria" : "panel");
   return json({ id: t.id });
 }
 
-async function lamDeTripo(request, env) {
+async function lamDeTripo(request, env, feria = false) {
   if (!env.TRIPO_API_KEY) return json({ error: "Falta TRIPO_API_KEY." }, 503);
   const b = await request.json().catch(() => ({}));
+  if (feria) await gastar(env, "feria-laminar");
   const tarea = await tripoTarea(env, String(b.id || ""));
   const u = tarea.output?.model_url;
   if (!u) return json({ error: "Ese modelo de Tripo todavía no está listo." }, 409);
@@ -343,7 +354,7 @@ async function lamDeTripo(request, env) {
   const nombre = String(b.nombre || "modelo-tripo").replace(/[^\w .-]+/g, "").slice(0, 80) + ext;
   // Tripo entrega en metros/normalizado: sin tamaño, la pieza saldría diminuta.
   const op = { ...b.opciones, tamano: b.opciones?.tamano || 60 };
-  const t = await encolar(env, nombre, await r.arrayBuffer(), op, "tripo");
+  const t = await encolar(env, nombre, await r.arrayBuffer(), op, feria ? "feria-tripo" : "tripo");
   return json({ id: t.id });
 }
 
@@ -415,10 +426,24 @@ async function casaReportar(request, env) {
 export async function ia(request, url, env) {
   if (!env.PAGOS) return json({ error: "El servicio no tiene dónde guardar." }, 503);
   const ruta = url.pathname.slice(4), m = request.method;   // quita "/ia/"
-  if (!panelOk(request, env)) return json({ error: "Abre el panel con tu código de 2 pasos para usar el estudio." }, 401);
+  const panel = panelOk(request, env);
+  const feria = !panel && RUTAS_FERIA.has(ruta) && feriaOk(request, env);
+  if (!panel && !feria) {
+    if (request.headers.get("X-Feria-Clave") !== null) {
+      if (!env.FERIA_CLAVE) return json({ error: "El servicio aún no tiene la llave de la feria (FERIA_CLAVE): pídesela a Emilio." }, 401);
+      if (feriaOk(request, env)) return json({ error: "Eso solo se puede desde el panel de administración." }, 403);
+      return json({ error: "La llave de la feria de esta pantalla no es correcta." }, 401);
+    }
+    return json({ error: "Abre el panel con tu código de 2 pasos para usar el estudio." }, 401);
+  }
   try {
     if (ruta === "salud" && m === "GET") {
       const visto = await env.PAGOS.get("lam:visto");
+      if (feria) {
+        const n = async (k) => Number(await env.PAGOS.get(`ia:uso:${hoy()}:${k}`)) || 0;
+        return json({ tripo: !!env.TRIPO_API_KEY, casa: visto ? JSON.parse(visto) : null,
+          uso: { tripo: await n("feria-tripo"), laminar: await n("feria-laminar"), tope: Number(env.IA_TOPE_FERIA) || 80 } });
+      }
       return json({
         openai: !!env.OPENAI_API_KEY, higgsfield: !!higgsLlave(env), tripo: !!env.TRIPO_API_KEY,
         casa: visto ? JSON.parse(visto) : null, uso: await usoHoy(env)
@@ -427,12 +452,12 @@ export async function ia(request, url, env) {
     if (ruta === "imagen" && m === "POST") return await openaiImagen(request, env);
     if (ruta === "higgsfield" && m === "POST") return await higgsCrear(request, env);
     if (ruta === "higgsfield/estado" && m === "GET") return await higgsEstado(url, env);
-    if (ruta === "tripo" && m === "POST") return await tripoCrear(request, env);
+    if (ruta === "tripo" && m === "POST") return await tripoCrear(request, env, feria);
     if (ruta === "tripo/estado" && m === "GET") return await tripoEstado(url, env);
     if (ruta === "tripo/convertir" && m === "POST") return await tripoConvertir(request, env);
     if (ruta === "tripo/bajar" && m === "GET") return await tripoBajar(url, env);
-    if (ruta === "laminar" && m === "POST") return await lamSubir(request, url, env);
-    if (ruta === "laminar/tripo" && m === "POST") return await lamDeTripo(request, env);
+    if (ruta === "laminar" && m === "POST") return await lamSubir(request, url, env, feria);
+    if (ruta === "laminar/tripo" && m === "POST") return await lamDeTripo(request, env, feria);
     if (ruta === "laminar/estado" && m === "GET") return await lamEstado(url, env);
     if (ruta === "laminar/lista" && m === "GET") return await lamLista(env);
   } catch (e) {
