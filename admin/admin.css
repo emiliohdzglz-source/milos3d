@@ -788,3 +788,6 @@ textarea { resize: vertical; line-height: 1.5; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* inventario de la feria: lo que aún no se cuenta */
+.inv-sin { color: var(--apagado, #5c5a64); opacity: .7; }

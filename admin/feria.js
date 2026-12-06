@@ -160,6 +160,19 @@ function ferCambiosInventario(nuevo, viejo) {
       if (a[L] !== d[L]) l.push(`Letras ${t} ${L}: ${a[L] ?? "—"} → ${d[L] ?? "—"}`);
     });
   });
+  // letras de llavero (por combinación de colores) y charms
+  const la = viejo.letrasLlavero?.letras || {}, ld = nuevo.letrasLlavero?.letras || {};
+  new Set([...Object.keys(la), ...Object.keys(ld)]).forEach(L => {
+    const a = la[L], d = ld[L];
+    if (JSON.stringify(a) === JSON.stringify(d)) return;
+    if (d == null) { l.push(`Letra de llavero ${L}: sin contar`); return; }
+    const cambios = Object.keys(d).filter(c => (a?.[c] ?? null) !== d[c]).map(c => `${c} ${a?.[c] ?? "—"}→${d[c]}`);
+    if (cambios.length) l.push(`Letra de llavero ${L}: ${cambios.slice(0, 3).join(", ")}${cambios.length > 3 ? "…" : ""}`);
+  });
+  const ca = viejo.charms || {}, cd = nuevo.charms || {};
+  new Set([...Object.keys(ca), ...Object.keys(cd)]).forEach(k => {
+    if ((ca[k] ?? null) !== (cd[k] ?? null)) l.push(`Charm ${k.replace(/-/g, " ")}: ${ca[k] ?? "sin contar"} → ${cd[k] ?? "sin contar"}`);
+  });
   return l;
 }
 
@@ -300,7 +313,30 @@ function ferPintarInventario() {
         <b>${total(c.nombre)}</b>
       </div>`).join("")}</div>
     <p class="small"><b>Letras niñas:</b> ${letras("ninas")}</p>
-    <p class="small"><b>Letras niños:</b> ${letras("ninos")}</p>`;
+    <p class="small"><b>Letras niños:</b> ${letras("ninos")}</p>${ferPintarLlavero(i)}`;
+}
+
+/* Letras de llavero (cuántas hay de cada letra, sumando todas las combinaciones de color) y charms.
+   Gris = todavía sin contar; rojo = se acabó. Se actualizan con el Excel "inventario clickers". */
+function ferPintarLlavero(i) {
+  const LL = i.letrasLlavero;
+  let h = "";
+  if (LL) {
+    const celdas = Object.entries(LL.letras || {}).map(([L, v]) => {
+      if (v == null) return `<span class="inv-sin" title="Sin contar">${esc(L)} ?</span>`;
+      const n = Object.values(v).reduce((a, b) => a + num(b), 0);
+      const por = Object.entries(v).filter(([, k]) => k > 0).map(([c, k]) => `${c}: ${k}`).join("\n");
+      return `<span class="${n ? "" : "inv-alerta"}" title="${esc(por || "No hay")}">${esc(L)} ${n}</span>`;
+    }).join(" · ");
+    h += `<p class="small"><b>Letras de llavero</b> (${(LL.combos || []).length} combinaciones de color):<br>${celdas}</p>`;
+  }
+  if (i.charms) {
+    const lista = Object.entries(i.charms);
+    const sin = lista.filter(([, n]) => n == null).length;
+    h += `<p class="small"><b>Charms:</b> ${lista.filter(([, n]) => n != null).map(([k, n]) => `<span class="${n ? "" : "inv-alerta"}">${esc(k.replace(/-/g, " "))} ${n}</span>`).join(" · ") || ""}
+      ${sin ? `<span class="inv-sin">${sin} sin contar</span>` : ""}</p>`;
+  }
+  return h;
 }
 
 function ferPintar() {

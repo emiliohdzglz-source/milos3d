@@ -255,9 +255,19 @@ const FeriaXLSX = (() => {
     return { catalogo: { ...catalogo, productos }, cambios, nuevos, faltan };
   }
 
-  /* inventario_clickers.py */
-  const TIPOS = { "INICIO": "Inicio", "INICIO SIN LLAVERO": "Inicio sin llavero", "MEDIO": "Medio", "FINAL": "Final" };
+  /* inventario_clickers.py
+     La hoja trae varias tablas, una debajo de otra:
+       1. COLOR | INICIO | INICIO SIN LLAVERO | MEDIO | FINAL | 1 PIECE  (+ LETRAS NIÑAS / NIÑOS a la derecha)
+       2. LETRAS LLAVEROS | Blanco/Morado | …   ("Blanco/Morado" = orilla blanca, cara morada; fila vacía = sin contar)
+       3. CHARMS | HAY                           (vacío = sin contar) */
+  const TIPOS = { "INICIO": "Inicio", "INICIO SIN LLAVERO": "Inicio sin llavero", "MEDIO": "Medio", "FINAL": "Final", "1 PIECE": "Una pieza" };
+  const HEX_LETRA = { "blanco": "#f4f2ec", "morado": "#8a63cf", "amarillo": "#f6e04a", "turquesa": "#45c6cf", "azul": "#6ec3ee",
+    "rosa": "#f04d6a", "azul cielo": "#9fd6f3", "rosa pastel": "#f8c6d2", "rojo": "#e0353f", "verde": "#3fae5f",
+    "naranja": "#ff8c42", "negro": "#25262c", "lila": "#b79cf5", "menta": "#7fd8c8", "rosa fosfo": "#ff2d87" };
   const nombreColor = (t) => { const s = String(t).trim().split(/\s+/).join(" ").toLowerCase(); return s.slice(0, 1).toUpperCase() + s.slice(1); };
+  const claveId = (t) => String(t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  const txt = (v) => (typeof v === "string" && v.trim()) ? v.trim() : null;
+  const enteroN = (v) => (v == null || v === "" || typeof v === "boolean" || !isFinite(Number(v))) ? null : Math.trunc(Number(v));
   const iso = (d) => d.toISOString().slice(0, 10);
   const JUEGO = { ninas: "niñas", ninos: "niños" };
 
@@ -268,49 +278,76 @@ const FeriaXLSX = (() => {
     viejo = viejo || { colores: [] };
     const hexDe = {};
     (viejo.colores || []).forEach(c => { hexDe[String(c.nombre).toLowerCase()] = c.hex; });
+    const filaCon = (p) => { const i = filas.findIndex(f => txt(f[0]) && txt(f[0]).toUpperCase().includes(p)); return i < 0 ? null : i; };
+    const iLlav = filaCon("LETRAS LLAVERO"), iCharm = filaCon("CHARM");
+    const finClickers = Math.min(...[iLlav, iCharm, filas.length].filter(x => x != null));
     const fechaCelda = (filas[0] || []).find(v => v instanceof Date);
     const enc = (filas[1] || []).map(v => (v != null && v !== false && v !== 0 && v !== "") ? String(v).trim().toUpperCase() : "");
     const colTipo = {};
     enc.forEach((h, i) => { if (TIPOS[h]) colTipo[TIPOS[h]] = i; });
 
     const colores = [], bases = {}, nuevos = [], repetidas = [], avisos = [];
-    const letras = { ninas: {}, ninos: {} };
-    let iNinas = null, iNinos = null;
-    filas.forEach(f => f.forEach((v, j) => {
-      if (typeof v === "string" && v.toUpperCase().includes("LETRAS NI")) {
-        const ult = v.toUpperCase().trim().split(/\s+/).pop();
-        if (ult.includes("AS")) iNinas = j; else iNinos = j;
-      }
+    for (const f of filas.slice(2, finClickers)) {
+      const c = txt(f[0]); if (!c) break;
+      const n = nombreColor(c);
+      let h = hexDe[n.toLowerCase()];
+      if (!h) { nuevos.push(n); h = null; }
+      colores.push({ nombre: n, hex: h });
+      const b = {};
+      Object.entries(colTipo).forEach(([t, i]) => { b[t] = entero(f[i] || 0) || 0; });
+      bases[n] = b;
+    }
+    const letras = { ninas: {}, ninos: {} }, cols = {};
+    filas.slice(0, finClickers).forEach(f => f.forEach((v, j) => {
+      if (typeof v === "string" && v.toUpperCase().includes("LETRAS NI")) cols[v.toUpperCase().trim().split(/\s+/).pop().endsWith("AS") ? "ninas" : "ninos"] = j;
     }));
-    filas.slice(2).forEach(f => {
-      const c = f[0];
-      if (typeof c === "string" && c.trim()) {
-        const n = nombreColor(c);
-        let h = hexDe[n.toLowerCase()];
-        if (!h) { nuevos.push(n); h = null; }
-        colores.push({ nombre: n, hex: h });
-        const b = {};
-        Object.entries(colTipo).forEach(([t, i]) => { b[t] = entero(f[i] || 0) || 0; });
-        bases[n] = b;
-      }
-      [["ninas", iNinas], ["ninos", iNinos]].forEach(([juego, j]) => {
-        if (j == null || j + 1 >= f.length) return;
-        let L = f[j]; const k = f[j + 1];
-        if (typeof L === "string" && L.trim() && !L.toUpperCase().includes("LETRAS")) {
-          L = L.trim().toUpperCase();
-          if (L in letras[juego]) {
-            repetidas.push({ juego, letra: L, primera: letras[juego][L], otra: entero(k || 0) || 0 });
-            avisos.push(`En ${JUEGO[juego]} la ${L} aparece dos veces (${letras[juego][L]} y ${entero(k || 0) || 0}): corrígelo en el Excel`);
-          } else letras[juego][L] = entero(k || 0) || 0;
-        }
-      });
-    });
+    filas.slice(0, finClickers).forEach(f => Object.entries(cols).forEach(([juego, j]) => {
+      if (j + 1 >= f.length) return;
+      let L = txt(f[j]); const k = entero(f[j + 1] || 0) || 0;
+      if (!L || L.toUpperCase().includes("LETRAS")) return;
+      L = L.toUpperCase();
+      if (L in letras[juego]) {
+        repetidas.push({ juego, letra: L, primera: letras[juego][L], otra: k });
+        avisos.push(`En ${JUEGO[juego]} la ${L} aparece dos veces (${letras[juego][L]} y ${k}): corrígelo en el Excel`);
+      } else letras[juego][L] = k;
+    }));
     if (!Object.keys(colTipo).length) avisos.push("No encontré las columnas INICIO / MEDIO / FINAL en la fila 2");
     if (!colores.length) avisos.push("No encontré colores en la columna A");
     const inventario = {
       fecha: fechaCelda ? iso(fechaCelda) : viejo.fecha, colores, bases, letras,
       ...("simbolos" in viejo ? { simbolos: viejo.simbolos } : {})
     };
+    if (iLlav != null) {
+      const vh = (viejo.letrasLlavero || {}).colores || {};
+      const combos = [], colCombo = {};
+      (filas[iLlav] || []).forEach((v, j) => {
+        const t = j > 0 && txt(v); if (!t) return;
+        const p = t.split("/").map(nombreColor), fondo = p[0], cara = p[1] || p[0];
+        combos.push({ nombre: `${fondo}/${cara}`, fondo, cara }); colCombo[j] = `${fondo}/${cara}`;
+      });
+      const tonos = {};
+      combos.forEach(c => [c.fondo, c.cara].forEach(n => {
+        let h = vh[n] || HEX_LETRA[n.toLowerCase()];
+        if (!h) { avisos.push(`Color de letra nuevo sin tono: ${n}`); h = "#cccccc"; }
+        tonos[n] = h;
+      }));
+      const abc = {};
+      for (const f of filas.slice(iLlav + 1, iCharm != null && iCharm > iLlav ? iCharm : filas.length)) {
+        const L = txt(f[0]); if (!L) continue;
+        if (L.length > 2) break;
+        const vals = {}; let alguna = false;
+        Object.entries(colCombo).forEach(([j, n]) => { const v = enteroN(f[+j]); if (v != null) alguna = true; vals[n] = v || 0; });
+        abc[L.toUpperCase()] = alguna ? vals : null;
+      }
+      const sin = Object.keys(abc).filter(L => abc[L] == null);
+      if (sin.length) avisos.push("Letras de llavero sin contar: " + sin.join(" "));
+      inventario.letrasLlavero = { colores: tonos, combos, letras: abc };
+    }
+    if (iCharm != null) {
+      const charms = {};
+      filas.slice(iCharm + 1).forEach(f => { const n = txt(f[0]); if (n) charms[claveId(n)] = enteroN(f[1]); });
+      inventario.charms = charms;
+    }
     return { inventario, nuevos, repetidas, avisos };
   }
 
