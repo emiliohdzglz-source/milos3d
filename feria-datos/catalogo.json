@@ -460,7 +460,8 @@
    "precio": 60,
    "bajoPedido": false,
    "foto": "/feria-datos/fotos/dumpling-halloween-real.webp",
-   "notas": "Murciélago, manzana, dulce o zombi"
+   "notas": "Murciélago, manzana, dulce o zombi",
+   "video": "/feria-datos/videos/dumpling-halloween.mp4"
   }
  ]
 }
