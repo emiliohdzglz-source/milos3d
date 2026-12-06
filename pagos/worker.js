@@ -396,16 +396,46 @@ async function sumarIntento(env, quien, exito) {
   await env.PAGOS.put(k, String(n), { expirationTtl: 900 });   // se olvida a los 15 min
 }
 
+/* ---------- Aparato recordado ----------
+   Después de un código correcto, el servicio le da al aparato una
+   "constancia" firmada que dura 30 días (se renueva cada vez que se usa).
+   El panel la guarda cifrada en su bóveda, que solo abre Face ID / Touch ID
+   o la contraseña. Así la huella + ese aparato bastan, sin teclear el código
+   cada vez. La firma sale de la semilla TOTP de esa persona: si se cambia
+   su TOTP_, todos sus aparatos recordados dejan de servir al instante. */
+const APARATO_DIAS = 30;
+const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf)))
+  .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+async function firmaAparato(semilla, datos) {
+  const llave = await crypto.subtle.importKey("raw", new TextEncoder().encode(semilla + "|aparato"),
+    { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return b64u(await crypto.subtle.sign("HMAC", llave, new TextEncoder().encode(datos)));
+}
+async function emitirAparato(semilla, quien) {
+  const vence = Date.now() + APARATO_DIAS * 864e5;
+  const datos = `${quien}.${vence}.${crypto.randomUUID()}`;
+  return { aparato: `${datos}.${await firmaAparato(semilla, datos)}`, vence };
+}
+async function aparatoValido(semilla, quien, aparato) {
+  const i = aparato.lastIndexOf(".");
+  if (i < 0) return false;
+  const datos = aparato.slice(0, i), firma = aparato.slice(i + 1);
+  const [q, vence] = datos.split(".");
+  if (q !== quien || !(Number(vence) > Date.now())) return false;
+  return igualesEnTiempoFijo(await firmaAparato(semilla, datos), firma);
+}
+
 async function tokenDelPanel(request, env) {
   let body = {};
   try { body = await request.json(); } catch { /* vacío */ }
 
   const usuario = String(body.usuario || "").slice(0, 40);
   const codigo = String(body.codigo || "").replace(/\D/g, "");
+  const aparato = String(body.aparato || "").slice(0, 300);
   const quien = claveUsuario(usuario);
 
   if (!env.GH_TOKEN) return json({ error: "El servicio todavía no tiene el token de GitHub." }, 503);
-  if (!usuario || codigo.length !== 6) return json({ error: "Faltan datos." }, 400);
+  if (!usuario || (codigo.length !== 6 && !aparato)) return json({ error: "Faltan datos." }, 400);
 
   // Primero la lista cerrada: quien no está, no pasa, tenga o no
   // un código configurado. Ésta es la puerta que no se puede abrir
@@ -421,11 +451,16 @@ async function tokenDelPanel(request, env) {
     return json({ error: "Demasiados intentos. Espera 15 minutos." }, 429);
   }
 
-  const ok = await totpValido(semilla, codigo);
-  await sumarIntento(env, quien, ok);
-  if (!ok) return json({ error: "Código incorrecto o vencido." }, 401);
+  if (codigo.length === 6) {
+    const ok = await totpValido(semilla, codigo);
+    await sumarIntento(env, quien, ok);
+    if (!ok) return json({ error: "Código incorrecto o vencido." }, 401);
+  } else if (!await aparatoValido(semilla, quien, aparato)) {
+    return json({ error: "Este aparato ya no está recordado. Pon tu código.", aparatoVencido: true }, 401);
+  }
 
-  return json({ token: env.GH_TOKEN, expira: 0 });
+  const nuevo = await emitirAparato(semilla, quien);
+  return json({ token: env.GH_TOKEN, expira: 0, aparato: nuevo.aparato, aparatoVence: nuevo.vence });
 }
 
 /* ---------- Lo que se vendió solo ----------

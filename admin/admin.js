@@ -343,6 +343,7 @@ function initLock() {
     unbusy();
     if (!r.ok) { $("#cod-2fa").value = ""; $("#cod-error").textContent = r.error; return; }
     SECRETOS.ghToken = r.token;
+    await recordarAparato(r.aparato);
     $("#cod-error").textContent = "";
     entrarAlPanel();
   };
@@ -373,6 +374,13 @@ async function abrirBoveda(llave) {
     } catch (e) { /* sin servicio: sigue como antes */ }
   }
   if (DB.ajustes.dosPasos && pagosBase()) {   // el token lo entrega el servicio, no el celular
+    if (SECRETOS.aparato) {                     // aparato recordado: basta la huella / contraseña
+      busy("Abriendo…");
+      const r = await pedirTokenAlServicio(null, SECRETOS.aparato);
+      unbusy();
+      if (r.ok) { SECRETOS.ghToken = r.token; await recordarAparato(r.aparato); entrarAlPanel(); return; }
+      if (r.vencido) await recordarAparato(null);
+    }
     paso("codigo");
     setTimeout(() => $("#cod-2fa").focus(), 250);
     return;
@@ -392,6 +400,18 @@ function entrarAlPanel() {
 }
 
 function yo() { return DB.ajustes.usuario || "alguien"; }
+
+/* ---------- Aparato recordado 30 días (va cifrado en la bóveda, sin el token) ---------- */
+async function recordarAparato(aparato) {
+  if (!LLAVE) return;
+  try {
+    const guardado = (await SEG.leerBoveda(LLAVE, DB.boveda)) || {};
+    if (aparato) guardado.aparato = aparato; else delete guardado.aparato;
+    DB.boveda = await SEG.escribirBoveda(LLAVE, guardado);
+    if (aparato) SECRETOS.aparato = aparato; else delete SECRETOS.aparato;
+    guardar();
+  } catch (e) { console.warn("no se pudo recordar el aparato", e); }
+}
 
 /* ---------- Guardar un secreto en la bóveda ---------- */
 async function guardarSecretos() {
@@ -1351,18 +1371,18 @@ function gh() { return { ...DB.ajustes.gh, token: SECRETOS.ghToken || "" }; }
 function ghOk() { const g = gh(); return !!(g.owner && g.repo && g.token); }
 
 /* ---------- Pedirle el token al servicio, con el código de 2 pasos ---------- */
-async function pedirTokenAlServicio(codigo) {
+async function pedirTokenAlServicio(codigo, aparato) {
   const base = pagosBase();
   if (!base) return { ok: false, error: "Falta la dirección del servicio." };
   try {
     const r = await fetch(base + "/panel/token", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ usuario: DB.ajustes.usuario, codigo })
+      body: JSON.stringify(codigo ? { usuario: DB.ajustes.usuario, codigo } : { usuario: DB.ajustes.usuario, aparato })
     });
     const d = await r.json().catch(() => ({}));
-    if (!r.ok || !d.token) return { ok: false, error: d.error || "Código incorrecto." };
-    return { ok: true, token: d.token };
+    if (!r.ok || !d.token) return { ok: false, error: d.error || "Código incorrecto.", vencido: !!d.aparatoVencido };
+    return { ok: true, token: d.token, aparato: d.aparato };
   } catch (e) {
     return { ok: false, error: "No se pudo contactar al servicio." };
   }
