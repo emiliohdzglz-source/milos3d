@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-05",
+ "fecha": "2026-12-06",
  "colores": [
   {
    "nombre": "Rosa pastel",
@@ -80,17 +80,17 @@
    "Una pieza": 0
   },
   "Turquesa": {
-   "Inicio": 10,
+   "Inicio": 32,
    "Inicio sin llavero": 12,
-   "Medio": 0,
-   "Final": 9,
-   "Una pieza": 0
+   "Medio": 24,
+   "Final": 8,
+   "Una pieza": 2
   },
   "Azul rey": {
-   "Inicio": 8,
+   "Inicio": 24,
    "Inicio sin llavero": 12,
-   "Medio": 2,
-   "Final": 4,
+   "Medio": 26,
+   "Final": 20,
    "Una pieza": 0
   },
   "Rojo": {
@@ -422,25 +422,105 @@
     "Rosa/Turquesa": 0,
     "Azul cielo/Rosa pastel": 0
    },
-   "R": null,
+   "R": {
+    "Blanco/Morado": 1,
+    "Amarillo/Turquesa": 2,
+    "Morado/Amarillo": 2,
+    "Morado/Azul": 2,
+    "Morado/Rosa": 1,
+    "Turquesa/Rosa": 0,
+    "Morado/Turquesa": 1,
+    "Rosa/Turquesa": 0,
+    "Azul cielo/Rosa pastel": 3
+   },
    "S": {
+    "Blanco/Morado": 0,
+    "Amarillo/Turquesa": 2,
+    "Morado/Amarillo": 2,
+    "Morado/Azul": 2,
+    "Morado/Rosa": 1,
+    "Turquesa/Rosa": 2,
+    "Morado/Turquesa": 2,
+    "Rosa/Turquesa": 0,
+    "Azul cielo/Rosa pastel": 1
+   },
+   "T": {
+    "Blanco/Morado": 2,
+    "Amarillo/Turquesa": 2,
+    "Morado/Amarillo": 2,
+    "Morado/Azul": 1,
+    "Morado/Rosa": 1,
+    "Turquesa/Rosa": 2,
+    "Morado/Turquesa": 3,
+    "Rosa/Turquesa": 2,
+    "Azul cielo/Rosa pastel": 1
+   },
+   "U": {
+    "Blanco/Morado": 3,
+    "Amarillo/Turquesa": 3,
+    "Morado/Amarillo": 2,
+    "Morado/Azul": 3,
+    "Morado/Rosa": 3,
+    "Turquesa/Rosa": 3,
+    "Morado/Turquesa": 2,
+    "Rosa/Turquesa": 3,
+    "Azul cielo/Rosa pastel": 2
+   },
+   "V": {
     "Blanco/Morado": 0,
     "Amarillo/Turquesa": 0,
     "Morado/Amarillo": 0,
     "Morado/Azul": 0,
-    "Morado/Rosa": 1,
+    "Morado/Rosa": 0,
+    "Turquesa/Rosa": 0,
+    "Morado/Turquesa": 5,
+    "Rosa/Turquesa": 0,
+    "Azul cielo/Rosa pastel": 0
+   },
+   "W": {
+    "Blanco/Morado": 0,
+    "Amarillo/Turquesa": 0,
+    "Morado/Amarillo": 0,
+    "Morado/Azul": 0,
+    "Morado/Rosa": 0,
     "Turquesa/Rosa": 0,
     "Morado/Turquesa": 0,
     "Rosa/Turquesa": 0,
-    "Azul cielo/Rosa pastel": 1
+    "Azul cielo/Rosa pastel": 0
    },
-   "T": null,
-   "U": null,
-   "V": null,
-   "W": null,
-   "X": null,
-   "Y": null,
-   "Z": null
+   "X": {
+    "Blanco/Morado": 0,
+    "Amarillo/Turquesa": 0,
+    "Morado/Amarillo": 0,
+    "Morado/Azul": 0,
+    "Morado/Rosa": 0,
+    "Turquesa/Rosa": 0,
+    "Morado/Turquesa": 2,
+    "Rosa/Turquesa": 0,
+    "Azul cielo/Rosa pastel": 0
+   },
+   "Y": {
+    "Blanco/Morado": 2,
+    "Amarillo/Turquesa": 2,
+    "Morado/Amarillo": 2,
+    "Morado/Azul": 2,
+    "Morado/Rosa": 1,
+    "Turquesa/Rosa": 2,
+    "Morado/Turquesa": 3,
+    "Rosa/Turquesa": 2,
+    "Azul cielo/Rosa pastel": 2
+   },
+   "Z": {
+    "Blanco/Morado": 0,
+    "Amarillo/Turquesa": 0,
+    "Morado/Amarillo": 0,
+    "Morado/Azul": 0,
+    "Morado/Rosa": 0,
+    "Turquesa/Rosa": 0,
+    "Morado/Turquesa": 0,
+    "Rosa/Turquesa": 0,
+    "Azul cielo/Rosa pastel": 0
+   }
   }
  },
  "charms": {
