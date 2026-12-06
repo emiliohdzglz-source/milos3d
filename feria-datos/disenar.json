@@ -467,13 +467,19 @@
     ],
     "huecos": [],
     "hoyo": {
+     "eje": "x",
+     "c": -2.81,
+     "z": 3.54,
+     "d": 4.4
+    },
+    "lado": "#000000",
+    "foto": "/feria-datos/charms/patito-cara.webp",
+    "hoyo3mf": {
      "eje": "y",
      "c": -3.48,
      "z": 3.54,
      "d": 3.32
-    },
-    "lado": "#000000",
-    "foto": "/feria-datos/charms/patito-cara.webp"
+    }
    },
    {
     "id": "sandia",
@@ -1018,13 +1024,19 @@
     ],
     "huecos": [],
     "hoyo": {
-     "eje": "y",
-     "c": -0.0,
+     "eje": "x",
+     "c": 0.0,
      "z": 3.55,
      "d": 4.47
     },
     "lado": "#ffff00",
-    "foto": "/feria-datos/charms/carita-feliz-cara.webp"
+    "foto": "/feria-datos/charms/carita-feliz-cara.webp",
+    "hoyo3mf": {
+     "eje": "y",
+     "c": -0.0,
+     "z": 3.55,
+     "d": 4.47
+    }
    },
    {
     "id": "ranita",
@@ -2709,13 +2721,19 @@
     ],
     "huecos": [],
     "hoyo": {
+     "eje": "x",
+     "c": 3.28,
+     "z": 4.0,
+     "d": 4.4
+    },
+    "lado": "#ff80c0",
+    "foto": "/feria-datos/charms/corazon-cara.webp",
+    "hoyo3mf": {
      "eje": "y",
      "c": -4.85,
      "z": 4.0,
      "d": 3.79
-    },
-    "lado": "#ff80c0",
-    "foto": "/feria-datos/charms/corazon-cara.webp"
+    }
    },
    {
     "id": "nino-de-lentes",
@@ -2866,13 +2884,19 @@
     ],
     "huecos": [],
     "hoyo": {
-     "eje": "y",
-     "c": 0.04,
+     "eje": "x",
+     "c": 1.07,
      "z": 4.0,
      "d": 5.11
     },
     "lado": "#615147",
-    "foto": "/feria-datos/charms/nino-de-lentes.webp"
+    "foto": "/feria-datos/charms/nino-de-lentes.webp",
+    "hoyo3mf": {
+     "eje": "y",
+     "c": 0.04,
+     "z": 4.0,
+     "d": 5.11
+    }
    },
    {
     "id": "nina-de-rizos",
@@ -3059,13 +3083,19 @@
     ],
     "huecos": [],
     "hoyo": {
-     "eje": "y",
-     "c": -0.09,
+     "eje": "x",
+     "c": 0.04,
      "z": 4.0,
      "d": 5.07
     },
     "lado": "#543f33",
-    "foto": "/feria-datos/charms/nina-de-rizos.webp"
+    "foto": "/feria-datos/charms/nina-de-rizos.webp",
+    "hoyo3mf": {
+     "eje": "y",
+     "c": -0.09,
+     "z": 4.0,
+     "d": 5.07
+    }
    },
    {
     "id": "luna",
@@ -3537,13 +3567,19 @@
     ],
     "huecos": [],
     "hoyo": {
-     "eje": "y",
-     "c": 0.0,
+     "eje": "x",
+     "c": -0.77,
      "z": 3.55,
      "d": 4.47
     },
     "lado": "#ffffff",
-    "foto": "/feria-datos/charms/nube-cara.webp"
+    "foto": "/feria-datos/charms/nube-cara.webp",
+    "hoyo3mf": {
+     "eje": "y",
+     "c": 0.0,
+     "z": 3.55,
+     "d": 4.47
+    }
    },
    {
     "id": "cuenta-lila",
@@ -3750,13 +3786,19 @@
     ],
     "huecos": [],
     "hoyo": {
-     "eje": "y",
-     "c": -0.33,
+     "eje": "x",
+     "c": 0.04,
      "z": 4.0,
      "d": 5.1
     },
     "lado": "#ab6832",
-    "foto": "/feria-datos/charms/nino-pelirrojo.webp"
+    "foto": "/feria-datos/charms/nino-pelirrojo.webp",
+    "hoyo3mf": {
+     "eje": "y",
+     "c": -0.33,
+     "z": 4.0,
+     "d": 5.1
+    }
    },
    {
     "id": "estrella",
@@ -4490,13 +4532,19 @@
     ],
     "huecos": [],
     "hoyo": {
-     "eje": "y",
-     "c": -0.0,
+     "eje": "x",
+     "c": 0.0,
      "z": 3.54,
      "d": 4.47
     },
     "lado": "#a6ffa6",
-    "foto": "/feria-datos/charms/sol-cara.webp"
+    "foto": "/feria-datos/charms/sol-cara.webp",
+    "hoyo3mf": {
+     "eje": "y",
+     "c": -0.0,
+     "z": 3.54,
+     "d": 4.47
+    }
    },
    {
     "id": "hongo",
@@ -4775,13 +4823,19 @@
     ],
     "huecos": [],
     "hoyo": {
-     "eje": "y",
-     "c": -0.0,
+     "eje": "x",
+     "c": 0.25,
      "z": 3.54,
      "d": 4.47
     },
     "lado": "#ff0000",
-    "foto": "/feria-datos/charms/hongo-cara.webp"
+    "foto": "/feria-datos/charms/hongo-cara.webp",
+    "hoyo3mf": {
+     "eje": "y",
+     "c": -0.0,
+     "z": 3.54,
+     "d": 4.47
+    }
    },
    {
     "id": "helado",
@@ -4976,13 +5030,19 @@
     ],
     "huecos": [],
     "hoyo": {
-     "eje": "y",
-     "c": -0.0,
+     "eje": "x",
+     "c": 4.75,
      "z": 3.54,
      "d": 4.47
     },
     "lado": "#ffffff",
-    "foto": "/feria-datos/charms/helado-cara.webp"
+    "foto": "/feria-datos/charms/helado-cara.webp",
+    "hoyo3mf": {
+     "eje": "y",
+     "c": -0.0,
+     "z": 3.54,
+     "d": 4.47
+    }
    },
    {
     "id": "mono",
@@ -5353,13 +5413,19 @@
     ],
     "huecos": [],
     "hoyo": {
-     "eje": "y",
-     "c": 0.0,
+     "eje": "x",
+     "c": 2.96,
      "z": 3.55,
      "d": 4.47
     },
     "lado": "#ff9bcd",
-    "foto": "/feria-datos/charms/mono-cara.webp"
+    "foto": "/feria-datos/charms/mono-cara.webp",
+    "hoyo3mf": {
+     "eje": "y",
+     "c": 0.0,
+     "z": 3.55,
+     "d": 4.47
+    }
    },
    {
     "id": "corazon-morado",
@@ -5590,13 +5656,19 @@
     ],
     "huecos": [],
     "hoyo": {
-     "eje": "y",
-     "c": -0.9,
+     "eje": "x",
+     "c": 4.07,
      "z": 3.55,
      "d": 4.47
     },
     "lado": "#8000ff",
-    "foto": "/feria-datos/charms/corazon-morado-cara.webp"
+    "foto": "/feria-datos/charms/corazon-morado-cara.webp",
+    "hoyo3mf": {
+     "eje": "y",
+     "c": -0.9,
+     "z": 3.55,
+     "d": 4.47
+    }
    },
    {
     "id": "corazon-sonriente",
@@ -5779,13 +5851,19 @@
     ],
     "huecos": [],
     "hoyo": {
-     "eje": "y",
-     "c": 0.0,
+     "eje": "x",
+     "c": 3.89,
      "z": 3.54,
      "d": 4.47
     },
     "lado": "#ff9bcd",
-    "foto": "/feria-datos/charms/corazon-sonriente-cara.webp"
+    "foto": "/feria-datos/charms/corazon-sonriente-cara.webp",
+    "hoyo3mf": {
+     "eje": "y",
+     "c": 0.0,
+     "z": 3.54,
+     "d": 4.47
+    }
    },
    {
     "id": "carita-enamorada",
@@ -5960,13 +6038,19 @@
     ],
     "huecos": [],
     "hoyo": {
-     "eje": "y",
+     "eje": "x",
      "c": 0.0,
      "z": 3.55,
      "d": 4.47
     },
     "lado": "#ff9bcd",
-    "foto": "/feria-datos/charms/carita-enamorada-cara.webp"
+    "foto": "/feria-datos/charms/carita-enamorada-cara.webp",
+    "hoyo3mf": {
+     "eje": "y",
+     "c": 0.0,
+     "z": 3.55,
+     "d": 4.47
+    }
    },
    {
     "id": "carita-con-rayos",
@@ -6145,13 +6229,19 @@
     ],
     "huecos": [],
     "hoyo": {
-     "eje": "y",
+     "eje": "x",
      "c": 0.0,
      "z": 3.55,
      "d": 4.47
     },
     "lado": "#ff8040",
-    "foto": "/feria-datos/charms/carita-con-rayos-cara.webp"
+    "foto": "/feria-datos/charms/carita-con-rayos-cara.webp",
+    "hoyo3mf": {
+     "eje": "y",
+     "c": 0.0,
+     "z": 3.55,
+     "d": 4.47
+    }
    },
    {
     "id": "paleta",
@@ -6463,13 +6553,19 @@
     ],
     "huecos": [],
     "hoyo": {
-     "eje": "y",
-     "c": -2.4,
+     "eje": "x",
+     "c": 5.2,
      "z": 3.55,
      "d": 4.47
     },
     "lado": "#a6ffa6",
-    "foto": "/feria-datos/charms/rayo-cara.webp"
+    "foto": "/feria-datos/charms/rayo-cara.webp",
+    "hoyo3mf": {
+     "eje": "y",
+     "c": -2.4,
+     "z": 3.55,
+     "d": 4.47
+    }
    },
    {
     "id": "cerezas",
@@ -6856,13 +6952,19 @@
     ],
     "huecos": [],
     "hoyo": {
-     "eje": "y",
-     "c": -0.4,
+     "eje": "x",
+     "c": -5.78,
      "z": 3.54,
      "d": 4.47
     },
     "lado": "#ff9bcd",
-    "foto": "/feria-datos/charms/cerezas-cara.webp"
+    "foto": "/feria-datos/charms/cerezas-cara.webp",
+    "hoyo3mf": {
+     "eje": "y",
+     "c": -0.4,
+     "z": 3.54,
+     "d": 4.47
+    }
    },
    {
     "id": "ganso",
@@ -7334,13 +7436,19 @@
     ],
     "huecos": [],
     "hoyo": {
-     "eje": "y",
-     "c": -0.0,
+     "eje": "x",
+     "c": -0.01,
      "z": 3.55,
      "d": 4.47
     },
     "lado": "#a2d8e1",
-    "foto": "/feria-datos/charms/medusa-cara.webp"
+    "foto": "/feria-datos/charms/medusa-cara.webp",
+    "hoyo3mf": {
+     "eje": "y",
+     "c": -0.0,
+     "z": 3.55,
+     "d": 4.47
+    }
    },
    {
     "id": "cuenta-azul",
@@ -7595,13 +7703,19 @@
     ],
     "huecos": [],
     "hoyo": {
+     "eje": "x",
+     "c": 0.75,
+     "z": 3.0,
+     "d": 4.4
+    },
+    "lado": "#00b1b7",
+    "foto": "/feria-datos/charms/huellita-cara.webp",
+    "hoyo3mf": {
      "eje": "y",
      "c": 0.0,
      "z": 3.0,
      "d": 3.46
-    },
-    "lado": "#00b1b7",
-    "foto": "/feria-datos/charms/huellita-cara.webp"
+    }
    },
    {
     "id": "pinguino",
