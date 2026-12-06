@@ -32,7 +32,7 @@
    "hay": null,
    "precio": 40,
    "bajoPedido": false,
-   "foto": "huesito.webp",
+   "foto": "/feria-datos/fotos/huesito-estudio.webp",
    "notas": "Para el árbol de tu perrito"
   },
   {
@@ -86,7 +86,7 @@
    "hay": null,
    "precio": 15,
    "bajoPedido": false,
-   "foto": "/feria-datos/fotos/clicker-corazon-real.webp"
+   "foto": "/feria-datos/fotos/clicker-corazon-estudio.webp"
   },
   {
    "id": "clicker-gato-bota",
@@ -96,7 +96,7 @@
    "hay": null,
    "precio": 25,
    "bajoPedido": false,
-   "foto": "/feria-datos/fotos/clicker-gato-bota-real.webp"
+   "foto": "/feria-datos/fotos/clicker-gato-bota-estudio.webp"
   },
   {
    "id": "letra-gato",
@@ -137,7 +137,7 @@
    "hay": null,
    "precio": 25,
    "bajoPedido": false,
-   "foto": "/feria-datos/fotos/abrelatas-verde-real.webp"
+   "foto": "/feria-datos/fotos/abrelatas-verde-estudio.webp"
   },
   {
    "id": "separador-buho",
@@ -147,7 +147,7 @@
    "hay": null,
    "precio": 50,
    "bajoPedido": false,
-   "foto": "/feria-datos/fotos/separador-buho-real.webp"
+   "foto": "/feria-datos/fotos/separador-buho-estudio.webp"
   },
   {
    "id": "separador-elfo",
@@ -157,7 +157,7 @@
    "hay": null,
    "precio": 40,
    "bajoPedido": false,
-   "foto": "/feria-datos/fotos/separador-elfo-real.webp"
+   "foto": "/feria-datos/fotos/separador-elfo-estudio.webp"
   },
   {
    "id": "separador-sombrero",
@@ -167,7 +167,7 @@
    "hay": null,
    "precio": 40,
    "bajoPedido": false,
-   "foto": "/feria-datos/fotos/separador-sombrero-real.webp"
+   "foto": "/feria-datos/fotos/separador-sombrero-estudio.webp"
   },
   {
    "id": "abrelatas-flor",
@@ -177,7 +177,7 @@
    "hay": null,
    "precio": 25,
    "bajoPedido": false,
-   "foto": "/feria-datos/fotos/abrelatas-flor-real.webp",
+   "foto": "/feria-datos/fotos/abrelatas-flor-estudio.webp",
    "notas": "Llavero que abre latas"
   },
   {
@@ -221,7 +221,7 @@
    "hay": null,
    "precio": 10,
    "bajoPedido": false,
-   "foto": "/feria-datos/fotos/charm-real.webp",
+   "foto": "/feria-datos/fotos/charm-estudio.webp",
    "notas": "Patito, sandía, arcoíris, carita feliz y más",
    "enlace": "disenar/?producto=llavero"
   },
@@ -233,7 +233,7 @@
    "hay": null,
    "precio": 10,
    "bajoPedido": false,
-   "foto": "/feria-datos/fotos/letra-real.webp",
+   "foto": "/feria-datos/fotos/letra-estudio.webp",
    "notas": "Letra de dos colores · 9 combinaciones",
    "enlace": "disenar/?producto=llavero"
   },
@@ -276,7 +276,7 @@
    "hay": null,
    "precio": 30,
    "bajoPedido": false,
-   "foto": "/feria-datos/fotos/portaligas-real.webp",
+   "foto": "/feria-datos/fotos/portaligas-estudio.webp",
    "notas": "Fútbol, básquet o vóley"
   },
   {
@@ -287,7 +287,7 @@
    "hay": null,
    "precio": 10,
    "bajoPedido": false,
-   "foto": "/feria-datos/fotos/portaligas-nombre-real.webp",
+   "foto": "/feria-datos/fotos/portaligas-nombre-estudio.webp",
    "notas": "Personalízalo"
   },
   {
@@ -298,7 +298,7 @@
    "hay": null,
    "precio": 40,
    "bajoPedido": false,
-   "foto": "tv-retro.webp",
+   "foto": "/feria-datos/fotos/llavero-tv-estudio.webp",
    "notas": "Con tu foto"
   },
   {
@@ -337,7 +337,7 @@
    "hay": null,
    "precio": 20,
    "bajoPedido": false,
-   "foto": "/feria-datos/fotos/separador-cierre-real.webp"
+   "foto": "/feria-datos/fotos/separador-cierre-estudio.webp"
   },
   {
    "id": "fidget-cierre",
@@ -367,7 +367,7 @@
    "hay": null,
    "precio": 45,
    "bajoPedido": false,
-   "foto": "slinky.webp"
+   "foto": "/feria-datos/fotos/slinky-santa-estudio.webp"
   },
   {
    "id": "varita-pulpo",
@@ -377,7 +377,7 @@
    "hay": null,
    "precio": 40,
    "bajoPedido": false,
-   "foto": "/feria-datos/fotos/varita-pulpo-real.webp"
+   "foto": "/feria-datos/fotos/varita-pulpo-estudio.webp"
   },
   {
    "id": "mini-maleta",
@@ -387,7 +387,7 @@
    "hay": null,
    "precio": 45,
    "bajoPedido": false,
-   "foto": "maletita.webp"
+   "foto": "/feria-datos/fotos/mini-maleta-estudio.webp"
   },
   {
    "id": "alcancia-casete",
@@ -397,7 +397,7 @@
    "hay": null,
    "precio": 250,
    "bajoPedido": false,
-   "foto": "/feria-datos/fotos/alcancia-casete-real.webp"
+   "foto": "/feria-datos/fotos/alcancia-casete-estudio.webp"
   },
   {
    "id": "pluma-lapiz",
@@ -459,7 +459,7 @@
    "hay": null,
    "precio": 60,
    "bajoPedido": false,
-   "foto": "/feria-datos/fotos/dumpling-halloween-real.webp",
+   "foto": "/feria-datos/fotos/dumpling-halloween-estudio.webp",
    "notas": "Murciélago, manzana, dulce o zombi",
    "video": "/feria-datos/videos/dumpling-halloween.mp4"
   }
