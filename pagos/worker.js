@@ -11,7 +11,7 @@
  *   TOTP_<NOMBRE>      — Semilla base32 de cada persona (TOTP_ALE, TOTP_EMILIOPAPA…)
  *   TALLER_CLAVE       — Clave compartida entre el panel y el puente de casa
  *   FERIA_CLAVE        — Llave de las pantallas de la feria (solo ellas mandan cobros a la terminal)
- *   OPENAI_API_KEY, HIGGSFIELD_KEY (id:secreto), TRIPO_API_KEY — estudio IA del panel (ver ia.js)
+ *   OPENAI_API_KEY, HIGGSFIELD_KEY_ID + HIGGSFIELD_KEY_SECRET, TRIPO_API_KEY — estudio IA del panel (ver ia.js)
  *
  * Variables (en wrangler.toml):
  *   ORIGENES           — dominios permitidos, separados por coma

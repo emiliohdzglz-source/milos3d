@@ -534,7 +534,8 @@ modelo 3D → ⬇️ STL / 3MF, o 🧮 Cotizar con el tamaño que digas. Revisa 
 ```
 cd ~/MILOS3D/pagos
 npx wrangler secret put OPENAI_API_KEY     # platform.openai.com → API keys
-npx wrangler secret put HIGGSFIELD_KEY     # console.higgsfield.ai → API key, se pega como  ID:SECRETO
+npx wrangler secret put HIGGSFIELD_KEY_ID      # open.higgsfield.ai → API keys → el ID de la llave
+npx wrangler secret put HIGGSFIELD_KEY_SECRET  # el secreto (solo se ve una vez al crearla)
 npx wrangler secret put TRIPO_API_KEY      # developers.tripo3d.ai → API keys
 zsh ~/MILOS3D/taller/instalar-laminador.sh # pide la clave del taller y deja el laminador encendido
 ```

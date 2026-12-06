@@ -5,7 +5,8 @@
    (npx wrangler secret put …). El navegador nunca las ve.
 
      OPENAI_API_KEY   — ChatGPT imágenes (fotos de estudio, escenas)
-     HIGGSFIELD_KEY   — Higgsfield, en la forma  KEY_ID:KEY_SECRET
+     HIGGSFIELD_KEY_ID + HIGGSFIELD_KEY_SECRET — Higgsfield, cada pedazo aparte
+                        (o HIGGSFIELD_KEY ya junto, en la forma  KEY_ID:KEY_SECRET)
      TRIPO_API_KEY    — Tripo 3D (foto o texto → modelo → STL/3MF)
 
    Quién puede usarlo: solo el panel ya desbloqueado con el código de 2 pasos
@@ -134,8 +135,14 @@ async function openaiImagen(request, env) {
 /* ==========================================================
    Higgsfield
    ========================================================== */
+function higgsLlave(env) {
+  const id = (env.HIGGSFIELD_KEY_ID || "").trim(), sec = (env.HIGGSFIELD_KEY_SECRET || "").trim();
+  if (id && sec) return `${id}:${sec}`;
+  return (env.HIGGSFIELD_KEY || "").trim();
+}
+
 function higgsCab(env, extra = {}) {
-  return { "Authorization": `Key ${env.HIGGSFIELD_KEY}`, "Content-Type": "application/json", ...extra };
+  return { "Authorization": `Key ${higgsLlave(env)}`, "Content-Type": "application/json", ...extra };
 }
 
 async function higgsSubir(env, dataUrl) {
@@ -150,7 +157,7 @@ async function higgsSubir(env, dataUrl) {
 }
 
 async function higgsCrear(request, env) {
-  if (!env.HIGGSFIELD_KEY) return json({ error: "Falta la llave de Higgsfield en el servicio (HIGGSFIELD_KEY)." }, 503);
+  if (!higgsLlave(env)) return json({ error: "Falta la llave de Higgsfield en el servicio (HIGGSFIELD_KEY_ID y HIGGSFIELD_KEY_SECRET)." }, 503);
   const b = await request.json().catch(() => ({}));
   const modelo = String(b.modelo || "").replace(/^\/+/, "");
   // solo rutas de modelo; nada de /requests, /files ni cuentas
@@ -173,7 +180,7 @@ async function higgsCrear(request, env) {
 }
 
 async function higgsEstado(url, env) {
-  if (!env.HIGGSFIELD_KEY) return json({ error: "Falta HIGGSFIELD_KEY." }, 503);
+  if (!higgsLlave(env)) return json({ error: "Falta la llave de Higgsfield (HIGGSFIELD_KEY_ID y HIGGSFIELD_KEY_SECRET)." }, 503);
   const id = url.searchParams.get("id") || "";
   if (!/^[\w-]{6,80}$/.test(id)) return json({ error: "id inválido" }, 400);
   const r = await fetch(`${HIGGS}/requests/${id}/status`, { headers: higgsCab(env) });
@@ -413,7 +420,7 @@ export async function ia(request, url, env) {
     if (ruta === "salud" && m === "GET") {
       const visto = await env.PAGOS.get("lam:visto");
       return json({
-        openai: !!env.OPENAI_API_KEY, higgsfield: !!env.HIGGSFIELD_KEY, tripo: !!env.TRIPO_API_KEY,
+        openai: !!env.OPENAI_API_KEY, higgsfield: !!higgsLlave(env), tripo: !!env.TRIPO_API_KEY,
         casa: visto ? JSON.parse(visto) : null, uso: await usoHoy(env)
       });
     }
