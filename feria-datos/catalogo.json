@@ -434,6 +434,15 @@
    "bajoPedido": false,
    "foto": "fichas-conchita.webp",
    "notas": "10 piezas"
+  },
+  {
+   "id": "sobre-carta-nino-dios",
+   "hoja": "sobre carta nino dios",
+   "nombre": "Sobre carta niño dios",
+   "categoria": "Otro",
+   "hay": null,
+   "precio": 220,
+   "bajoPedido": false
   }
  ]
 }
