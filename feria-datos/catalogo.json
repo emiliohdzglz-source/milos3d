@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-05",
+ "fecha": "2026-12-06",
  "productos": [
   {
    "id": "portallaves-puerta",
@@ -450,6 +450,17 @@
    "bajoPedido": false,
    "foto": "/feria-datos/fotos/sobre-carta-nino-dios-real.webp",
    "notas": "Con el nombre de tu peque"
+  },
+  {
+   "id": "dumpling-halloween",
+   "hoja": "dumpling halloween",
+   "nombre": "Dumpling de Halloween con cápsula",
+   "categoria": "Juegos",
+   "hay": null,
+   "precio": 60,
+   "bajoPedido": false,
+   "foto": "/feria-datos/fotos/dumpling-halloween-real.webp",
+   "notas": "Murciélago, manzana, dulce o zombi"
   }
  ]
 }
