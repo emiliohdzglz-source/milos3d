@@ -134,6 +134,7 @@ function esUsarEnNuevo(d) {
   const h = Math.floor(d.s / 3600), m = Math.round((d.s % 3600) / 60);
   const pon = (sel, v) => { const el = $(sel); if (el) { el.value = v; el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true })); } };
   irA("nuevo");
+  if (window.irPaso) irPaso(4);   // directo al precio
   pon("#f-gramos", Math.round(d.g * 10) / 10);
   pon("#f-horas", m === 60 ? h + 1 : h);
   pon("#f-min", m === 60 ? 0 : m);

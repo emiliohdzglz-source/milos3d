@@ -138,7 +138,7 @@ let DB = { ajustes: { ...DEFAULTS }, productos: [], cotizaciones: [], pedidos: [
   folio: 1000, folioPed: 0 };
 let form = nuevoForm();
 let editandoId = null;
-let vistaActual = "nuevo";
+let vistaActual = "inicio";
 let filtroCat = "todos";
 let filtroCot = "todas";
 let filtroPed = "abiertos";
@@ -478,7 +478,10 @@ async function activarBiometrico(clave) {
 function irA(v) {
   vistaActual = v;
   $$(".view").forEach(el => el.hidden = el.id !== "view-" + v);
-  $$(".tab").forEach(b => b.classList.toggle("active", b.dataset.view === v));
+  $$(".tab[data-view]").forEach(b => b.classList.toggle("active", b.dataset.view === v));
+  $$(".tab[data-mas]").forEach(b => b.classList.toggle("active", b.dataset.mas.split(" ").includes(v)));
+  document.body.dataset.seccion = v;
+  if (window.panelSeccion) panelSeccion(v);   // panel.js: título, inicio, pasos
   window.scrollTo(0, 0);
   if (v === "catalogo") renderCatalogo();
   if (v === "cotiza") renderCotizaciones();
@@ -1055,7 +1058,7 @@ function pintarForm() {
   $("#photo-info").textContent = form.imagen ? "Foto lista" : (form.imagenPath ? "Usando la foto ya publicada" : "");
   $("#link-status").textContent = "";
   pintarMateriales(); pintarSwatches(); pintarFoto(); recalcular();
-  $("#view-nuevo .view-title").textContent = editandoId ? "Editar producto" : "Nuevo producto";
+  $("#view-nuevo .view-title").textContent = editandoId ? "Editar producto" : "Producto nuevo";
 }
 
 function generarDescripcion() {
@@ -3663,7 +3666,8 @@ function arrancar() {
   else { $("#sync-pill").textContent = "conecta el sitio"; $("#sync-pill").className = "pill bad"; }
 
   // Navegación
-  $$(".tab").forEach(b => b.addEventListener("click", () => irA(b.dataset.view)));
+  $$(".tab[data-view]").forEach(b => b.addEventListener("click", () => irA(b.dataset.view)));
+  if (window.panelArrancar) panelArrancar();   // panel.js: Crear, Más, pasos, Inicio
   $("#btn-lock").addEventListener("click", () => location.reload());
 
   // Foto
