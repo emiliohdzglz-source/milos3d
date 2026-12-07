@@ -174,7 +174,10 @@
    "Azul": "#6ec3ee",
    "Rosa": "#f04d6a",
    "Azul cielo": "#9fd6f3",
-   "Rosa pastel": "#f8c6d2"
+   "Rosa pastel": "#f8c6d2",
+   "Rojo": "#e0353f",
+   "Verde": "#3fae5f",
+   "Naranja": "#ff8c42"
   },
   "combos": [
    {
@@ -221,6 +224,26 @@
     "nombre": "Azul cielo/Rosa pastel",
     "fondo": "Azul cielo",
     "cara": "Rosa pastel"
+   },
+   {
+    "nombre": "Azul/Azul cielo",
+    "fondo": "Azul",
+    "cara": "Azul cielo"
+   },
+   {
+    "nombre": "Azul/Rojo",
+    "fondo": "Azul",
+    "cara": "Rojo"
+   },
+   {
+    "nombre": "Verde/Azul",
+    "fondo": "Verde",
+    "cara": "Azul"
+   },
+   {
+    "nombre": "Verde/Naranja",
+    "fondo": "Verde",
+    "cara": "Naranja"
    }
   ],
   "letras": {
@@ -233,7 +256,11 @@
     "Turquesa/Rosa": 5,
     "Morado/Turquesa": 1,
     "Rosa/Turquesa": 4,
-    "Azul cielo/Rosa pastel": 4
+    "Azul cielo/Rosa pastel": 4,
+    "Azul/Azul cielo": 5,
+    "Azul/Rojo": 6,
+    "Verde/Azul": 6,
+    "Verde/Naranja": 8
    },
    "B": {
     "Blanco/Morado": 2,
@@ -244,7 +271,11 @@
     "Turquesa/Rosa": 2,
     "Morado/Turquesa": 4,
     "Rosa/Turquesa": 2,
-    "Azul cielo/Rosa pastel": 2
+    "Azul cielo/Rosa pastel": 2,
+    "Azul/Azul cielo": 2,
+    "Azul/Rojo": 2,
+    "Verde/Azul": 2,
+    "Verde/Naranja": 2
    },
    "C": {
     "Blanco/Morado": 2,
@@ -255,7 +286,11 @@
     "Turquesa/Rosa": 2,
     "Morado/Turquesa": 4,
     "Rosa/Turquesa": 2,
-    "Azul cielo/Rosa pastel": 1
+    "Azul cielo/Rosa pastel": 1,
+    "Azul/Azul cielo": 1,
+    "Azul/Rojo": 2,
+    "Verde/Azul": 2,
+    "Verde/Naranja": 2
    },
    "D": {
     "Blanco/Morado": 2,
@@ -266,7 +301,11 @@
     "Turquesa/Rosa": 1,
     "Morado/Turquesa": 3,
     "Rosa/Turquesa": 2,
-    "Azul cielo/Rosa pastel": 2
+    "Azul cielo/Rosa pastel": 2,
+    "Azul/Azul cielo": 2,
+    "Azul/Rojo": 2,
+    "Verde/Azul": 1,
+    "Verde/Naranja": 2
    },
    "E": {
     "Blanco/Morado": 7,
@@ -277,7 +316,11 @@
     "Turquesa/Rosa": 7,
     "Morado/Turquesa": 3,
     "Rosa/Turquesa": 6,
-    "Azul cielo/Rosa pastel": 6
+    "Azul cielo/Rosa pastel": 6,
+    "Azul/Azul cielo": 4,
+    "Azul/Rojo": 5,
+    "Verde/Azul": 4,
+    "Verde/Naranja": 3
    },
    "F": {
     "Blanco/Morado": 2,
@@ -288,7 +331,11 @@
     "Turquesa/Rosa": 2,
     "Morado/Turquesa": 3,
     "Rosa/Turquesa": 2,
-    "Azul cielo/Rosa pastel": 2
+    "Azul cielo/Rosa pastel": 2,
+    "Azul/Azul cielo": 2,
+    "Azul/Rojo": 2,
+    "Verde/Azul": 2,
+    "Verde/Naranja": 2
    },
    "G": {
     "Blanco/Morado": 2,
@@ -299,7 +346,11 @@
     "Turquesa/Rosa": 2,
     "Morado/Turquesa": 2,
     "Rosa/Turquesa": 2,
-    "Azul cielo/Rosa pastel": 2
+    "Azul cielo/Rosa pastel": 2,
+    "Azul/Azul cielo": 2,
+    "Azul/Rojo": 2,
+    "Verde/Azul": 1,
+    "Verde/Naranja": 2
    },
    "H": {
     "Blanco/Morado": 2,
@@ -310,7 +361,11 @@
     "Turquesa/Rosa": 1,
     "Morado/Turquesa": 2,
     "Rosa/Turquesa": 2,
-    "Azul cielo/Rosa pastel": 1
+    "Azul cielo/Rosa pastel": 1,
+    "Azul/Azul cielo": 1,
+    "Azul/Rojo": 2,
+    "Verde/Azul": 2,
+    "Verde/Naranja": 2
    },
    "I": {
     "Blanco/Morado": 4,
@@ -321,7 +376,11 @@
     "Turquesa/Rosa": 3,
     "Morado/Turquesa": 0,
     "Rosa/Turquesa": 3,
-    "Azul cielo/Rosa pastel": 3
+    "Azul cielo/Rosa pastel": 3,
+    "Azul/Azul cielo": 2,
+    "Azul/Rojo": 2,
+    "Verde/Azul": 1,
+    "Verde/Naranja": 3
    },
    "J": {
     "Blanco/Morado": 2,
@@ -332,7 +391,11 @@
     "Turquesa/Rosa": 0,
     "Morado/Turquesa": 2,
     "Rosa/Turquesa": 1,
-    "Azul cielo/Rosa pastel": 2
+    "Azul cielo/Rosa pastel": 2,
+    "Azul/Azul cielo": 1,
+    "Azul/Rojo": 2,
+    "Verde/Azul": 1,
+    "Verde/Naranja": 2
    },
    "K": {
     "Blanco/Morado": 1,
@@ -343,7 +406,11 @@
     "Turquesa/Rosa": 1,
     "Morado/Turquesa": 2,
     "Rosa/Turquesa": 1,
-    "Azul cielo/Rosa pastel": 1
+    "Azul cielo/Rosa pastel": 1,
+    "Azul/Azul cielo": 2,
+    "Azul/Rojo": 2,
+    "Verde/Azul": 2,
+    "Verde/Naranja": 2
    },
    "L": {
     "Blanco/Morado": 3,
@@ -354,7 +421,11 @@
     "Turquesa/Rosa": 3,
     "Morado/Turquesa": 1,
     "Rosa/Turquesa": 3,
-    "Azul cielo/Rosa pastel": 4
+    "Azul cielo/Rosa pastel": 4,
+    "Azul/Azul cielo": 1,
+    "Azul/Rojo": 1,
+    "Verde/Azul": 2,
+    "Verde/Naranja": 2
    },
    "M": {
     "Blanco/Morado": 1,
@@ -365,7 +436,11 @@
     "Turquesa/Rosa": 0,
     "Morado/Turquesa": 1,
     "Rosa/Turquesa": 1,
-    "Azul cielo/Rosa pastel": 1
+    "Azul cielo/Rosa pastel": 1,
+    "Azul/Azul cielo": 3,
+    "Azul/Rojo": 3,
+    "Verde/Azul": 4,
+    "Verde/Naranja": 4
    },
    "N": {
     "Blanco/Morado": 0,
@@ -376,7 +451,11 @@
     "Turquesa/Rosa": 0,
     "Morado/Turquesa": 0,
     "Rosa/Turquesa": 1,
-    "Azul cielo/Rosa pastel": 0
+    "Azul cielo/Rosa pastel": 0,
+    "Azul/Azul cielo": 3,
+    "Azul/Rojo": 1,
+    "Verde/Azul": 2,
+    "Verde/Naranja": 2
    },
    "Ñ": {
     "Blanco/Morado": 0,
@@ -387,7 +466,11 @@
     "Turquesa/Rosa": 0,
     "Morado/Turquesa": 0,
     "Rosa/Turquesa": 0,
-    "Azul cielo/Rosa pastel": 0
+    "Azul cielo/Rosa pastel": 0,
+    "Azul/Azul cielo": 2,
+    "Azul/Rojo": 2,
+    "Verde/Azul": 2,
+    "Verde/Naranja": 2
    },
    "O": {
     "Blanco/Morado": 4,
@@ -398,7 +481,11 @@
     "Turquesa/Rosa": 3,
     "Morado/Turquesa": 2,
     "Rosa/Turquesa": 3,
-    "Azul cielo/Rosa pastel": 3
+    "Azul cielo/Rosa pastel": 3,
+    "Azul/Azul cielo": 1,
+    "Azul/Rojo": 4,
+    "Verde/Azul": 2,
+    "Verde/Naranja": 2
    },
    "P": {
     "Blanco/Morado": 3,
@@ -409,7 +496,11 @@
     "Turquesa/Rosa": 4,
     "Morado/Turquesa": 6,
     "Rosa/Turquesa": 4,
-    "Azul cielo/Rosa pastel": 3
+    "Azul cielo/Rosa pastel": 3,
+    "Azul/Azul cielo": 2,
+    "Azul/Rojo": 2,
+    "Verde/Azul": 2,
+    "Verde/Naranja": 2
    },
    "Q": {
     "Blanco/Morado": 0,
@@ -420,7 +511,11 @@
     "Turquesa/Rosa": 0,
     "Morado/Turquesa": 2,
     "Rosa/Turquesa": 0,
-    "Azul cielo/Rosa pastel": 0
+    "Azul cielo/Rosa pastel": 0,
+    "Azul/Azul cielo": 2,
+    "Azul/Rojo": 2,
+    "Verde/Azul": 2,
+    "Verde/Naranja": 2
    },
    "R": {
     "Blanco/Morado": 1,
@@ -431,7 +526,11 @@
     "Turquesa/Rosa": 0,
     "Morado/Turquesa": 1,
     "Rosa/Turquesa": 0,
-    "Azul cielo/Rosa pastel": 3
+    "Azul cielo/Rosa pastel": 3,
+    "Azul/Azul cielo": 2,
+    "Azul/Rojo": 3,
+    "Verde/Azul": 3,
+    "Verde/Naranja": 3
    },
    "S": {
     "Blanco/Morado": 0,
@@ -442,7 +541,11 @@
     "Turquesa/Rosa": 2,
     "Morado/Turquesa": 2,
     "Rosa/Turquesa": 0,
-    "Azul cielo/Rosa pastel": 1
+    "Azul cielo/Rosa pastel": 1,
+    "Azul/Azul cielo": 2,
+    "Azul/Rojo": 2,
+    "Verde/Azul": 2,
+    "Verde/Naranja": 2
    },
    "T": {
     "Blanco/Morado": 2,
@@ -453,7 +556,11 @@
     "Turquesa/Rosa": 2,
     "Morado/Turquesa": 3,
     "Rosa/Turquesa": 2,
-    "Azul cielo/Rosa pastel": 1
+    "Azul cielo/Rosa pastel": 1,
+    "Azul/Azul cielo": 1,
+    "Azul/Rojo": 2,
+    "Verde/Azul": 3,
+    "Verde/Naranja": 2
    },
    "U": {
     "Blanco/Morado": 3,
@@ -464,7 +571,11 @@
     "Turquesa/Rosa": 3,
     "Morado/Turquesa": 2,
     "Rosa/Turquesa": 3,
-    "Azul cielo/Rosa pastel": 2
+    "Azul cielo/Rosa pastel": 2,
+    "Azul/Azul cielo": 2,
+    "Azul/Rojo": 2,
+    "Verde/Azul": 2,
+    "Verde/Naranja": 1
    },
    "V": {
     "Blanco/Morado": 0,
@@ -475,7 +586,11 @@
     "Turquesa/Rosa": 0,
     "Morado/Turquesa": 5,
     "Rosa/Turquesa": 0,
-    "Azul cielo/Rosa pastel": 0
+    "Azul cielo/Rosa pastel": 0,
+    "Azul/Azul cielo": 1,
+    "Azul/Rojo": 2,
+    "Verde/Azul": 2,
+    "Verde/Naranja": 2
    },
    "W": {
     "Blanco/Morado": 0,
@@ -486,7 +601,11 @@
     "Turquesa/Rosa": 0,
     "Morado/Turquesa": 0,
     "Rosa/Turquesa": 0,
-    "Azul cielo/Rosa pastel": 0
+    "Azul cielo/Rosa pastel": 0,
+    "Azul/Azul cielo": 3,
+    "Azul/Rojo": 1,
+    "Verde/Azul": 1,
+    "Verde/Naranja": 2
    },
    "X": {
     "Blanco/Morado": 0,
@@ -497,7 +616,11 @@
     "Turquesa/Rosa": 0,
     "Morado/Turquesa": 2,
     "Rosa/Turquesa": 0,
-    "Azul cielo/Rosa pastel": 0
+    "Azul cielo/Rosa pastel": 0,
+    "Azul/Azul cielo": 2,
+    "Azul/Rojo": 2,
+    "Verde/Azul": 2,
+    "Verde/Naranja": 2
    },
    "Y": {
     "Blanco/Morado": 2,
@@ -508,7 +631,11 @@
     "Turquesa/Rosa": 2,
     "Morado/Turquesa": 3,
     "Rosa/Turquesa": 2,
-    "Azul cielo/Rosa pastel": 2
+    "Azul cielo/Rosa pastel": 2,
+    "Azul/Azul cielo": 2,
+    "Azul/Rojo": 2,
+    "Verde/Azul": 2,
+    "Verde/Naranja": 2
    },
    "Z": {
     "Blanco/Morado": 0,
@@ -519,34 +646,38 @@
     "Turquesa/Rosa": 0,
     "Morado/Turquesa": 0,
     "Rosa/Turquesa": 0,
-    "Azul cielo/Rosa pastel": 0
+    "Azul cielo/Rosa pastel": 0,
+    "Azul/Azul cielo": 2,
+    "Azul/Rojo": 2,
+    "Verde/Azul": 2,
+    "Verde/Naranja": 2
    }
   }
  },
  "charms": {
-  "estrella-fugaz": null,
-  "patito": null,
-  "sandia": null,
-  "gatita-con-mono": null,
-  "carita-feliz": null,
-  "ranita": null,
-  "perrito-blanco": null,
-  "pinguino-travieso": null,
-  "cuadrito-azul": null,
-  "perrito-orejon": null,
-  "arcoiris": null,
-  "corazon": null,
-  "nino-de-lentes": null,
-  "nina-de-rizos": null,
-  "luna": null,
-  "nube": null,
+  "estrella-fugaz": 0,
+  "patito": 2,
+  "sandia": 6,
+  "hello-kitty": 4,
+  "carita-feliz": 5,
+  "keroppi": 8,
+  "pochacco": 0,
+  "badtz-maru": 6,
+  "cuadrito-azul": 4,
+  "cinnamoroll": 1,
+  "arcoiris": 2,
+  "corazon": 14,
+  "harry-potter": 12,
+  "hermione": 9,
+  "luna": 4,
+  "nube": 1,
   "cuenta-lila": null,
   "cuenta-rosa": null,
   "cuenta-lila-acanalada": null,
-  "nino-pelirrojo": null,
-  "estrella": null,
-  "lentes-de-sol": null,
-  "globo": null,
+  "ron-weasley": 12,
+  "estrella": 9,
+  "lentes-de-sol": 2,
+  "globo": 3,
   "sol": null,
   "hongo": null,
   "helado": null,
@@ -561,7 +692,18 @@
   "ganso": null,
   "medusa": null,
   "cuenta-azul": null,
-  "huellita": null,
-  "pinguino": null
+  "huellita": 5,
+  "pinguino": 17,
+  "six-seven": 2,
+  "control-playstation": 8,
+  "nintendo-switch": 6,
+  "gameboy": 2,
+  "arcade": 10,
+  "control-nintendo": 10,
+  "pelota-futbol": 2,
+  "pelota-basquet": 3,
+  "pacman": 5,
+  "fantasma-azul": 2,
+  "fantasma-rojo": 3
  }
 }
