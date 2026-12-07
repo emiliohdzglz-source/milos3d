@@ -130,7 +130,9 @@ const FeriaXLSX = (() => {
   /* Lee la hoja activa (la que abre Excel; si no dice, la primera) y devuelve
      filas como openpyxl con values_only: desde la fila 1, todas del mismo largo.
      Números → number, texto → string, verdadero/falso → boolean, fechas → Date. */
-  async function leerHoja(bytes) {
+  /* nombre (opcional): número = esa hoja por orden (0 = la primera); texto = la hoja cuyo nombre contiene ese
+     texto (sin importar mayúsculas), y si no hay, null. Sin nombre: la hoja activa. */
+  async function leerHoja(bytes, nombre) {
     let zip;
     try { zip = await abrirZip(bytes); } catch (e) { throw new Error("NO_XLSX"); }
     const wb = await zip.texto("xl/workbook.xml");
@@ -140,7 +142,9 @@ const FeriaXLSX = (() => {
     if (!hojas.length) throw new Error("NO_XLSX");
     const vista = /<workbookView\b[^>]*>/.exec(wb);
     const activa = vista ? +(attrs(vista[0]).activeTab || 0) : 0;
-    const hoja = hojas[activa] || hojas[0];
+    let hoja = hojas[activa] || hojas[0];
+    if (typeof nombre === "number") hoja = hojas[nombre] || hojas[0];
+    else if (nombre) { hoja = hojas.find(h => String(h.name || "").toUpperCase().includes(String(nombre).toUpperCase())); if (!hoja) return null; }
     const rid = hoja["r:id"] || Object.entries(hoja).find(([k]) => /:id$/.test(k))?.[1];
 
     const rels = await zip.texto("xl/_rels/workbook.xml.rels") || "";
@@ -263,7 +267,42 @@ const FeriaXLSX = (() => {
   const TIPOS = { "INICIO": "Inicio", "INICIO SIN LLAVERO": "Inicio sin llavero", "MEDIO": "Medio", "FINAL": "Final", "1 PIECE": "Una pieza" };
   const HEX_LETRA = { "blanco": "#f4f2ec", "morado": "#8a63cf", "amarillo": "#f6e04a", "turquesa": "#45c6cf", "azul": "#6ec3ee",
     "rosa": "#f04d6a", "azul cielo": "#9fd6f3", "rosa pastel": "#f8c6d2", "rojo": "#e0353f", "verde": "#3fae5f",
-    "naranja": "#ff8c42", "negro": "#25262c", "lila": "#b79cf5", "menta": "#7fd8c8", "rosa fosfo": "#ff2d87" };
+    "naranja": "#ff8c42", "negro": "#25262c", "lila": "#b79cf5", "menta": "#7fd8c8", "rosa fosfo": "#ff2d87",
+    "beige": "#e8dcc0" };
+  /* "BLANCO CON NEGRO" / "Beige/Verde" -> [fondo, cara] */
+  const comboDe = (t) => { const p = String(t).trim().split(/\s*\/\s*|\s+con\s+/i).filter(x => x.trim()).map(nombreColor); return [p[0], p[1] || p[0]]; };
+  /* Hoja «LETRAS CLICKERS»: LETRA | BLANCO CON NEGRO | BEIGE/VERDE | … | TOTAL (igual que inventario_clickers.py) */
+  function leerLetrasClicker(filas, viejo, avisos) {
+    if (!filas || !filas.length) return null;
+    const vh = ((viejo || {}).letrasClicker || {}).colores || {};
+    let combos = []; const col = {};
+    (filas[0] || []).forEach((v, j) => {
+      const t = j > 0 && txt(v); if (!t || t.toUpperCase() === "TOTAL") return;
+      const [fondo, cara] = comboDe(t);
+      combos.push({ nombre: `${fondo}/${cara}`, fondo, cara }); col[j] = `${fondo}/${cara}`;
+    });
+    const filasAbc = filas.slice(1).filter(f => txt(f[0]) && txt(f[0]).length <= 2);
+    Object.entries(col).forEach(([j, n]) => {
+      if (filasAbc.every(f => enteroN(f[+j]) == null)) {
+        avisos.push(`Letras de clicker ${n}: columna vacía, no se ofrecen`); delete col[j]; combos = combos.filter(c => c.nombre !== n);
+      }
+    });
+    const abc = {};
+    for (const f of filas.slice(1)) {
+      const L = txt(f[0]); if (!L) continue;
+      if (L.length > 2) break;
+      const vals = {}; let alguna = false;
+      Object.entries(col).forEach(([j, n]) => { const v = enteroN(f[+j]); if (v != null) alguna = true; vals[n] = v || 0; });
+      abc[L.toUpperCase()] = alguna ? vals : null;
+    }
+    const tonos = {};
+    combos.forEach(c => [c.fondo, c.cara].forEach(n => {
+      let h = vh[n] || HEX_LETRA[n.toLowerCase()];
+      if (!h) { avisos.push(`Color de letra de clicker sin tono: ${n}`); h = "#cccccc"; }
+      tonos[n] = h;
+    }));
+    return { colores: tonos, combos, letras: abc };
+  }
   const nombreColor = (t) => { const s = String(t).trim().split(/\s+/).join(" ").toLowerCase(); return s.slice(0, 1).toUpperCase() + s.slice(1); };
   const claveId = (t) => String(t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
   const txt = (v) => (typeof v === "string" && v.trim()) ? v.trim() : null;
@@ -274,7 +313,7 @@ const FeriaXLSX = (() => {
   /* viejo = el inventario-clickers.json que ya está publicado (de ahí salen los hex
      y los símbolos). Los colores nuevos salen en `nuevos` con hex null: el panel le
      pregunta el tono a quien subió el Excel. */
-  function leerClickers(filas, viejo) {
+  function leerClickers(filas, viejo, filasLetrasClicker) {
     viejo = viejo || { colores: [] };
     const hexDe = {};
     (viejo.colores || []).forEach(c => { hexDe[String(c.nombre).toLowerCase()] = c.hex; });
@@ -348,6 +387,8 @@ const FeriaXLSX = (() => {
       filas.slice(iCharm + 1).forEach(f => { const n = txt(f[0]); if (n) charms[claveId(n)] = enteroN(f[1]); });
       inventario.charms = charms;
     }
+    const lc = leerLetrasClicker(filasLetrasClicker, viejo, avisos);
+    if (lc) inventario.letrasClicker = lc;
     return { inventario, nuevos, repetidas, avisos };
   }
 

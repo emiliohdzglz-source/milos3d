@@ -101,13 +101,27 @@
   {
    "id": "letra-gato",
    "hoja": "letra para clicker gato navideno",
-   "nombre": "Letra para clicker gatito",
-   "categoria": "Navidad",
+   "nombre": "Letra para clicker",
+   "categoria": "Clickers",
    "hay": null,
    "precio": 10,
    "bajoPedido": false,
-   "foto": "gato-letra.webp",
-   "notas": "Agrégale la inicial"
+   "foto": "/feria-datos/fotos/letra-clicker-regalo.webp",
+   "notas": "Para cualquier clicker · agrégale tu inicial",
+   "fotos": [
+    {
+     "foto": "/feria-datos/fotos/letra-clicker-regalo.webp",
+     "texto": "Gatito regalo"
+    },
+    {
+     "foto": "/feria-datos/fotos/letra-clicker-bota.webp",
+     "texto": "Gatito bota"
+    },
+    {
+     "foto": "/feria-datos/fotos/letra-clicker-balon.webp",
+     "texto": "Balón"
+    }
+   ]
   },
   {
    "id": "clicker-gato-regalo",
@@ -296,7 +310,17 @@
    "hay": null,
    "precio": 20,
    "bajoPedido": false,
-   "foto": "clicker-futbol.webp"
+   "foto": "/feria-datos/fotos/clicker-futbol-real.webp",
+   "fotos": [
+    {
+     "foto": "/feria-datos/fotos/clicker-futbol-real.webp",
+     "texto": "Foto real"
+    },
+    {
+     "foto": "/feria-datos/fotos/clicker-futbol-estudio.webp",
+     "texto": "De cerca"
+    }
+   ]
   },
   {
    "id": "portaligas",
@@ -347,7 +371,8 @@
    "categoria": "Escuela",
    "hay": null,
    "precio": 100,
-   "bajoPedido": false
+   "bajoPedido": false,
+   "foto": "/feria-datos/fotos/estuchera-marcatextos-real.webp"
   },
   {
    "id": "separador-clip",

@@ -502,10 +502,10 @@ async function ferTomarFoto(id, file) {
 /* ==========================================================
    EXCEL DESDE EL CELULAR
    ========================================================== */
-async function ferLeerExcel(file) {
+async function ferLeerExcel(file, hoja) {
   if (!/\.xlsx$/i.test(file.name) && !/spreadsheetml/.test(file.type))
     throw new Error("Ese archivo no es .xlsx. Si lo tienes en Numbers: Compartir → Exportar → Excel.");
-  try { return await FeriaXLSX.leerHoja(await file.arrayBuffer()); }
+  try { return await FeriaXLSX.leerHoja(await file.arrayBuffer(), hoja); }
   catch (e) { console.error(e); throw new Error("No pude abrir ese Excel. ¿Es el archivo correcto, en formato .xlsx?"); }
 }
 
@@ -559,7 +559,8 @@ async function ferExcelClickers(file) {
   let r;
   try {
     const filas = await ferLeerExcel(file);
-    r = FeriaXLSX.leerClickers(filas, FER.inventario || FER.base.inventario || { colores: [] });
+    const filasLC = await ferLeerExcel(file, "LETRAS CLICKER");
+    r = FeriaXLSX.leerClickers(filas, FER.inventario || FER.base.inventario || { colores: [] }, filasLC);
     if (!r.inventario.colores.length) throw new Error(r.avisos.join(". ") || "No encontré colores en el Excel.");
   } catch (e) { unbusy(); return mostrarHoja("🔘 Excel de clickers", `<p class="alerta">${esc(e.message)}</p>`, `<button class="btn btn-ghost" onclick="cerrarHoja()">Cerrar</button>`); }
   unbusy();

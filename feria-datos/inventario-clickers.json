@@ -705,5 +705,234 @@
   "pacman": 5,
   "fantasma-azul": 2,
   "fantasma-rojo": 3
+ },
+ "letrasClicker": {
+  "colores": {
+   "Blanco": "#f4f2ec",
+   "Negro": "#25262c",
+   "Beige": "#e8dcc0",
+   "Verde": "#3fae5f",
+   "Lila": "#b79cf5",
+   "Morado": "#8a63cf",
+   "Azul": "#6ec3ee"
+  },
+  "combos": [
+   {
+    "nombre": "Blanco/Negro",
+    "fondo": "Blanco",
+    "cara": "Negro"
+   },
+   {
+    "nombre": "Beige/Verde",
+    "fondo": "Beige",
+    "cara": "Verde"
+   },
+   {
+    "nombre": "Blanco/Lila",
+    "fondo": "Blanco",
+    "cara": "Lila"
+   },
+   {
+    "nombre": "Blanco/Morado",
+    "fondo": "Blanco",
+    "cara": "Morado"
+   },
+   {
+    "nombre": "Blanco/Azul",
+    "fondo": "Blanco",
+    "cara": "Azul"
+   }
+  ],
+  "letras": {
+   "A": {
+    "Blanco/Negro": 22,
+    "Beige/Verde": 0,
+    "Blanco/Lila": 0,
+    "Blanco/Morado": 0,
+    "Blanco/Azul": 0
+   },
+   "B": {
+    "Blanco/Negro": 13,
+    "Beige/Verde": 5,
+    "Blanco/Lila": 6,
+    "Blanco/Morado": 7,
+    "Blanco/Azul": 7
+   },
+   "C": {
+    "Blanco/Negro": 21,
+    "Beige/Verde": 9,
+    "Blanco/Lila": 11,
+    "Blanco/Morado": 9,
+    "Blanco/Azul": 10
+   },
+   "D": {
+    "Blanco/Negro": 16,
+    "Beige/Verde": 3,
+    "Blanco/Lila": 7,
+    "Blanco/Morado": 8,
+    "Blanco/Azul": 3
+   },
+   "E": {
+    "Blanco/Negro": 15,
+    "Beige/Verde": 5,
+    "Blanco/Lila": 5,
+    "Blanco/Morado": 7,
+    "Blanco/Azul": 3
+   },
+   "F": {
+    "Blanco/Negro": 7,
+    "Beige/Verde": 5,
+    "Blanco/Lila": 4,
+    "Blanco/Morado": 6,
+    "Blanco/Azul": 4
+   },
+   "G": {
+    "Blanco/Negro": 5,
+    "Beige/Verde": 5,
+    "Blanco/Lila": 5,
+    "Blanco/Morado": 5,
+    "Blanco/Azul": 4
+   },
+   "H": {
+    "Blanco/Negro": 12,
+    "Beige/Verde": 3,
+    "Blanco/Lila": 0,
+    "Blanco/Morado": 3,
+    "Blanco/Azul": 2
+   },
+   "I": {
+    "Blanco/Negro": 23,
+    "Beige/Verde": 0,
+    "Blanco/Lila": 0,
+    "Blanco/Morado": 0,
+    "Blanco/Azul": 0
+   },
+   "J": {
+    "Blanco/Negro": 22,
+    "Beige/Verde": 0,
+    "Blanco/Lila": 0,
+    "Blanco/Morado": 0,
+    "Blanco/Azul": 0
+   },
+   "K": {
+    "Blanco/Negro": 22,
+    "Beige/Verde": 3,
+    "Blanco/Lila": 2,
+    "Blanco/Morado": 1,
+    "Blanco/Azul": 2
+   },
+   "L": {
+    "Blanco/Negro": 20,
+    "Beige/Verde": 0,
+    "Blanco/Lila": 0,
+    "Blanco/Morado": 0,
+    "Blanco/Azul": 0
+   },
+   "M": {
+    "Blanco/Negro": 14,
+    "Beige/Verde": 9,
+    "Blanco/Lila": 9,
+    "Blanco/Morado": 6,
+    "Blanco/Azul": 7
+   },
+   "N": {
+    "Blanco/Negro": 27,
+    "Beige/Verde": 0,
+    "Blanco/Lila": 0,
+    "Blanco/Morado": 0,
+    "Blanco/Azul": 0
+   },
+   "Ñ": {
+    "Blanco/Negro": 0,
+    "Beige/Verde": 0,
+    "Blanco/Lila": 0,
+    "Blanco/Morado": 0,
+    "Blanco/Azul": 0
+   },
+   "O": {
+    "Blanco/Negro": 18,
+    "Beige/Verde": 0,
+    "Blanco/Lila": 0,
+    "Blanco/Morado": 0,
+    "Blanco/Azul": 0
+   },
+   "P": {
+    "Blanco/Negro": 18,
+    "Beige/Verde": 4,
+    "Blanco/Lila": 4,
+    "Blanco/Morado": 5,
+    "Blanco/Azul": 4
+   },
+   "Q": {
+    "Blanco/Negro": 6,
+    "Beige/Verde": 3,
+    "Blanco/Lila": 3,
+    "Blanco/Morado": 2,
+    "Blanco/Azul": 3
+   },
+   "R": {
+    "Blanco/Negro": 18,
+    "Beige/Verde": 0,
+    "Blanco/Lila": 0,
+    "Blanco/Morado": 0,
+    "Blanco/Azul": 0
+   },
+   "S": {
+    "Blanco/Negro": 16,
+    "Beige/Verde": 1,
+    "Blanco/Lila": 2,
+    "Blanco/Morado": 3,
+    "Blanco/Azul": 0
+   },
+   "T": {
+    "Blanco/Negro": 14,
+    "Beige/Verde": 0,
+    "Blanco/Lila": 0,
+    "Blanco/Morado": 1,
+    "Blanco/Azul": 0
+   },
+   "U": {
+    "Blanco/Negro": 9,
+    "Beige/Verde": 0,
+    "Blanco/Lila": 0,
+    "Blanco/Morado": 0,
+    "Blanco/Azul": 0
+   },
+   "V": {
+    "Blanco/Negro": 5,
+    "Beige/Verde": 3,
+    "Blanco/Lila": 3,
+    "Blanco/Morado": 3,
+    "Blanco/Azul": 2
+   },
+   "W": {
+    "Blanco/Negro": 0,
+    "Beige/Verde": 0,
+    "Blanco/Lila": 0,
+    "Blanco/Morado": 0,
+    "Blanco/Azul": 0
+   },
+   "X": {
+    "Blanco/Negro": 3,
+    "Beige/Verde": 3,
+    "Blanco/Lila": 3,
+    "Blanco/Morado": 3,
+    "Blanco/Azul": 3
+   },
+   "Y": {
+    "Blanco/Negro": 4,
+    "Beige/Verde": 3,
+    "Blanco/Lila": 2,
+    "Blanco/Morado": 2,
+    "Blanco/Azul": 3
+   },
+   "Z": {
+    "Blanco/Negro": 6,
+    "Beige/Verde": 3,
+    "Blanco/Lila": 3,
+    "Blanco/Morado": 3,
+    "Blanco/Azul": 3
+   }
+  }
  }
 }
