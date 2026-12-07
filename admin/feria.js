@@ -17,7 +17,7 @@ const FERIA_LS = "milos3d_feria_borrador_v1";
 const FER_CAT = "feria-datos/catalogo.json";
 const FER_INV = "feria-datos/inventario-clickers.json";
 const FER_CATEGORIAS = ["Navidad", "Llaveros", "Clickers", "Escuela", "Casa", "Juegos", "Otro"];
-const FER_TIPOS = ["Inicio", "Inicio sin llavero", "Medio", "Final"];
+const FER_TIPOS = ["Inicio", "Inicio sin llavero", "Medio", "Final", "Una pieza"];
 // Lo único que esta pantalla tiene permitido escribir en el repositorio.
 const FER_PERMITIDO = /^feria-datos\/(catalogo\.json|inventario-clickers\.json|fotos\/[a-z0-9][a-z0-9-]*\.(webp|jpg)|videos\/[a-z0-9][a-z0-9-]*\.mp4)$/;
 
