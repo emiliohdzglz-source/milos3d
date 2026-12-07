@@ -160,6 +160,15 @@ function ferCambiosInventario(nuevo, viejo) {
       if (a[L] !== d[L]) l.push(`Letras ${t} ${L}: ${a[L] ?? "—"} → ${d[L] ?? "—"}`);
     });
   });
+  // letras de clicker (hoja LETRAS CLICKERS)
+  const ca0 = viejo.letrasClicker?.letras || {}, cd0 = nuevo.letrasClicker?.letras || {};
+  new Set([...Object.keys(ca0), ...Object.keys(cd0)]).forEach(L => {
+    const a = ca0[L], d = cd0[L];
+    if (JSON.stringify(a) === JSON.stringify(d)) return;
+    if (d == null) { l.push(`Letra de clicker ${L}: sin contar`); return; }
+    const cambios = Object.keys(d).filter(c => (a?.[c] ?? null) !== d[c]).map(c => `${c} ${a?.[c] ?? "—"}→${d[c]}`);
+    if (cambios.length) l.push(`Letra de clicker ${L}: ${cambios.slice(0, 3).join(", ")}${cambios.length > 3 ? "…" : ""}`);
+  });
   // letras de llavero (por combinación de colores) y charms
   const la = viejo.letrasLlavero?.letras || {}, ld = nuevo.letrasLlavero?.letras || {};
   new Set([...Object.keys(la), ...Object.keys(ld)]).forEach(L => {
@@ -312,8 +321,21 @@ function ferPintarInventario() {
         <span class="grow"><b>${esc(c.nombre)}</b><br><small class="muted">${FER_TIPOS.map(t => `${t.replace("Inicio sin llavero", "Sin llavero")} ${num(i.bases?.[c.nombre]?.[t])}`).join(" · ")}</small></span>
         <b>${total(c.nombre)}</b>
       </div>`).join("")}</div>
-    <p class="small"><b>Letras niñas:</b> ${letras("ninas")}</p>
-    <p class="small"><b>Letras niños:</b> ${letras("ninos")}</p>${ferPintarLlavero(i)}`;
+    ${["ninas", "ninos"].filter(k => Object.keys(i.letras?.[k] || {}).length).map(k =>
+      `<p class="small"><b>Letras ${k === "ninas" ? "niñas" : "niños"}:</b> ${letras(k)}</p>`).join("")}${ferPintarLetrasClicker(i)}${ferPintarLlavero(i)}`;
+}
+
+/* Letras de clicker de la hoja «LETRAS CLICKERS»: total por letra (sumando combinaciones) y total por combinación. */
+function ferPintarLetrasClicker(i) {
+  const LC = i.letrasClicker; if (!LC?.combos?.length) return "";
+  const celdas = Object.entries(LC.letras || {}).map(([L, v]) => {
+    if (v == null) return `<span class="inv-sin" title="Sin contar">${esc(L)} ?</span>`;
+    const n = Object.values(v).reduce((a, b) => a + num(b), 0);
+    const por = Object.entries(v).filter(([, k]) => k > 0).map(([c, k]) => `${c}: ${k}`).join("\n");
+    return `<span class="${n ? "" : "inv-alerta"}" title="${esc(por || "No hay")}">${esc(L)} ${n}</span>`;
+  }).join(" · ");
+  const porCombo = LC.combos.map(c => `${esc(c.nombre)} ${Object.values(LC.letras || {}).reduce((a, v) => a + num(v?.[c.nombre]), 0)}`).join(" · ");
+  return `<p class="small"><b>Letras de clicker</b> (${LC.combos.length} combinaciones):<br>${celdas}<br><small class="muted">${porCombo}</small></p>`;
 }
 
 /* Letras de llavero (cuántas hay de cada letra, sumando todas las combinaciones de color) y charms.
@@ -570,7 +592,7 @@ async function ferExcelClickers(file) {
   const cambios = ferCambiosInventario(inv, FER.inventario);
   mostrarHoja("🔘 Excel de clickers", `
     <p class="hint" style="margin-top:0">Conteo del <b>${esc(fechaBonita(inv.fecha) || inv.fecha || "—")}</b>:
-      ${inv.colores.length} colores, ${Object.keys(inv.letras.ninas).length} letras de niñas y ${Object.keys(inv.letras.ninos).length} de niños.</p>
+      ${inv.colores.length} colores${inv.letrasClicker?.combos?.length ? `, letras de clicker en ${inv.letrasClicker.combos.length} combinaciones` : `, ${Object.keys(inv.letras.ninas).length} letras de niñas y ${Object.keys(inv.letras.ninos).length} de niños`}.</p>
     ${r.avisos.length ? `<div class="fer-aviso">${r.avisos.map(a => `<p>⚠️ ${esc(a)}</p>`).join("")}
       ${r.repetidas.length ? `<p>Mientras tanto se queda el primer número.</p>` : ""}</div>` : ""}
     ${r.nuevos.length ? `<h4 class="fer-h4">Colores nuevos: ¿de qué tono son?</h4>
