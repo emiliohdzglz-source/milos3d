@@ -714,7 +714,9 @@
    "Verde": "#3fae5f",
    "Lila": "#b79cf5",
    "Morado": "#8a63cf",
-   "Azul": "#6ec3ee"
+   "Azul": "#6ec3ee",
+   "Rosa": "#f04d6a",
+   "Menta": "#7fd8c8"
   },
   "combos": [
    {
@@ -741,6 +743,31 @@
     "nombre": "Blanco/Azul",
     "fondo": "Blanco",
     "cara": "Azul"
+   },
+   {
+    "nombre": "Morado/Blanco",
+    "fondo": "Morado",
+    "cara": "Blanco"
+   },
+   {
+    "nombre": "Rosa/Blanco",
+    "fondo": "Rosa",
+    "cara": "Blanco"
+   },
+   {
+    "nombre": "Menta/Rosa",
+    "fondo": "Menta",
+    "cara": "Rosa"
+   },
+   {
+    "nombre": "Blanco/Rosa",
+    "fondo": "Blanco",
+    "cara": "Rosa"
+   },
+   {
+    "nombre": "Rosa/Menta",
+    "fondo": "Rosa",
+    "cara": "Menta"
    }
   ],
   "letras": {
@@ -749,189 +776,324 @@
     "Beige/Verde": 0,
     "Blanco/Lila": 0,
     "Blanco/Morado": 0,
-    "Blanco/Azul": 0
+    "Blanco/Azul": 0,
+    "Morado/Blanco": 0,
+    "Rosa/Blanco": 2,
+    "Menta/Rosa": 0,
+    "Blanco/Rosa": 23,
+    "Rosa/Menta": 0
    },
    "B": {
     "Blanco/Negro": 13,
     "Beige/Verde": 5,
     "Blanco/Lila": 6,
     "Blanco/Morado": 7,
-    "Blanco/Azul": 7
+    "Blanco/Azul": 7,
+    "Morado/Blanco": 8,
+    "Rosa/Blanco": 5,
+    "Menta/Rosa": 15,
+    "Blanco/Rosa": 10,
+    "Rosa/Menta": 8
    },
    "C": {
     "Blanco/Negro": 21,
     "Beige/Verde": 9,
     "Blanco/Lila": 11,
     "Blanco/Morado": 9,
-    "Blanco/Azul": 10
+    "Blanco/Azul": 10,
+    "Morado/Blanco": 8,
+    "Rosa/Blanco": 10,
+    "Menta/Rosa": 20,
+    "Blanco/Rosa": 18,
+    "Rosa/Menta": 11
    },
    "D": {
     "Blanco/Negro": 16,
     "Beige/Verde": 3,
     "Blanco/Lila": 7,
     "Blanco/Morado": 8,
-    "Blanco/Azul": 3
+    "Blanco/Azul": 3,
+    "Morado/Blanco": 7,
+    "Rosa/Blanco": 7,
+    "Menta/Rosa": 15,
+    "Blanco/Rosa": 13,
+    "Rosa/Menta": 7
    },
    "E": {
     "Blanco/Negro": 15,
     "Beige/Verde": 5,
     "Blanco/Lila": 5,
     "Blanco/Morado": 7,
-    "Blanco/Azul": 3
+    "Blanco/Azul": 3,
+    "Morado/Blanco": 8,
+    "Rosa/Blanco": 5,
+    "Menta/Rosa": 17,
+    "Blanco/Rosa": 16,
+    "Rosa/Menta": 8
    },
    "F": {
     "Blanco/Negro": 7,
     "Beige/Verde": 5,
     "Blanco/Lila": 4,
     "Blanco/Morado": 6,
-    "Blanco/Azul": 4
+    "Blanco/Azul": 4,
+    "Morado/Blanco": 3,
+    "Rosa/Blanco": 1,
+    "Menta/Rosa": 7,
+    "Blanco/Rosa": 6,
+    "Rosa/Menta": 6
    },
    "G": {
     "Blanco/Negro": 5,
     "Beige/Verde": 5,
     "Blanco/Lila": 5,
     "Blanco/Morado": 5,
-    "Blanco/Azul": 4
+    "Blanco/Azul": 4,
+    "Morado/Blanco": 3,
+    "Rosa/Blanco": 6,
+    "Menta/Rosa": 7,
+    "Blanco/Rosa": 11,
+    "Rosa/Menta": 5
    },
    "H": {
     "Blanco/Negro": 12,
     "Beige/Verde": 3,
     "Blanco/Lila": 0,
     "Blanco/Morado": 3,
-    "Blanco/Azul": 2
+    "Blanco/Azul": 2,
+    "Morado/Blanco": 3,
+    "Rosa/Blanco": 2,
+    "Menta/Rosa": 6,
+    "Blanco/Rosa": 18,
+    "Rosa/Menta": 3
    },
    "I": {
     "Blanco/Negro": 23,
     "Beige/Verde": 0,
     "Blanco/Lila": 0,
     "Blanco/Morado": 0,
-    "Blanco/Azul": 0
+    "Blanco/Azul": 0,
+    "Morado/Blanco": 0,
+    "Rosa/Blanco": 0,
+    "Menta/Rosa": 0,
+    "Blanco/Rosa": 27,
+    "Rosa/Menta": 0
    },
    "J": {
     "Blanco/Negro": 22,
     "Beige/Verde": 0,
     "Blanco/Lila": 0,
     "Blanco/Morado": 0,
-    "Blanco/Azul": 0
+    "Blanco/Azul": 0,
+    "Morado/Blanco": 2,
+    "Rosa/Blanco": 2,
+    "Menta/Rosa": 2,
+    "Blanco/Rosa": 21,
+    "Rosa/Menta": 1
    },
    "K": {
     "Blanco/Negro": 22,
     "Beige/Verde": 3,
     "Blanco/Lila": 2,
     "Blanco/Morado": 1,
-    "Blanco/Azul": 2
+    "Blanco/Azul": 2,
+    "Morado/Blanco": 3,
+    "Rosa/Blanco": 2,
+    "Menta/Rosa": 3,
+    "Blanco/Rosa": 13,
+    "Rosa/Menta": 2
    },
    "L": {
     "Blanco/Negro": 20,
     "Beige/Verde": 0,
     "Blanco/Lila": 0,
     "Blanco/Morado": 0,
-    "Blanco/Azul": 0
+    "Blanco/Azul": 0,
+    "Morado/Blanco": 2,
+    "Rosa/Blanco": 0,
+    "Menta/Rosa": 1,
+    "Blanco/Rosa": 20,
+    "Rosa/Menta": 0
    },
    "M": {
     "Blanco/Negro": 14,
     "Beige/Verde": 9,
     "Blanco/Lila": 9,
     "Blanco/Morado": 6,
-    "Blanco/Azul": 7
+    "Blanco/Azul": 7,
+    "Morado/Blanco": 1,
+    "Rosa/Blanco": 3,
+    "Menta/Rosa": 9,
+    "Blanco/Rosa": 12,
+    "Rosa/Menta": 8
    },
    "N": {
     "Blanco/Negro": 27,
     "Beige/Verde": 0,
     "Blanco/Lila": 0,
     "Blanco/Morado": 0,
-    "Blanco/Azul": 0
+    "Blanco/Azul": 0,
+    "Morado/Blanco": 0,
+    "Rosa/Blanco": 0,
+    "Menta/Rosa": 0,
+    "Blanco/Rosa": 19,
+    "Rosa/Menta": 0
    },
    "Ñ": {
     "Blanco/Negro": 0,
     "Beige/Verde": 0,
     "Blanco/Lila": 0,
     "Blanco/Morado": 0,
-    "Blanco/Azul": 0
+    "Blanco/Azul": 0,
+    "Morado/Blanco": 0,
+    "Rosa/Blanco": 0,
+    "Menta/Rosa": 0,
+    "Blanco/Rosa": 0,
+    "Rosa/Menta": 0
    },
    "O": {
     "Blanco/Negro": 18,
     "Beige/Verde": 0,
     "Blanco/Lila": 0,
     "Blanco/Morado": 0,
-    "Blanco/Azul": 0
+    "Blanco/Azul": 0,
+    "Morado/Blanco": 1,
+    "Rosa/Blanco": 2,
+    "Menta/Rosa": 4,
+    "Blanco/Rosa": 15,
+    "Rosa/Menta": 3
    },
    "P": {
     "Blanco/Negro": 18,
     "Beige/Verde": 4,
     "Blanco/Lila": 4,
     "Blanco/Morado": 5,
-    "Blanco/Azul": 4
+    "Blanco/Azul": 4,
+    "Morado/Blanco": 4,
+    "Rosa/Blanco": 4,
+    "Menta/Rosa": 6,
+    "Blanco/Rosa": 7,
+    "Rosa/Menta": 4
    },
    "Q": {
     "Blanco/Negro": 6,
     "Beige/Verde": 3,
     "Blanco/Lila": 3,
     "Blanco/Morado": 2,
-    "Blanco/Azul": 3
+    "Blanco/Azul": 3,
+    "Morado/Blanco": 4,
+    "Rosa/Blanco": 3,
+    "Menta/Rosa": 4,
+    "Blanco/Rosa": 9,
+    "Rosa/Menta": 3
    },
    "R": {
     "Blanco/Negro": 18,
     "Beige/Verde": 0,
     "Blanco/Lila": 0,
     "Blanco/Morado": 0,
-    "Blanco/Azul": 0
+    "Blanco/Azul": 0,
+    "Morado/Blanco": 0,
+    "Rosa/Blanco": 0,
+    "Menta/Rosa": 0,
+    "Blanco/Rosa": 18,
+    "Rosa/Menta": 0
    },
    "S": {
     "Blanco/Negro": 16,
     "Beige/Verde": 1,
     "Blanco/Lila": 2,
     "Blanco/Morado": 3,
-    "Blanco/Azul": 0
+    "Blanco/Azul": 0,
+    "Morado/Blanco": 4,
+    "Rosa/Blanco": 2,
+    "Menta/Rosa": 1,
+    "Blanco/Rosa": 11,
+    "Rosa/Menta": 6
    },
    "T": {
     "Blanco/Negro": 14,
     "Beige/Verde": 0,
     "Blanco/Lila": 0,
     "Blanco/Morado": 1,
-    "Blanco/Azul": 0
+    "Blanco/Azul": 0,
+    "Morado/Blanco": 0,
+    "Rosa/Blanco": 1,
+    "Menta/Rosa": 2,
+    "Blanco/Rosa": 8,
+    "Rosa/Menta": 3
    },
    "U": {
     "Blanco/Negro": 9,
     "Beige/Verde": 0,
     "Blanco/Lila": 0,
     "Blanco/Morado": 0,
-    "Blanco/Azul": 0
+    "Blanco/Azul": 0,
+    "Morado/Blanco": 0,
+    "Rosa/Blanco": 0,
+    "Menta/Rosa": 0,
+    "Blanco/Rosa": 19,
+    "Rosa/Menta": 0
    },
    "V": {
     "Blanco/Negro": 5,
     "Beige/Verde": 3,
     "Blanco/Lila": 3,
     "Blanco/Morado": 3,
-    "Blanco/Azul": 2
+    "Blanco/Azul": 2,
+    "Morado/Blanco": 2,
+    "Rosa/Blanco": 1,
+    "Menta/Rosa": 2,
+    "Blanco/Rosa": 3,
+    "Rosa/Menta": 1
    },
    "W": {
     "Blanco/Negro": 0,
     "Beige/Verde": 0,
     "Blanco/Lila": 0,
     "Blanco/Morado": 0,
-    "Blanco/Azul": 0
+    "Blanco/Azul": 0,
+    "Morado/Blanco": 0,
+    "Rosa/Blanco": 0,
+    "Menta/Rosa": 0,
+    "Blanco/Rosa": 0,
+    "Rosa/Menta": 0
    },
    "X": {
     "Blanco/Negro": 3,
     "Beige/Verde": 3,
     "Blanco/Lila": 3,
     "Blanco/Morado": 3,
-    "Blanco/Azul": 3
+    "Blanco/Azul": 3,
+    "Morado/Blanco": 3,
+    "Rosa/Blanco": 1,
+    "Menta/Rosa": 3,
+    "Blanco/Rosa": 6,
+    "Rosa/Menta": 3
    },
    "Y": {
     "Blanco/Negro": 4,
     "Beige/Verde": 3,
     "Blanco/Lila": 2,
     "Blanco/Morado": 2,
-    "Blanco/Azul": 3
+    "Blanco/Azul": 3,
+    "Morado/Blanco": 0,
+    "Rosa/Blanco": 0,
+    "Menta/Rosa": 0,
+    "Blanco/Rosa": 17,
+    "Rosa/Menta": 0
    },
    "Z": {
     "Blanco/Negro": 6,
     "Beige/Verde": 3,
     "Blanco/Lila": 3,
     "Blanco/Morado": 3,
-    "Blanco/Azul": 3
+    "Blanco/Azul": 3,
+    "Morado/Blanco": 3,
+    "Rosa/Blanco": 0,
+    "Menta/Rosa": 3,
+    "Blanco/Rosa": 4,
+    "Rosa/Menta": 0
    }
   }
  }
