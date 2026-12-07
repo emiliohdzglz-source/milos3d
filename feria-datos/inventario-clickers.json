@@ -59,11 +59,11 @@
    "Una pieza": 0
   },
   "Menta": {
-   "Inicio": 0,
+   "Inicio": 16,
    "Inicio sin llavero": 12,
-   "Medio": 0,
-   "Final": 0,
-   "Una pieza": 0
+   "Medio": 24,
+   "Final": 8,
+   "Una pieza": 8
   },
   "Baby blue": {
    "Inicio": 24,
@@ -137,33 +137,8 @@
   }
  },
  "letras": {
-  "ninas": {
-   "A": 9,
-   "E": 18,
-   "G": 12,
-   "I": 10,
-   "J": 12,
-   "K": 10,
-   "L": 8,
-   "N": 9,
-   "O": 12,
-   "R": 10,
-   "S": 8,
-   "T": 8,
-   "U": 14,
-   "X": 5,
-   "Y": 12
-  },
-  "ninos": {
-   "A": 0,
-   "I": 6,
-   "J": 12,
-   "L": 7,
-   "O": 10,
-   "R": 11,
-   "S": 14,
-   "T": 12
-  }
+  "ninas": {},
+  "ninos": {}
  },
  "letrasLlavero": {
   "colores": {
