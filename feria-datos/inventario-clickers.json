@@ -122,10 +122,10 @@
    "Una pieza": 0
   },
   "Naranja": {
-   "Inicio": 8,
+   "Inicio": 22,
    "Inicio sin llavero": 13,
-   "Medio": 17,
-   "Final": 0,
+   "Medio": 36,
+   "Final": 5,
    "Una pieza": 0
   },
   "Blanco": {
