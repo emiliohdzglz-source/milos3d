@@ -814,3 +814,5 @@ textarea { resize: vertical; line-height: 1.5; }
 .cj-botones { display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px; }
 .cj-term { margin-top: 12px; }
 .cj-term[hidden] { display: none; }
+.cj-term .mini, .cj-term .grow, .cj-term b, .cj-term small { white-space: normal; overflow: visible; }
+.cj-term .mini { flex-wrap: wrap; gap: 8px; }
