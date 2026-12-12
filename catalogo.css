@@ -390,3 +390,11 @@ h1, h2, h3, h4 { line-height: 1.12; letter-spacing: -0.02em; margin: 0; }
 /* El botón de pagar medía 43 px y la guía de Apple pide 44 para que el
    pulgar no falle. Es el toque que más importa de la tienda. */
 #cart-pagar { min-height: 48px; }
+
+/* La feria en línea: existencias y dónde se recoge */
+.product-badge.agotado { background: #8a8a8a; color: #fff; }
+.btn-add[disabled] { opacity: .45; cursor: not-allowed; }
+a.btn-add { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+.cart-entrega { border: 0; padding: 0; margin: 0 0 12px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+.cart-entrega legend { font-weight: 650; margin-bottom: 4px; padding: 0; }
+.cart-entrega label { display: flex; gap: 8px; align-items: center; cursor: pointer; }

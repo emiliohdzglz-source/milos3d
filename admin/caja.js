@@ -17,8 +17,8 @@ let cjRango = "hoy";
 let cjReloj = null;
 let cjVivo = null;        // { inv, cat, vendidos }
 
-const CJ_METODO = { terminal: "💳 Terminal", qr: "📱 QR", efectivo: "💵 Efectivo", transferencia: "🏦 Transferencia", declarado: "❓ Por confirmar", tarjeta: "💳 Tarjeta" };
-const CJ_PANTALLA = { armar: "Clickers", disenar: "Llaveros/suéter", catalogo: "Catálogo", logo: "Tu logo", cotizar: "Cotizar", caja: "Caja" };
+const CJ_METODO = { terminal: "💳 Terminal", qr: "📱 QR", efectivo: "💵 Efectivo", transferencia: "🏦 Transferencia", declarado: "❓ Por confirmar", tarjeta: "💳 Tarjeta", enlinea: "🌐 Pagado en línea" };
+const CJ_PANTALLA = { armar: "Clickers", disenar: "Llaveros/suéter", catalogo: "Catálogo", logo: "Tu logo", cotizar: "Cotizar", caja: "Caja", tienda: "Tienda en línea" };
 
 async function cjPedir(ruta, cuerpo) {
   if (!SECRETOS.ghToken) throw new Error("Abre el panel con tu código de 2 pasos para usar la caja.");

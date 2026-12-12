@@ -61,6 +61,11 @@ async function init() {
   } catch (e) {
     console.error("No se pudo cargar products.json", e);
   }
+  // Lo mismo que se vende en la feria, con lo que queda en este momento.
+  const feria = await productosDeLaFeria();
+  // si el catálogo de la feria ya trae su armador (p. ej. el llavero), no se repite
+  const yaEstan = new Set(feria.map(p => p.enlace).filter(Boolean));
+  PRODUCTOS = [...HECHOS_AL_MOMENTO.filter(h => !yaEstan.has(h.enlace)), ...feria, ...PRODUCTOS];
 
   /* El inventario de letras y figuras ya impresas. Es opcional a
      propósito: si el archivo todavía no existe, el configurador se
@@ -84,6 +89,77 @@ async function init() {
   setupLinks();
   restoreCart();
   updateCartUI();
+  // Vuelve de armar un clicker/llavero/suéter: el carrito abierto, listo para pagar.
+  if (location.hash === "#carrito") { toggleCart(true); history.replaceState(null, "", location.pathname); }
+  pintarEntrega();
+}
+
+/* ==========================================================
+   LA FERIA EN LÍNEA
+   ----------------------------------------------------------
+   La tienda ofrece exactamente lo que hay en el stand: el mismo
+   catálogo (feria-datos/catalogo.json), con las existencias de este
+   momento (lo publicado menos lo ya vendido en la Caja, en el stand
+   o aquí), y los mismos armadores de la feria para lo que se hace
+   al momento. Cada pago aprobado entra a la Caja y descuenta.
+   ========================================================== */
+const SERVICIO_PAGOS = "https://milos3d-pagos.emilio-hdz-glz.workers.dev";
+const fotoFeria = f => (!f ? "" : f.startsWith("/") ? f : "/feria/fotos/" + f);
+const armador = ruta => "/feria/" + ruta + (ruta.includes("?") ? "&" : "?") + "tienda=1";
+
+const HECHOS_AL_MOMENTO = [
+  { id: "feria-clicker", nombre: "Clicker con tu nombre", categoria: "Hechos al momento",
+    descripcion: "Elige base y letras en 3D y lo armamos al momento. $20 por letra, la base va incluida.",
+    imagen: "/feria/fotos/clicker-corazon.webp", tipo: "armar", enlace: armador("armar/"),
+    precios_lista: [{ nombre: "Por letra (con base)", precio: "$20" }], boton: "🔤 Armar mi clicker" },
+  { id: "feria-llavero", nombre: "Llavero de cordón con letras y charms", categoria: "Hechos al momento",
+    descripcion: "Escoge tu cordón, tus letras y tus charms en 3D.",
+    imagen: "/feria/fotos/llavero-cordon.webp", tipo: "armar", enlace: armador("disenar/?producto=llavero"),
+    precios_lista: [{ nombre: "Cordón", precio: "$20" }, { nombre: "Letra o charm", precio: "+$10" }], boton: "🎀 Armar mi llavero" }
+];
+
+async function productosDeLaFeria() {
+  let cat = null;
+  try {
+    const r = await fetch((CONFIG.pagos || SERVICIO_PAGOS).replace(/\/+$/, "") + "/tienda/existencias?archivo=catalogo.json", { cache: "no-store" });
+    if (r.ok) cat = await r.json();
+  } catch (e) { /* sin servicio: lo publicado */ }
+  if (!cat) {
+    try { cat = await (await fetch("feria-datos/catalogo.json?v=" + Date.now(), { cache: "no-store" })).json(); }
+    catch (e) { return []; }
+  }
+  return (cat.productos || []).filter(p => !p.oculto && p.nombre).map(p => ({
+    id: "f-" + p.id, feria: { id: p.id, hay: typeof p.hay === "number" ? p.hay : null, bajoPedido: !!p.bajoPedido },
+    nombre: p.nombre, categoria: p.categoria || "Otros", descripcion: p.notas || "",
+    imagen: fotoFeria(p.foto) || "img/logo.webp", precio: p.precio,
+    ...(p.enlace ? { tipo: "armar", enlace: armador(p.enlace), boton: "🎨 Diseñar el mío",
+                     precios_lista: p.precio ? [{ nombre: "Desde", precio: money(p.precio) }] : [] }
+      : p.precio == null ? { tipo: "cotizar", precios_lista: [], mensaje_wa: `¡Hola MILO'S 3D! Quiero: ${p.nombre}` } : {})
+  }));
+}
+
+/* Cuántas quedan de un producto de la feria (Infinity = sin conteo o se hace bajo pedido). */
+function quedan(p) {
+  if (!p?.feria || p.feria.hay == null || p.feria.bajoPedido) return Infinity;
+  return Math.max(0, p.feria.hay);
+}
+function enCarrito(p) {
+  return [...cart.values()].filter(i => i.producto.id === p.id).reduce((s, i) => s + i.qty, 0);
+}
+
+/* Dónde se entrega: en el stand de la feria o en el taller. */
+function pintarEntrega() {
+  const caja = $("#cart-pago");
+  if (!caja || $("#cart-entrega")) return;
+  const f = document.createElement("fieldset");
+  f.id = "cart-entrega"; f.className = "cart-entrega";
+  f.innerHTML = `<legend>¿Dónde lo recoges?</legend>
+    <label><input type="radio" name="entrega" value="stand" checked> En el stand de la feria</label>
+    <label><input type="radio" name="entrega" value="taller"> En el taller (te escribimos para la hora)</label>`;
+  caja.insertBefore(f, caja.firstChild);
+}
+function entregaElegida() {
+  return document.querySelector('input[name="entrega"]:checked')?.value === "taller" ? "taller" : "stand";
 }
 
 function money(n) {
@@ -196,7 +272,9 @@ function renderProducts() {
   grid.innerHTML = lista.map(p => `
     <article class="product-card reveal" data-tilt data-id="${p.id}">
       <div class="glare"></div>
-      ${p.badge ? `<div class="product-badge">${p.badge}</div>` : ""}
+      ${p.badge ? `<div class="product-badge">${p.badge}</div>`
+        : quedan(p) === 0 ? `<div class="product-badge agotado">Agotado</div>`
+        : quedan(p) <= 5 ? `<div class="product-badge">Quedan ${quedan(p)}</div>` : ""}
       <a class="product-img" href="${p.flyer || p.imagen}" target="_blank" rel="noopener" data-hover title="Ver imagen completa">
         <img src="${p.imagen}" alt="${p.nombre}" loading="lazy"
              onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'img-fallback',textContent:'🦖'}))">
@@ -227,7 +305,13 @@ function renderProducts() {
                 `<span class="stock-dot" title="${c.nombre}"><i style="background:${c.hex}"></i>${c.nombre}</span>`).join("")}
             </div>
           </div>` : ""}
-        ${p.tipo === "config" ? `
+        ${p.tipo === "armar" ? `
+          <div class="price-list">
+            ${(p.precios_lista || []).map(x => `<span class="price-item">${x.nombre} <strong>${x.precio}</strong></span>`).join("")}
+          </div>
+          <div class="product-foot">
+            <a class="btn-add btn-quote" data-hover href="${p.enlace}">${p.boton || "🎨 Diseñar"}</a>
+          </div>` : p.tipo === "config" ? `
           <div class="price-list">
             ${(p.precios_lista || []).map(x => `<span class="price-item">${x.nombre} <strong>${x.precio}</strong></span>`).join("")}
           </div>
@@ -242,7 +326,7 @@ function renderProducts() {
           </div>` : `
           <div class="product-foot">
             <div class="product-price" data-price>${money(p.paquetes?.length ? p.paquetes[0].precio : p.precio)} <small>${p.paquetes?.length ? "paquete" : "c/u"}</small></div>
-            <button class="btn-add" data-hover data-add="${p.id}">+ Agregar</button>
+            <button class="btn-add" data-hover data-add="${p.id}" ${quedan(p) === 0 ? "disabled" : ""}>${quedan(p) === 0 ? "Agotado" : "+ Agregar"}</button>
           </div>
           ${p.promo?.lleva > p.promo?.paga && p.precio > 0
             /* La etiqueta de la foto ya grita "3×2". Repetirlo aquí no
@@ -332,6 +416,7 @@ function cartKey(p, color, pack, nota) {
 }
 
 function itemPrice(i) {
+  if (i.libre) return i.libre.precio;
   if (i.custom) return i.custom.precio;
   return i.pack ? i.pack.precio : i.producto.precio;
 }
@@ -390,6 +475,7 @@ function notaPromo(detalles) {
 }
 
 function addToCart(p, color, pack, nota) {
+  if (enCarrito(p) >= quedan(p)) { showToast(quedan(p) ? `Solo quedan ${quedan(p)} de ${p.nombre}` : `${p.nombre} se agotó`); return; }
   const key = cartKey(p, color, pack, nota);
   const item = cart.get(key);
   if (item) item.qty++;
@@ -401,8 +487,8 @@ function addToCart(p, color, pack, nota) {
 
 function saveCart() {
   const data = [...cart.entries()].map(([key, i]) => ({
-    key, id: i.producto.id, color: i.color, pack: i.pack?.nombre || null,
-    nota: i.nota || null, custom: i.custom || null, qty: i.qty
+    key, id: i.libre ? "feria-libre" : i.producto.id, color: i.color, pack: i.pack?.nombre || null,
+    nota: i.nota || null, custom: i.custom || null, libre: i.libre || null, qty: i.qty
   }));
   localStorage.setItem("milos3d_cart", JSON.stringify(data));
 }
@@ -411,6 +497,10 @@ function restoreCart() {
   try {
     const data = JSON.parse(localStorage.getItem("milos3d_cart") || "[]");
     data.forEach(i => {
+      if (i.libre) {   // armado en el clicker / llavero / suéter de la feria
+        cart.set(i.key, { producto: { id: i.key, nombre: i.libre.nombre }, libre: i.libre, qty: i.qty || 1 });
+        return;
+      }
       const p = PRODUCTOS.find(x => x.id === i.id);
       if (!p) return;
       const pack = i.pack && p.paquetes ? p.paquetes.find(k => k.nombre === i.pack) : null;
@@ -435,6 +525,7 @@ function updateCartUI() {
           ${i.pack ? `<div class="cart-item-meta">📦 Paquete ${i.pack.nombre}</div>` : ""}
           ${i.nota ? `<div class="cart-item-meta">🎨 ${i.nota}</div>` : ""}
           ${i.custom ? `<div class="cart-item-meta">${customResumen(i.custom)}</div>` : ""}
+          ${i.libre ? `<div class="cart-item-meta">${(i.libre.lineas || []).slice(0, 4).join(" · ")}</div>` : ""}
           ${i.color ? `<div class="cart-item-meta"><span class="mini-dot" style="background:${i.color}"></span>${colorName(i.color)}</div>` : ""}
           <div class="cart-qty">
             <button data-hover data-dec>−</button>
@@ -449,7 +540,11 @@ function updateCartUI() {
 
     container.querySelectorAll(".cart-item").forEach(el => {
       const key = el.dataset.key;
-      el.querySelector("[data-inc]").addEventListener("click", () => { cart.get(key).qty++; saveCart(); updateCartUI(); });
+      el.querySelector("[data-inc]").addEventListener("click", () => {
+        const it = cart.get(key);
+        if (!it.libre && enCarrito(it.producto) >= quedan(it.producto)) { showToast(`Solo quedan ${quedan(it.producto)}`); return; }
+        it.qty++; saveCart(); updateCartUI();
+      });
       el.querySelector("[data-dec]").addEventListener("click", () => {
         const it = cart.get(key);
         it.qty--; if (it.qty <= 0) cart.delete(key);
@@ -486,6 +581,26 @@ function etiquetaItem(i) {
   return t.slice(0, 120);
 }
 
+/* Las piezas de inventario del pedido, con las mismas claves que usa la Caja de la feria. */
+function ventaParaCaja(items) {
+  const piezas = [], lineas = [];
+  items.forEach(i => {
+    lineas.push(`${i.qty}× ${etiquetaItem(i)} — ${money(itemPrice(i) * i.qty)}`);
+    if (i.libre) {
+      (i.libre.items || []).forEach(x => piezas.push({ ...x, n: (x.n || 1) * i.qty }));
+      (i.libre.lineas || []).forEach(l => lineas.push("   " + l));
+    } else if (i.producto.feria) {
+      piezas.push({ clave: "cat|" + i.producto.feria.id, n: i.qty, nombre: i.producto.nombre, precio: itemPrice(i) });
+    } else {
+      piezas.push({ clave: "tienda|" + i.producto.id, n: i.qty, nombre: etiquetaItem(i), precio: itemPrice(i) });
+    }
+  });
+  const entrega = entregaElegida();
+  lineas.push(entrega === "taller" ? "📍 Recoge en el taller" : "📍 Recoge en el stand de la feria");
+  const titulo = items.length === 1 ? etiquetaItem(items[0]) : `Pedido en línea (${items.reduce((s, i) => s + i.qty, 0)} piezas)`;
+  return { entrega, titulo, lineas, items: piezas };
+}
+
 async function pagarConTarjeta() {
   const { items, descuento, aPagar } = pedidoDelCarrito();
   if (!items.length) { showToast("Tu carrito está vacío"); return; }
@@ -509,7 +624,8 @@ async function pagarConTarjeta() {
         cliente: nombre,
         tel,
         descuento,
-        items: items.map(i => ({ n: etiquetaItem(i), q: i.qty, p: itemPrice(i) }))
+        items: items.map(i => ({ n: etiquetaItem(i), q: i.qty, p: itemPrice(i) })),
+        venta: ventaParaCaja(items)
       })
     });
     const d = await r.json().catch(() => ({}));
@@ -534,6 +650,7 @@ function checkout() {
     if (i.nota) msg += ` [Colores: ${i.nota}]`;
     if (i.color) msg += ` (${colorName(i.color)})`;
     msg += ` — ${money(itemPrice(i) * i.qty)}\n`;
+    if (i.libre) (i.libre.lineas || []).forEach(l => { msg += `   ${l}\n`; });
     if (i.custom) {
       const c = i.custom;
       if (c.letras.length) msg += `   🔤 Letras: ${c.letras.map(l => `${l.letra} (${l.color})`).join(" · ")}\n`;
@@ -547,7 +664,8 @@ function checkout() {
     msg += `\n🎉 Promo ${d.etiqueta} ${d.producto.nombre}: ${d.gratis} gratis (−${money(d.monto)})`;
   });
   msg += `\n*Total: ${money(total - descuento)}*\n\n`;
-  msg += "Mi nombre es: \nMi ciudad es: ";
+  msg += (entregaElegida() === "taller" ? "📍 Lo recojo en el taller\n" : "📍 Lo recojo en el stand de la feria\n");
+  msg += "Mi nombre es: ";
 
   window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
 }

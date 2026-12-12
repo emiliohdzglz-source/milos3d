@@ -11,7 +11,7 @@
 const MAX_VENTA = 20000, MAX_ITEMS = 200;
 const ID = /^[A-Za-z0-9-]{4,24}$/;
 const ESTADOS = new Set(["pendiente", "pagado", "cancelado"]);
-const METODOS = new Set(["terminal", "qr", "efectivo", "transferencia", "declarado", "tarjeta"]);
+const METODOS = new Set(["terminal", "qr", "efectivo", "transferencia", "declarado", "tarjeta", "enlinea"]);
 const texto = (v, n) => String(v ?? "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, n);
 const iso = v => { const d = new Date(String(v || "")); return isNaN(d) ? null : d.toISOString(); };
 const json = (data, status) => new Response(JSON.stringify(data), { status: status || 200, headers: { "Content-Type": "application/json; charset=utf-8" } });
@@ -120,6 +120,76 @@ export async function caja(request, url, env, { feria, panel }) {
     return json({ error: "La caja no pudo guardar eso. Intenta otra vez." }, 500);
   }
   return json({ error: "No encontrado" }, 404);
+}
+
+/* ---------- Tienda en línea = la misma feria ----------
+   milos3d.com vende lo mismo que el stand y del mismo inventario. Un pedido en línea entra a esta
+   misma libreta en cuanto Mercado Pago lo aprueba (no antes, para no llenar la Caja de carritos
+   abandonados) y desde ese momento se resta de las existencias de todas las pantallas. */
+export function limpiarVentaTienda(v) {
+  if (!v || typeof v !== "object") return null;
+  const items = leerItems(v.items);
+  return {
+    entrega: v.entrega === "taller" ? "taller" : "stand",
+    titulo: texto(v.titulo, 140) || "Pedido en línea",
+    lineas: Array.isArray(v.lineas) ? v.lineas.slice(0, 80).map(l => texto(l, 200)) : [],
+    items
+  };
+}
+
+export async function ventaTiendaPagada(env, folio, reg, pago) {
+  if (!env.CAJA || !reg?.venta) return;
+  const id = String(folio || "").slice(0, 24), v = reg.venta;
+  if (!ID.test(id)) return;
+  const ahora = new Date().toISOString();
+  const total = Math.round((Number(pago?.transaction_amount) || Number(reg.monto) || 0) * 100) / 100;
+  try {
+    const r = await env.CAJA.prepare(`INSERT OR IGNORE INTO ventas (id, folio, creado, origen, pantalla, titulo, lineas, total, metodo, estado, pagado, operacion, cobro, nota, bajo_pedido)
+        VALUES (?1, ?2, ?3, 'tienda', 'tienda', ?4, ?5, ?6, 'enlinea', 'pagado', ?7, ?8, ?9, ?10, 0)`)
+      .bind(id, id, reg.creado || ahora, v.titulo || "Pedido en línea", JSON.stringify(v.lineas || []), total, ahora,
+        pago?.id ? String(pago.id).slice(0, 40) : null, v.entrega === "taller" ? "recoger en taller" : "recoger en stand",
+        texto([reg.cliente, reg.tel].filter(Boolean).join(" · "), 300) || null).run();
+    const items = leerItems(v.items);
+    if (r.meta.changes && items.length) {
+      await env.CAJA.batch(items.map(x => env.CAJA.prepare("INSERT INTO venta_items (venta, clave, n, nombre, precio) VALUES (?1, ?2, ?3, ?4, ?5)")
+        .bind(id, x.clave, x.n, x.nombre, x.precio)));
+    }
+  } catch (e) { console.error("caja tienda", e); }
+}
+
+/* Existencias públicas para la tienda (y para la app de la feria abierta en un celular sin llave):
+   el archivo publicado menos lo vendido después de su conteo. No expone ventas, solo cuánto queda. */
+const ARCHIVOS_PUBLICOS = new Set(["catalogo.json", "inventario-clickers.json"]);
+function lugarEn(inv, clave) {
+  const [t, a, b] = clave.split("|");
+  const en = (o, k) => (o && typeof o === "object" && typeof o[k] === "number" ? [o, k] : null);
+  if (t === "cat") return en((inv.productos || []).find(x => x.id === a), "hay");
+  if (t === "base") return en(inv.bases?.[a], b);
+  if (t === "jg") return en(inv.letras?.[a], b);
+  if (t === "sim") return en(inv.simbolos, a);
+  if (t === "lc") return en(inv.letrasClicker?.letras?.[a], b);
+  if (t === "ll") return en(inv.letrasLlavero?.letras?.[a], b);
+  if (t === "charm") return en(inv.charms, a);
+  return null;
+}
+export async function existenciasPublicas(url, env) {
+  const archivo = url.searchParams.get("archivo") || "";
+  if (!ARCHIVOS_PUBLICOS.has(archivo)) return json({ error: "archivo inválido" }, 400);
+  const sitio = (env.SITIO || "https://www.milos3d.com").replace(/\/+$/, "");
+  const r = await fetch(`${sitio}/feria-datos/${archivo}?v=${Date.now()}`);
+  if (!r.ok) return json({ error: "sin datos" }, 502);
+  const inv = await r.json();
+  if (env.CAJA) {
+    const conteo = inv.conteo || {};
+    const lista = (await env.CAJA.prepare(`SELECT i.clave, i.n, v.pagado FROM venta_items i JOIN ventas v ON v.id = i.venta
+        WHERE v.estado = 'pagado' AND v.pagado > '2026-12-01T00:00:00Z'`).all()).results;
+    for (const x of lista) {
+      if (conteo[x.clave] && x.pagado <= conteo[x.clave]) continue;
+      const l = lugarEn(inv, x.clave); if (l) l[0][l[1]] = Math.max(0, l[0][l[1]] - x.n);
+    }
+  }
+  delete inv.conteo;
+  return new Response(JSON.stringify(inv), { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=10" } });
 }
 
 /* Lo llama el servicio cuando Mercado Pago confirma un cobro de la feria (terminal o QR).

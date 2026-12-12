@@ -41,7 +41,7 @@
  */
 
 import { ia, casaLaminador } from "./ia.js";
-import { caja, pagadoPorMercadoPago } from "./caja.js";
+import { caja, pagadoPorMercadoPago, limpiarVentaTienda, ventaTiendaPagada, existenciasPublicas } from "./caja.js";
 
 const MP = "https://api.mercadopago.com";
 const MAX_TOTAL = 200000;   // tope de seguridad, en pesos
@@ -189,7 +189,8 @@ async function crearPreferencia(request, env) {
     estado: "pendiente", monto: c.total, referencia,
     preferencia: data.id, creado: new Date().toISOString(),
     canal: c.canal, cliente: c.cliente, tel: c.tel, email: c.email,
-    items: c.items.map(i => ({ n: i.title, q: i.quantity, p: i.unit_price }))
+    items: c.items.map(i => ({ n: i.title, q: i.quantity, p: i.unit_price })),
+    ...(body.venta ? { venta: limpiarVentaTienda(body.venta) } : {})
   });
 
   return json({ url: data.init_point, referencia, total: c.total });
@@ -283,6 +284,11 @@ async function webhook(request, env) {
       fecha: p.date_approved || p.date_created,
       actualizado: new Date().toISOString()
     });
+    // pedido de la tienda en línea: entra a la Caja de la feria (y resta inventario) al aprobarse
+    if (p.status === "approved" && env.PAGOS) {
+      try { await ventaTiendaPagada(env, folio, JSON.parse((await env.PAGOS.get(`folio:${folio}`)) || "{}"), p); }
+      catch (e) { console.error("tienda→caja", e); }
+    }
   }
   return new Response("ok", { status: 200 });
 }
@@ -838,6 +844,11 @@ export default {
 
       if (url.pathname === "/panel/token" && request.method === "POST") {
         const r = await tokenDelPanel(request, env);
+        return new Response(r.body, { status: r.status, headers: { ...Object.fromEntries(r.headers), ...cabeceras } });
+      }
+
+      if (url.pathname === "/tienda/existencias" && request.method === "GET") {
+        const r = await existenciasPublicas(url, env);
         return new Response(r.body, { status: r.status, headers: { ...Object.fromEntries(r.headers), ...cabeceras } });
       }
 
