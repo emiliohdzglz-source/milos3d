@@ -836,3 +836,6 @@ textarea { resize: vertical; line-height: 1.5; }
 .cj-inv-tots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
 .cj-inv-t { background: #fff7d6; border-radius: 14px; padding: 10px 12px; }
 .cj-inv-t small { display: block; color: var(--apagado); } .cj-inv-t b { font-size: 26px; font-weight: 850; }
+#cj-n-hoja { min-width: 0; max-width: 100%; overflow-x: hidden; }
+#cj-n-carrito .mini { flex-wrap: nowrap; }
+#cj-n-carrito .mini .grow { white-space: normal; min-width: 0; overflow: visible; }
