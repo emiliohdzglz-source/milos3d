@@ -22,3 +22,9 @@ MP_TERMINAL = "NEWLAND_N950__N950NCD600218871"
 [[kv_namespaces]]
 binding = "PAGOS"
 id = "2cb7d0a82104490dbc44068dc8978458"
+
+# Caja de la feria: ventas, piezas vendidas (inventario en vivo) y egresos. Esquema en caja.sql.
+[[d1_databases]]
+binding = "CAJA"
+database_name = "milos3d-caja"
+database_id = "4843a662-e45a-4cfa-8500-d94e6a4f231c"

@@ -791,3 +791,22 @@ textarea { resize: vertical; line-height: 1.5; }
 
 /* inventario de la feria: lo que aún no se cuenta */
 .inv-sin { color: var(--apagado, #5c5a64); opacity: .7; }
+
+/* ---------- Caja de la feria (caja.js) ---------- */
+#view-caja .seg { margin-bottom: 14px; }
+.cj-venta { border-radius: 16px; padding: 12px 14px; margin-bottom: 10px; background: var(--sec-s); }
+.cj-pend { background: #fff6d6; box-shadow: inset 0 0 0 2px var(--amarillo); }
+.cj-v-arriba { display: flex; gap: 10px; align-items: baseline; }
+.cj-v-arriba span { flex: 1; font-weight: 650; }
+.cj-v-arriba strong { font-size: 20px; font-variant-numeric: tabular-nums; }
+.cj-venta small { display: block; color: var(--apagado); margin: 2px 0 8px; }
+.cj-acciones { display: flex; flex-wrap: wrap; gap: 6px; }
+.cj-fila { width: 100%; text-align: left; font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+.cj-fila small { display: block; color: var(--apagado); font-weight: 500; }
+.cj-cancelada { opacity: .45; text-decoration: line-through; }
+.cj-menos { color: var(--mal); }
+.cj-total-n { display: flex; justify-content: space-between; align-items: baseline; margin: 10px 0; }
+.cj-total-n strong { font-size: 30px; font-weight: 850; font-variant-numeric: tabular-nums; }
+.cj-otro { margin-top: 8px; }
+.cj-otro summary { cursor: pointer; font-weight: 650; padding: 6px 0; }
+.cj-otro .row2 { display: grid; grid-template-columns: 1fr 110px; gap: 8px; margin: 8px 0; }

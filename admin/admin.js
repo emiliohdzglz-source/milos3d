@@ -491,6 +491,7 @@ function irA(v) {
   if (v === "ajustes") pintarAjustes();
   if (v === "feria") feriaAbrir();   // feria.js
   if (v === "estudio") estudioAbrir();   // estudio.js
+  if (v === "caja") cajaAbrir();         // caja.js
 }
 
 /* ==========================================================

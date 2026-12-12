@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="admin.css?v=20261206c">
+<link rel="stylesheet" href="admin.css?v=20261212a">
 </head>
 <body>
 
@@ -474,6 +474,52 @@ Bambu, PLA Basic, Yellow, 0.4"></textarea>
       </div>
     </section>
 
+    <!-- ---------- CAJA DE LA FERIA · lo maneja caja.js ---------- -->
+    <section class="view" id="view-caja" hidden>
+      <div class="view-head">
+        <h2 class="view-title">Caja</h2>
+        <button class="btn btn-mini btn-ghost" id="cj-traer">🔄</button>
+      </div>
+      <div class="seg" id="cj-rango">
+        <button class="seg-btn active" data-r="hoy">Hoy</button>
+        <button class="seg-btn" data-r="ayer">Ayer</button>
+        <button class="seg-btn" data-r="feria">Toda la feria</button>
+      </div>
+      <p class="fer-aviso" id="cj-error" hidden></p>
+      <div class="totals" id="cj-totales"></div>
+      <button class="btn btn-primary btn-block" id="cj-nueva">➕ Cobrar venta</button>
+
+      <div class="card" style="margin-top:14px">
+        <h3 class="card-title">⏳ Esperando pago <span id="cj-pend-n"></span></h3>
+        <div id="cj-pendientes"></div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">💰 Cómo se cobró</h3>
+        <div id="cj-metodos" class="list-mini"></div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">🧾 Ventas</h3>
+        <div id="cj-lista" class="list-mini"></div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">➖ Gastos y entradas</h3>
+        <div class="cj-acciones" style="margin-bottom:10px">
+          <button class="btn btn-mini btn-ghost" id="cj-gasto">➖ Anotar gasto</button>
+          <button class="btn btn-mini btn-ghost" id="cj-entrada">➕ Entrada (fondo, cambio)</button>
+        </div>
+        <div id="cj-gastos" class="list-mini"></div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">📦 Inventario en vivo</h3>
+        <div id="cj-inv"><p class="hint">Cargando…</p></div>
+      </div>
+      <p class="hint" id="cj-act" style="text-align:center"></p>
+    </section>
+
     <!-- ---------- FERIA (milos3d.com/feria) · lo maneja feria.js ---------- -->
     <section class="view" id="view-feria" hidden>
       <div class="view-head">
@@ -860,6 +906,7 @@ Bambu, PLA Basic, Yellow, 0.4"></textarea>
     <button class="tab tab-crear" data-accion="crear" aria-label="Crear"><span class="crear-bola"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span class="lbl">Crear</span></button>
     <button class="tab solo-ancho" data-view="cotiza"><svg class="ico" viewBox="0 0 24 24"><path d="M7 3h10v18l-2.5-1.5L12 21l-2.5-1.5L7 21z"/><path d="M10 8h4M10 12h4"/></svg><span class="lbl">Cotizaciones</span></button>
     <button class="tab solo-ancho" data-view="catalogo"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span class="lbl">Catálogo</span></button>
+    <button class="tab" data-view="caja"><svg class="ico" viewBox="0 0 24 24"><path d="M6 3h12v18l-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3L6 21z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span class="lbl">Caja</span></button>
     <button class="tab" data-view="feria"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l3 5h-2l3 5h-2l3 5H7l3-5H8l3-5H9z"/><path d="M12 18v3"/></svg><span class="lbl">Feria</span></button>
     <button class="tab solo-ancho" data-view="estudio"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span class="lbl">Estudio</span></button>
     <button class="tab solo-ancho" data-view="inventario"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="2"/><path d="M5 9v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"/><path d="M10 13h4"/></svg><span class="lbl">Inventario</span></button>
@@ -884,10 +931,11 @@ Bambu, PLA Basic, Yellow, 0.4"></textarea>
 <div class="busy" id="busy" hidden><div class="spinner"></div><span id="busy-msg"></span></div>
 
 <script src="seguridad.js"></script>
-<script src="admin.js?v=20261206a"></script>
+<script src="admin.js?v=20261212a"></script>
 <script src="xlsx.js?v=20261206c"></script>
-<script src="feria.js?v=20261206c"></script>
+<script src="feria.js?v=20261212a"></script>
 <script src="estudio.js?v=20261206b"></script>
-<script src="panel.js?v=20261206a"></script>
+<script src="caja.js?v=20261212a"></script>
+<script src="panel.js?v=20261212a"></script>
 </body>
 </html>

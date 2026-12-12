@@ -32,6 +32,7 @@
  *   GET  /taller/trabajos       el panel consulta la cola y el estado de las máquinas
  *   GET  /ventas                lo que se vendió solo desde la tienda
  *   /feria/…                    cobros de la feria (terminal Point y QR), con la llave FERIA_CLAVE
+ *   /caja/…                     libreta de ventas, inventario vendido y egresos de la feria — ver caja.js
  *   /ia/…                       estudio IA (ChatGPT, Higgsfield, Tripo) y cotizador con laminador — ver ia.js
  *   /taller/laminar/…           la Mac de la casa recoge y lamina (taller/laminador.js)
  *
@@ -40,6 +41,7 @@
  */
 
 import { ia, casaLaminador } from "./ia.js";
+import { caja, pagadoPorMercadoPago } from "./caja.js";
 
 const MP = "https://api.mercadopago.com";
 const MAX_TOTAL = 200000;   // tope de seguridad, en pesos
@@ -614,6 +616,8 @@ function feriaOk(request, env) {
   const k = request.headers.get("X-Feria-Clave") || "";
   return !!env.FERIA_CLAVE && igualesEnTiempoFijo(k, env.FERIA_CLAVE);
 }
+/* el panel ya abierto con 2 pasos (manda el token de GitHub que recibió) */
+const panelAbierto = (request, env) => !!env.GH_TOKEN && igualesEnTiempoFijo(request.headers.get("X-Panel-Token") || "", env.GH_TOKEN);
 const mpH = (env, extra) => ({ "Authorization": `Bearer ${env.MP_ACCESS_TOKEN}`, "Content-Type": "application/json", ...(extra || {}) });
 const folioFeria = f => String(f || "").replace(/[^A-Za-z0-9-]/g, "").slice(0, 20);
 const refFeria = folio => `feria-${folio}-${crypto.randomUUID().slice(0, 8)}`;
@@ -622,7 +626,9 @@ async function guardarFeria(env, ref, datos) {
   if (!env.PAGOS) return;
   try {
     const previo = JSON.parse((await env.PAGOS.get(`feria:${ref}`)) || "{}");
-    await env.PAGOS.put(`feria:${ref}`, JSON.stringify({ ...previo, ...datos }), { expirationTtl: 60 * 60 * 24 * 120 });
+    const junto = { ...previo, ...datos };
+    await env.PAGOS.put(`feria:${ref}`, JSON.stringify(junto), { expirationTtl: 60 * 60 * 24 * 120 });
+    await pagadoPorMercadoPago(env, ref, junto);   // la caja (caja.js) la da por pagada sola
   } catch (e) { console.error("KV feria", e); }
 }
 
@@ -760,7 +766,7 @@ async function feriaPagos(url, env) {
 
 async function feria(request, url, env) {
   if (!env.MP_ACCESS_TOKEN) return json({ error: "Mercado Pago no está configurado." }, 503);
-  if (!feriaOk(request, env)) return json({ error: "Esta pantalla no tiene la llave del kiosco." }, 401);
+  if (!feriaOk(request, env) && !panelAbierto(request, env)) return json({ error: "Esta pantalla no tiene la llave del kiosco." }, 401);
   const ruta = url.pathname.slice(7), m = request.method;
   if (ruta === "terminal" && m === "POST") return feriaTerminal(request, env);
   if (ruta === "terminal/estado" && m === "GET") return feriaTerminalEstado(url, env);
@@ -793,9 +799,14 @@ export default {
           historial: !!env.PAGOS,
           panel: !!env.GH_TOKEN,
           taller: !!(env.TALLER_CLAVE && env.PAGOS),
-          feria: !!env.FERIA_CLAVE, terminal: env.MP_TERMINAL || null,
+          feria: !!env.FERIA_CLAVE, terminal: env.MP_TERMINAL || null, caja: !!env.CAJA,
           ...estado2FA(env)
         }, 200, cabeceras);
+      }
+
+      if (url.pathname.startsWith("/caja/")) {
+        const r = await caja(request, url, env, { feria: feriaOk(request, env), panel: panelAbierto(request, env) });
+        return new Response(r.body, { status: r.status, headers: { ...Object.fromEntries(r.headers), ...cabeceras } });
       }
 
       if (url.pathname.startsWith("/feria/")) {

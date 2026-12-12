@@ -5,7 +5,7 @@
 
 const SECCIONES = {
   inicio: "Inicio", nuevo: "Producto nuevo", catalogo: "Catálogo", cotiza: "Cotizaciones",
-  inventario: "Inventario", pedidos: "Pedidos", feria: "Feria", estudio: "Estudio", ajustes: "Ajustes"
+  inventario: "Inventario", pedidos: "Pedidos", feria: "Feria", caja: "Caja", estudio: "Estudio", ajustes: "Ajustes"
 };
 const FERIA_INICIO = "2026-12-11", FERIA_FIN = "2026-12-18";
 

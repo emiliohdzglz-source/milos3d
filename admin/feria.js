@@ -36,6 +36,28 @@ const ferHoy = () => {
 const ferPrecio = (n) => n == null ? "sin precio" : money(n);
 const ferHay = (n) => n == null ? "pregunta" : `${n}`;
 
+/* Sello de conteo (12-dic-2026): la caja resta de cada existencia lo vendido y pagado DESPUÉS de su último conteo.
+   Lo que cambia al publicar = recién contado → lleva la hora; lo demás conserva su sello.
+   Mismas claves que feria-fuente/scripts/conteo.py y la app (comun/caja.ts). */
+function ferClavesInv(inv) {
+  const r = {}, num = (n) => typeof n === "number";
+  if (!inv) return r;
+  (inv.productos || []).forEach(p => { if (num(p.hay)) r["cat|" + p.id] = p.hay; });
+  Object.entries(inv.bases || {}).forEach(([c, t]) => Object.entries(t || {}).forEach(([k, n]) => { if (num(n)) r[`base|${c}|${k}`] = n; }));
+  Object.entries(inv.letras || {}).forEach(([j, l]) => Object.entries(l || {}).forEach(([L, n]) => { if (num(n)) r[`jg|${j}|${L}`] = n; }));
+  Object.entries(inv.simbolos || {}).forEach(([k, n]) => { if (num(n)) r["sim|" + k] = n; });
+  [["lc", "letrasClicker"], ["ll", "letrasLlavero"]].forEach(([pre, h]) =>
+    Object.entries(inv[h]?.letras || {}).forEach(([L, cs]) => Object.entries(cs || {}).forEach(([c, n]) => { if (num(n)) r[`${pre}|${L}|${c}`] = n; })));
+  Object.entries(inv.charms || {}).forEach(([k, n]) => { if (num(n)) r["charm|" + k] = n; });
+  return r;
+}
+function ferSellar(viejo, nuevo) {
+  const ahora = new Date().toISOString().replace(/\.\d+Z$/, "Z"), antes = ferClavesInv(viejo), despues = ferClavesInv(nuevo);
+  const previo = viejo?.conteo || {}, conteo = {};
+  Object.entries(despues).forEach(([k, n]) => { if (antes[k] !== n) conteo[k] = ahora; else if (previo[k]) conteo[k] = previo[k]; });
+  return { ...nuevo, conteo };
+}
+
 /* El orden de los campos es el mismo que escribe catalogo.py, para que el
    archivo publicado se lea igual venga de donde venga. */
 function ferNorm(p) {
@@ -696,7 +718,7 @@ async function ferPublicar() {
     // 2) Catálogo
     if (!ferIgual(FER.catalogo, FER.base.catalogo)) {
       busy("Publicando precios y productos…");
-      const pub = await ferEscribirJSON(FER_CAT, ferMezclarCatalogo, `Feria: catálogo (${quien})`);
+      const pub = await ferEscribirJSON(FER_CAT, (remoto) => ferSellar(remoto, ferMezclarCatalogo(remoto)), `Feria: catálogo (${quien})`);
       FER.base.catalogo = ferClon(pub); FER.catalogo = ferClon(pub);
       ferGuardar();
     }
@@ -705,7 +727,7 @@ async function ferPublicar() {
       busy("Publicando el inventario de clickers…");
       const mio = FER.inventario;
       const pub = await ferEscribirJSON(FER_INV, (remoto) =>
-        (remoto && "simbolos" in remoto) ? { ...mio, simbolos: remoto.simbolos } : mio,
+        ferSellar(remoto, (remoto && "simbolos" in remoto) ? { ...mio, simbolos: remoto.simbolos } : mio),
         `Feria: inventario de clickers (${quien})`);
       FER.base.inventario = ferClon(pub); FER.inventario = ferClon(pub);
     }
