@@ -41,6 +41,7 @@
  */
 
 import { ia, casaLaminador } from "./ia.js";
+import { celu } from "./celu.js";
 import { caja, pagadoPorMercadoPago, limpiarVentaTienda, ventaTiendaPagada, existenciasPublicas } from "./caja.js";
 
 const MP = "https://api.mercadopago.com";
@@ -827,6 +828,11 @@ export default {
           feria: !!env.FERIA_CLAVE, terminal: env.MP_TERMINAL || null, caja: !!env.CAJA,
           ...estado2FA(env)
         }, 200, cabeceras);
+      }
+
+      if (url.pathname.startsWith("/celu/")) {
+        const r = await celu(request, url, env, { feria: feriaOk(request, env) });
+        return new Response(r.body, { status: r.status, headers: { ...Object.fromEntries(r.headers), ...cabeceras } });
       }
 
       if (url.pathname.startsWith("/caja/")) {
