@@ -162,45 +162,93 @@ async function cjTerminal(id, total, titulo) {
   unbusy(); toast("La terminal no contestó. Revisa la venta en un momento.");
 }
 
-/* ---------- Cobrar una venta desde aquí ---------- */
+/* ---------- Cobrar una venta desde aquí ----------
+   Como en la feria: fotos del catálogo por categoría y, arriba, lo que se hace al momento con
+   precio fijo (regla de Emilio: clicker $20 por letra con base; llavero de cordón $20 + $10 por letra o charm). */
 let cjCarrito = [];
+const cjFoto = (f) => !f ? "" : f.startsWith("/") ? f : "/feria/fotos/" + f;
+const cjLetras = (t) => [...String(t || "").replace(/\s+/g, "")].length;
 async function cjNueva() {
   let cat = [];
   try { cat = ((await (await fetch("/feria-datos/catalogo.json?v=" + Date.now(), { cache: "no-store" })).json()).productos || []).filter(p => !p.oculto && p.precio != null); } catch { }
   cjCarrito = [];
+  let filtro = "Todo", mom = null, charms = 0;
+  const cats = ["Todo", ...new Set(cat.map(p => p.categoria).filter(Boolean))];
+  const precioMom = () => {
+    const n = cjLetras($("#cj-mom-nombre")?.value);
+    return mom === "clicker" ? { precio: 20 * n, det: `${n} letra${n === 1 ? "" : "s"} × $20` }
+      : { precio: n ? 20 + 10 * (n + charms) : 0, det: `$20 + ${n + charms} × $10` };
+  };
+  const pintaMom = () => {
+    $("#cj-mom-form").hidden = !mom;
+    $$("#cj-n-hoja [data-cj-mom]").forEach(b => b.classList.toggle("activo", b.dataset.cjMom === mom));
+    if (!mom) return;
+    $("#cj-mom-charms-fila").hidden = mom !== "llavero";
+    $("#cj-mom-charms").textContent = charms;
+    const { precio, det } = precioMom();
+    $("#cj-mom-precio").textContent = money(precio); $("#cj-mom-detalle").textContent = det;
+  };
   const pinta = () => {
     const busca = ($("#cj-n-busca")?.value || "").toLowerCase();
     const total = cjCarrito.reduce((s, x) => s + x.precio * x.n, 0);
     $("#cj-n-carrito").innerHTML = cjCarrito.length ? cjCarrito.map((x, i) => `
       <div class="mini"><span class="grow">${esc(x.nombre)}<small>${money(x.precio)} c/u</small></span>
         <button class="icon-btn" data-cj-menos="${i}">−</button><b>${x.n}</b><button class="icon-btn" data-cj-mas="${i}">+</button></div>`).join("")
-      : `<p class="hint">Toca los productos que se lleva.</p>`;
+      : `<p class="hint">Toca lo que se lleva.</p>`;
     $("#cj-n-total").textContent = money(total);
     $$("#sheet-foot [data-cj-cobrar]").forEach(b => b.disabled = !total);
-    $("#cj-n-productos").innerHTML = cat.filter(p => !busca || p.nombre.toLowerCase().includes(busca)).slice(0, 60).map(p =>
-      `<button class="mini cj-fila" data-cj-add="${esc(p.id)}"><span class="grow">${esc(p.nombre)}</span><b>${money(p.precio)}</b></button>`).join("");
+    $("#cj-n-cats").innerHTML = cats.map(c => `<button class="seg-btn ${c === filtro ? "active" : ""}" data-cj-cat="${esc(c)}">${esc(c)}</button>`).join("");
+    const lista = cat.filter(p => (filtro === "Todo" || p.categoria === filtro) && (!busca || p.nombre.toLowerCase().includes(busca)));
+    $("#cj-n-productos").innerHTML = lista.map(p => `<button class="cj-prod" data-cj-add="${esc(p.id)}">
+        <span class="cj-prod-foto">${p.foto ? `<img src="${esc(cjFoto(p.foto))}" loading="lazy" alt="">` : "🎁"}</span>
+        <span class="cj-prod-nom">${esc(p.nombre)}</span><b>${money(p.precio)}</b></button>`).join("")
+      || `<p class="hint">${cat.length ? "No hay productos con ese nombre." : "No se pudo leer el catálogo de la feria."}</p>`;
   };
   mostrarHoja("➕ Cobrar venta", `<div id="cj-n-hoja">
     <div id="cj-n-carrito" class="list-mini"></div>
     <div class="cj-total-n"><span>Total</span><strong id="cj-n-total">$0</strong></div>
+    <h4 class="fer-h4">Hechos al momento</h4>
+    <div class="cj-momento">
+      <button class="cj-mom" data-cj-mom="clicker"><span>🔤</span><b>Clicker con nombre</b><small>$20 por letra, con su base</small></button>
+      <button class="cj-mom" data-cj-mom="llavero"><span>🔑</span><b>Llavero de cordón</b><small>$20 + $10 por letra o charm</small></button>
+    </div>
+    <div id="cj-mom-form" class="cj-mom-form" hidden>
+      <input id="cj-mom-nombre" placeholder="Nombre (ej. SOFÍA)" autocomplete="off" autocapitalize="characters">
+      <div id="cj-mom-charms-fila" class="mini"><span class="grow">Charms</span>
+        <button class="icon-btn" data-cj-ch="-1">−</button><b id="cj-mom-charms">0</b><button class="icon-btn" data-cj-ch="1">+</button></div>
+      <div class="cj-total-n"><span id="cj-mom-detalle"></span><strong id="cj-mom-precio">$0</strong></div>
+      <button class="btn btn-primary btn-block" id="cj-mom-add">Agregar</button>
+    </div>
     <details class="cj-otro"><summary>Otro concepto (lo que no está en el catálogo)</summary>
-      <div class="row2"><input id="cj-o-txt" placeholder="Ej. clicker de 5 letras"><input id="cj-o-monto" type="number" inputmode="decimal" placeholder="$"></div>
+      <div class="row2"><input id="cj-o-txt" placeholder="Ej. pedido especial"><input id="cj-o-monto" type="number" inputmode="decimal" placeholder="$"></div>
       <button class="btn btn-ghost btn-block" id="cj-o-add">Agregar</button></details>
-    <input type="search" id="cj-n-busca" placeholder="🔎 Buscar producto…" autocomplete="off" style="margin-top:12px">
-    <div id="cj-n-productos" class="list-mini"></div></div>`,
+    <h4 class="fer-h4">Catálogo de la feria</h4>
+    <input type="search" id="cj-n-busca" placeholder="🔎 Buscar producto…" autocomplete="off">
+    <div class="seg cj-cats" id="cj-n-cats"></div>
+    <div id="cj-n-productos" class="cj-prods"></div></div>`,
     `<button class="btn btn-primary" data-cj-cobrar="efectivo">💵 Efectivo</button>
      <button class="btn btn-primary" data-cj-cobrar="transferencia">🏦 Transf.</button>
      <button class="btn btn-primary" data-cj-cobrar="terminal">💳 Terminal</button>`);
   pinta();
   $("#cj-n-busca").addEventListener("input", pinta);
+  $("#cj-mom-nombre").addEventListener("input", pintaMom);
   $("#cj-o-add").addEventListener("click", () => {
     const t = $("#cj-o-txt").value.trim(), m = Number($("#cj-o-monto").value);
     if (!t || !(m > 0)) return toast("Escribe qué es y cuánto");
     cjCarrito.push({ id: null, nombre: t, precio: m, n: 1 }); $("#cj-o-txt").value = $("#cj-o-monto").value = ""; pinta();
   });
+  $("#cj-mom-add").addEventListener("click", () => {
+    const nombre = $("#cj-mom-nombre").value.trim().toUpperCase(), { precio } = precioMom();
+    if (!nombre) return toast("Escribe el nombre");
+    cjCarrito.push({ id: null, nombre: mom === "clicker" ? `Clicker «${nombre}»` : `Llavero de cordón «${nombre}»${charms ? ` + ${charms} charm${charms > 1 ? "s" : ""}` : ""}`, precio, n: 1 });
+    $("#cj-mom-nombre").value = ""; charms = 0; mom = null; pintaMom(); pinta();
+  });
   $("#cj-n-hoja").addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
-    if (b.dataset.cjAdd) { const p = cat.find(x => x.id === b.dataset.cjAdd); const y = cjCarrito.find(x => x.id === p.id); y ? y.n++ : cjCarrito.push({ id: p.id, nombre: p.nombre, precio: p.precio, n: 1 }); pinta(); }
+    if (b.dataset.cjCat) { filtro = b.dataset.cjCat; pinta(); }
+    if (b.dataset.cjMom) { mom = mom === b.dataset.cjMom ? null : b.dataset.cjMom; charms = 0; pintaMom(); if (mom) $("#cj-mom-nombre").focus(); }
+    if (b.dataset.cjCh) { charms = Math.max(0, charms + Number(b.dataset.cjCh)); pintaMom(); }
+    if (b.dataset.cjAdd) { const p = cat.find(x => x.id === b.dataset.cjAdd); const y = cjCarrito.find(x => x.id === p.id); y ? y.n++ : cjCarrito.push({ id: p.id, nombre: p.nombre, precio: p.precio, n: 1 }); pinta(); toast(`+ ${p.nombre}`); }
     if (b.dataset.cjMas) { cjCarrito[+b.dataset.cjMas].n++; pinta(); }
     if (b.dataset.cjMenos) { const x = cjCarrito[+b.dataset.cjMenos]; if (--x.n <= 0) cjCarrito.splice(+b.dataset.cjMenos, 1); pinta(); }
   });
@@ -321,14 +369,45 @@ async function cjInventario(callado) {
       if (!sello || cuando > sello) vivo[clave] = Math.max(0, vivo[clave] - n);
     }
   }
+  /* lo vendido después del conteo de cada clave, para restarlo de lo publicado */
+  const resta = {};
+  for (const [clave, n, cuando] of vendidos) for (const f of [inv, cat]) {
+    if (!f || !cjLugar(f, clave)) continue;
+    const sello = f.conteo?.[clave]; if (!sello || cuando > sello) resta[clave] = (resta[clave] || 0) + n;
+  }
+  const v = (clave, n) => typeof n === "number" ? Math.max(0, n - (resta[clave] || 0)) : 0;
+  const sumaDe = (obj, clave) => Object.entries(obj || {}).reduce((s, [k, n]) => s + v(clave(k), n), 0);
+  const bases = Object.entries(inv?.bases || {}).map(([color, tipos]) => [color, sumaDe(tipos, t => `base|${color}|${t}`)]).sort((a, b) => b[1] - a[1]);
+  const totBases = bases.reduce((s, x) => s + x[1], 0);
+  const letrasDe = (fam, pre) => Object.entries(inv?.[fam]?.letras || {}).map(([L, combos]) => [L, sumaDe(combos, c => `${pre}|${L}|${c}`)]);
+  const lc = letrasDe("letrasClicker", "lc"), ll = letrasDe("letrasLlavero", "ll");
+  const charms = Object.entries(inv?.charms || {}).map(([id, n]) => [id, v(`charm|${id}`, n)]);
+  const contados = (cat?.productos || []).filter(p => !p.oculto && typeof p.hay === "number");
+  const agotadas = (l) => l.filter(x => !x[1]).map(x => x[0]);
   const vendidoHoy = Object.entries(hoy).sort((a, b) => b[1] - a[1]);
   const seAcaban = Object.entries(vivo).filter(([, n]) => n <= 2).sort((a, b) => a[1] - b[1]);
+  const tarjeta = (t, n, extra = "") => `<div class="cj-inv-t"><small>${t}</small><b>${n}</b>${extra}</div>`;
   caja.innerHTML = `
+    <h4 class="fer-h4">Lo que hay ahora</h4>
+    ${inv ? `<div class="cj-inv-tots">
+      ${tarjeta("Bases de clicker", totBases)}
+      ${tarjeta("Letras de clicker", lc.reduce((s, x) => s + x[1], 0))}
+      ${tarjeta("Letras de llavero", ll.reduce((s, x) => s + x[1], 0))}
+      ${tarjeta("Charms", charms.reduce((s, x) => s + x[1], 0))}
+    </div>
+    <details class="cj-otro"><summary>Bases por color</summary><div class="list-mini">${bases.map(([c, n]) => `<div class="mini"><span class="grow">${esc(c)}</span><b class="${n ? "" : "cj-menos"}">${n}</b></div>`).join("")}</div></details>
+    ${agotadas(lc).length ? `<p class="hint">Letras de clicker agotadas: <b>${agotadas(lc).join(" ")}</b></p>` : ""}
+    ${agotadas(ll).length ? `<p class="hint">Letras de llavero agotadas: <b>${agotadas(ll).join(" ")}</b></p>` : ""}
+    ${agotadas(charms).length ? `<p class="hint">Charms agotados: ${esc(agotadas(charms).join(", "))}</p>` : ""}`
+    : `<p class="hint">⚠️ No se pudo leer el inventario de clickers.</p>`}
+    ${contados.length
+      ? `<details class="cj-otro"><summary>Catálogo (${contados.length} productos contados)</summary><div class="list-mini">${contados.map(p => `<div class="mini"><span class="grow">${esc(p.nombre)}</span><b class="${v("cat|" + p.id, p.hay) ? "" : "cj-menos"}">${v("cat|" + p.id, p.hay)}</b></div>`).join("")}</div></details>`
+      : `<p class="hint">El catálogo (portallaves, adornos, etc.) todavía no tiene existencias: cuando las cuenten, pónganlas en el Excel y aquí aparecen.</p>`}
     <h4 class="fer-h4">Se vendió ${cjRango === "hoy" ? "hoy" : cjRango === "ayer" ? "ayer" : "en la feria"} (${vendidoHoy.reduce((s, x) => s + x[1], 0)} piezas)</h4>
     <div class="list-mini">${vendidoHoy.slice(0, 40).map(([k, n]) => `<div class="mini"><span class="grow">${esc(cjNombre(k))}${k in vivo ? `<small>quedan ${vivo[k]}</small>` : ""}</span><b>× ${n}</b></div>`).join("") || `<p class="hint">Nada todavía.</p>`}</div>
     ${seAcaban.length ? `<h4 class="fer-h4">⚠️ Se están acabando (de lo que se ha vendido)</h4>
       <div class="list-mini">${seAcaban.map(([k, n]) => `<div class="mini"><span class="grow">${esc(cjNombre(k))}</span><b class="${n ? "" : "cj-menos"}">${n ? `quedan ${n}` : "agotado"}</b></div>`).join("")}</div>` : ""}
-    <p class="hint">Las pantallas ya restan esto solas. Cuando resurtas o cuentes, cambia el número en el Excel (o aquí en Feria) con lo que hay en la mesa: desde ese momento cuenta de nuevo.</p>`;
+    <p class="hint">Las pantallas ya restan lo vendido solas. Cuando resurtan o cuenten, cambien el número en el Excel (o en Feria) con lo que hay en la mesa: desde ese momento cuenta de nuevo.</p>`;
 }
 
 /* ---------- Conexiones ---------- */
