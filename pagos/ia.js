@@ -276,7 +276,9 @@ async function tripoConvertir(request, env) {
   const formato = b.formato === "3MF" ? "3MF" : "STL";
   const d = await tripoDatos(await fetch(TRIPO + "/models/convert", {
     method: "POST", headers: tripoCab(env, { "Content-Type": "application/json" }),
-    body: JSON.stringify({ input: String(b.id || ""), format: formato, flatten_bottom: true, pivot_to_center_bottom: true, scale_factor: 1 })
+    body: JSON.stringify({ input: String(b.id || ""), format: formato, flatten_bottom: true, pivot_to_center_bottom: true, scale_factor: 1,
+      // sin tope, el STL de Tripo pasa de 24 MB y no cabe en la cola del laminador; 150 mil caras sobran para imprimir
+      face_limit: Math.min(500000, Math.max(5000, Math.round(Number(b.caras) || 150000))) })
   }), "Tripo (convertir)");
   return json({ id: d.task_id, formato });
 }

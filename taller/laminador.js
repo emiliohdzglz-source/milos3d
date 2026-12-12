@@ -379,8 +379,8 @@ async function laminarArchivo(nombre, buf, op = {}) {
 }
 
 /* ================= El servicio ================= */
-async function pedir(ruta, opciones = {}) {
-  const r = await fetch(cfg.servicio + ruta, { ...opciones, signal: AbortSignal.timeout(60000) });
+async function pedir(ruta, opciones = {}, espera = 60000) {
+  const r = await fetch(cfg.servicio + ruta, { ...opciones, signal: AbortSignal.timeout(espera) });
   if (!r.ok) {
     const j = await r.json().catch(() => ({}));
     throw new Error(j.error || `el servicio respondió ${r.status}`);
@@ -394,6 +394,7 @@ const reportar = (cuerpo) => pedir("/taller/laminar/reportar", {
 
 let ultimoLatido = 0;
 const vistos = new Set();    // un trabajo que tronó feo no se reintenta en bucle
+const intentos = new Map();  // id → veces que falló la bajada
 
 async function ronda() {
   const latido = Date.now() - ultimoLatido > 5 * 60 * 1000;
@@ -401,10 +402,20 @@ async function ronda() {
   if (latido) ultimoLatido = Date.now();
   const id = (cola || []).find(x => !vistos.has(x));
   if (!id) return;
+  // Bajar el archivo puede fallar por un corte de internet: se reintenta (hasta 4 veces) en vez de
+  // dejar el trabajo «pendiente» para siempre (la pantalla de la feria se quedaba esperando sin precio).
+  let r, t, buf;
+  try {
+    r = await pedir("/taller/laminar/archivo?" + q({ id }), {}, 180000);
+    t = JSON.parse(decodeURIComponent(r.headers.get("X-Trabajo") || "%7B%7D"));
+    buf = Buffer.from(await r.arrayBuffer());
+  } catch (e) {
+    const n = (intentos.get(id) || 0) + 1;
+    intentos.set(id, n);
+    if (n >= 4) { vistos.add(id); await reportar({ id, estado: "error", detalle: "No se pudo bajar el archivo: " + e.message }).catch(() => {}); }
+    throw e;
+  }
   vistos.add(id);
-  const r = await pedir("/taller/laminar/archivo?" + q({ id }));
-  const t = JSON.parse(decodeURIComponent(r.headers.get("X-Trabajo") || "%7B%7D"));
-  const buf = Buffer.from(await r.arrayBuffer());
   log(`laminando «${t.nombre}» (${(buf.length / 1024).toFixed(0)} KB)`);
   await reportar({ id, estado: "laminando" });
   try {
