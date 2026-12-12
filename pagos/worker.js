@@ -646,8 +646,9 @@ async function feriaTerminal(request, env) {
   const b = await request.json().catch(() => ({}));
   const c = leerCobroFeria(b);
   if (c.errores.length) return json({ error: c.errores.join(", ") }, 400);
-  const terminal = String(b?.terminal || env.MP_TERMINAL || "").trim();
-  if (!/^[A-Za-z0-9_]{6,80}$/.test(terminal)) return json({ error: "Esta pantalla no tiene terminal elegida." }, 400);
+  /* Solo la terminal de la feria (MP_TERMINAL, …8871). La …8714 es de Rocarosa y nunca se usa desde aquí. */
+  const terminal = String(env.MP_TERMINAL || "").trim();
+  if (!/^[A-Za-z0-9_]{6,80}$/.test(terminal)) return json({ error: "No hay terminal de la feria configurada." }, 400);
   const ref = refFeria(c.folio);
   const r = await fetch(`${MP}/v1/orders`, {
     method: "POST",
@@ -748,8 +749,9 @@ async function feriaTerminales(env) {
 
 async function feriaTerminalModo(request, env) {
   const b = await request.json().catch(() => ({}));
-  const id = String(b?.terminal || ""), modo = b?.modo === "STANDALONE" ? "STANDALONE" : "PDV";
-  if (!/^[A-Za-z0-9_]{6,80}$/.test(id)) return json({ error: "terminal inválida" }, 400);
+  const id = String(env.MP_TERMINAL || ""), modo = b?.modo === "STANDALONE" ? "STANDALONE" : "PDV";
+  if (b?.terminal && b.terminal !== id) return json({ error: "Solo se puede cambiar la terminal de la feria." }, 403);
+  if (!/^[A-Za-z0-9_]{6,80}$/.test(id)) return json({ error: "No hay terminal de la feria configurada." }, 400);
   const r = await fetch(`${MP}/terminals/v1/setup`, { method: "PATCH", headers: mpH(env), body: JSON.stringify({ terminals: [{ id, operating_mode: modo }] }) });
   const d = await r.json().catch(() => ({}));
   return json({ ok: r.ok, modo, detalle: r.ok ? "Reinicia la terminal para que tome el cambio." : JSON.stringify(d).slice(0, 200) }, r.ok ? 200 : 502);

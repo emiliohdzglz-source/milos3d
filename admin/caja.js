@@ -44,6 +44,7 @@ const cjHace = (iso) => { const m = Math.round((Date.now() - new Date(iso)) / 60
 async function cajaAbrir() {
   clearInterval(cjReloj);
   cjReloj = setInterval(() => { if (vistaActual === "caja" && !document.hidden) cjTraer(true); else clearInterval(cjReloj); }, 15000);
+  cjTermEstado();
   await cjTraer();
 }
 
@@ -226,6 +227,44 @@ async function cjCobrar(metodo) {
   toast(`✓ Venta ${money(total)} anotada`); cjTraer();
 }
 
+/* Cobro rápido: solo monto (y si quieres, qué es). Queda en la Caja como «otro». */
+function cjRapido() {
+  mostrarHoja("💳 Cobro rápido", `
+    <label>Monto<input id="cj-r-monto" type="number" inputmode="decimal" placeholder="$" style="font-size:28px"></label>
+    <label>¿Qué es? (opcional)<input id="cj-r-txt" placeholder="Ej. clicker, llavero, pedido especial"></label>`,
+    `<button class="btn btn-primary" data-cj-r="efectivo">💵 Efectivo</button>
+     <button class="btn btn-primary" data-cj-r="transferencia">🏦 Transf.</button>
+     <button class="btn btn-primary" data-cj-r="terminal">💳 Terminal</button>`);
+  setTimeout(() => $("#cj-r-monto")?.focus(), 50);
+  $$("#sheet-foot [data-cj-r]").forEach(b => b.addEventListener("click", () => {
+    const m = Number($("#cj-r-monto").value), term = b.dataset.cjR === "terminal";
+    if (!(m >= (term ? 5 : 1))) return toast(term ? "La terminal cobra mínimo $5" : "Escribe el monto");
+    cjCarrito = [{ id: null, nombre: $("#cj-r-txt").value.trim() || "Cobro rápido", precio: m, n: 1 }];
+    cjCobrar(b.dataset.cjR);
+  }));
+}
+
+/* Modo de la terminal de la feria: Integrada (cobra lo que manda la app) o Normal (botón «Cobrar» en la terminal). */
+async function cjTermEstado() {
+  const c = $("#cj-term"); if (!c) return;
+  let modo = "?";
+  try { const d = await cjPedir("/feria/terminales"); modo = (d.terminales || []).find(t => t.id === d.omision)?.modo || "?"; }
+  catch { c.hidden = true; return; }
+  c.hidden = false;
+  const integrada = modo === "PDV";
+  c.innerHTML = `<div class="mini"><span class="grow"><b>Terminal …8871: ${integrada ? "🔗 Integrada" : "✋ Normal"}</b>
+    <small>${integrada ? "Cobra lo que mandan las pantallas y la Caja. En la terminal no sale «Cobrar»." : "Cobras escribiendo el monto en la terminal. Esos cobros NO se anotan solos en la Caja ni descuentan inventario."}</small></span>
+    <button class="btn btn-mini btn-ghost" id="cj-term-cambiar">Cambiar a ${integrada ? "normal" : "integrada"}</button></div>`;
+  $("#cj-term-cambiar").addEventListener("click", async () => {
+    const nuevo = integrada ? "STANDALONE" : "PDV";
+    if (!confirm(`¿Cambiar la terminal …8871 a modo ${integrada ? "NORMAL" : "INTEGRADA"}?\n\nDespués hay que APAGARLA Y PRENDERLA para que tome el cambio.`)) return;
+    busy("Cambiando la terminal…");
+    try { await cjPedir("/feria/terminal/modo", { modo: nuevo }); unbusy(); alert("Listo. Ahora apaga y prende la terminal …8871."); }
+    catch (e) { unbusy(); toast(e.message); }
+    cjTermEstado();
+  });
+}
+
 /* ---------- Gastos ---------- */
 function cjGasto(tipo) {
   mostrarHoja(tipo === "egreso" ? "➖ Anotar gasto" : "➕ Anotar entrada de dinero", `
@@ -298,6 +337,7 @@ async function cjInventario(callado) {
   $("#cj-rango").addEventListener("click", (e) => { const b = e.target.closest("[data-r]"); if (!b) return; cjRango = b.dataset.r; cjTraer(); });
   $("#cj-traer").addEventListener("click", () => cjTraer());
   $("#cj-nueva").addEventListener("click", cjNueva);
+  $("#cj-rapido").addEventListener("click", cjRapido);
   $("#cj-gasto").addEventListener("click", () => cjGasto("egreso"));
   $("#cj-entrada").addEventListener("click", () => cjGasto("ingreso"));
   $("#view-caja").addEventListener("click", (e) => {
