@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-06",
+ "fecha": "2026-12-12",
  "productos": [
   {
    "id": "portallaves-puerta",
@@ -362,7 +362,8 @@
    "categoria": "Llaveros",
    "hay": null,
    "precio": 40,
-   "bajoPedido": false
+   "bajoPedido": false,
+   "foto": "/feria-datos/fotos/llavero-termo-1797095477106.jpg"
   },
   {
    "id": "estuchera-marcatextos",
@@ -542,5 +543,6 @@
    "notas": "Murciélago, manzana, dulce o zombi",
    "video": "/feria-datos/videos/dumpling-halloween.mp4"
   }
- ]
+ ],
+ "conteo": {}
 }
