@@ -12,6 +12,8 @@ compatibility_date = "2025-01-01"
 # Agrega "*localhost" al final si quieres probar en tu compu.
 ORIGENES = "https://milos3d.com,https://www.milos3d.com"
 SITIO = "https://www.milos3d.com"
+# Terminal Point de la feria (la …8871, en modo PDV). La …8714 es de Rocarosa: no se usa aquí.
+MP_TERMINAL = "NEWLAND_N950__N950NCD600218871"
 
 # Historial de cobros: permite el botón "¿ya pagó?" en el panel.
 # El espacio ya existe en la cuenta y el Worker publicado ya lo tiene
