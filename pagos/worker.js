@@ -790,8 +790,10 @@ async function feria(request, url, env) {
 
 /* ---------- Espejo del sitio (segunda dirección de la feria) ---------- */
 function esArchivoDelSitio(p) {
-  if (p === "/feria" || p === "/feria-datos") return true;
-  if (!(p.startsWith("/feria/") || p.startsWith("/feria-datos/") || p.startsWith("/icons/") || p.startsWith("/img/") || p === "/favicon.png" || p === "/manifest.webmanifest" || p === "/catalogo.html")) return false;
+  if (p === "/feria" || p === "/feria-datos" || p === "/admin") return true;
+  // la app de la feria y el panel (la Caja) con lo que cargan; archivos sueltos de la raíz (products.json, logo…)
+  const carpetas = ["/feria/", "/feria-datos/", "/admin/", "/icons/", "/img/", "/assets/", "/images/"];
+  if (!(carpetas.some(c => p.startsWith(c)) || /^\/[\w.-]+\.(json|html|png|webp|jpg|svg|ico|webmanifest)$/i.test(p))) return false;
   return p.endsWith("/") || /\.[a-z0-9]{2,12}$/i.test(p);
 }
 async function espejo(url) {
