@@ -18,7 +18,7 @@ let cjReloj = null;
 let cjVivo = null;        // { inv, cat, vendidos }
 
 const CJ_METODO = { terminal: "💳 Terminal", qr: "📱 QR", efectivo: "💵 Efectivo", transferencia: "🏦 Transferencia", declarado: "❓ Por confirmar", tarjeta: "💳 Tarjeta", enlinea: "🌐 Pagado en línea" };
-const CJ_PANTALLA = { armar: "Clickers", disenar: "Llaveros/suéter", catalogo: "Catálogo", logo: "Tu logo", cotizar: "Cotizar", caja: "Caja", tienda: "Tienda en línea" };
+const CJ_PANTALLA = { armar: "Clickers", disenar: "Llaveros/suéter", catalogo: "Catálogo", logo: "Tu logo", cotizar: "Cotizar", caja: "Caja", tienda: "Tienda en línea", varios: "Varias cosas (feria)" };
 
 async function cjPedir(ruta, cuerpo) {
   if (!SECRETOS.ghToken) throw new Error("Abre el panel con tu código de 2 pasos para usar la caja.");
@@ -197,11 +197,14 @@ async function cjNueva() {
       : `<p class="hint">Toca lo que se lleva.</p>`;
     $("#cj-n-total").textContent = money(total);
     $$("#sheet-foot [data-cj-cobrar]").forEach(b => b.disabled = !total);
+    // abajo, junto a los botones de cobrar: siempre a la vista cuántas piezas y cuánto va
+    const piezas = cjCarrito.reduce((s, x) => s + x.n, 0), pie = $("#cj-pie");
+    if (pie) pie.innerHTML = piezas ? `<span>🧾 <b>${piezas}</b> pieza${piezas === 1 ? "" : "s"} en esta venta</span><strong>${money(total)}</strong>` : `<span>Toca un producto para agregarlo</span>`;
     $("#cj-n-cats").innerHTML = cats.map(c => `<button class="seg-btn ${c === filtro ? "active" : ""}" data-cj-cat="${esc(c)}">${esc(c)}</button>`).join("");
     const lista = cat.filter(p => (filtro === "Todo" || p.categoria === filtro) && (!busca || p.nombre.toLowerCase().includes(busca)));
-    $("#cj-n-productos").innerHTML = lista.map(p => `<button class="cj-prod" data-cj-add="${esc(p.id)}">
-        <span class="cj-prod-foto">${p.foto ? `<img src="${esc(cjFoto(p.foto))}" loading="lazy" alt="">` : "🎁"}</span>
-        <span class="cj-prod-nom">${esc(p.nombre)}</span><b>${money(p.precio)}</b></button>`).join("")
+    $("#cj-n-productos").innerHTML = lista.map(p => { const n = cjCarrito.find(x => x.id === p.id)?.n || 0; return `<button class="cj-prod ${n ? "en" : ""}" data-cj-add="${esc(p.id)}">
+        <span class="cj-prod-foto">${p.foto ? `<img src="${esc(cjFoto(p.foto))}" loading="lazy" alt="">` : "🎁"}${n ? `<i class="cj-prod-n">×${n}</i>` : ""}</span>
+        <span class="cj-prod-nom">${esc(p.nombre)}</span><b>${money(p.precio)}</b>${n ? `<span class="cj-prod-quita" data-cj-quita="${esc(p.id)}">− quitar uno</span>` : ""}</button>`; }).join("")
       || `<p class="hint">${cat.length ? "No hay productos con ese nombre." : "No se pudo leer el catálogo de la feria."}</p>`;
   };
   mostrarHoja("➕ Cobrar venta", `<div id="cj-n-hoja">
@@ -226,34 +229,41 @@ async function cjNueva() {
     <input type="search" id="cj-n-busca" placeholder="🔎 Buscar producto…" autocomplete="off">
     <div class="seg cj-cats" id="cj-n-cats"></div>
     <div id="cj-n-productos" class="cj-prods"></div></div>`,
-    `<button class="btn btn-primary" data-cj-cobrar="efectivo">💵 Efectivo</button>
+    `<div class="cj-pie" id="cj-pie"></div>
+     <button class="btn btn-primary" data-cj-cobrar="efectivo">💵 Efectivo</button>
      <button class="btn btn-primary" data-cj-cobrar="transferencia">🏦 Transf.</button>
      <button class="btn btn-primary" data-cj-cobrar="terminal">💳 Terminal</button>`);
+  $("#sheet-foot").style.flexWrap = "wrap";
   pinta();
   $("#cj-n-busca").addEventListener("input", pinta);
   $("#cj-mom-nombre").addEventListener("input", pintaMom);
   $("#cj-o-add").addEventListener("click", () => {
     const t = $("#cj-o-txt").value.trim(), m = Number($("#cj-o-monto").value);
     if (!t || !(m > 0)) return toast("Escribe qué es y cuánto");
-    cjCarrito.push({ id: null, nombre: t, precio: m, n: 1 }); $("#cj-o-txt").value = $("#cj-o-monto").value = ""; pinta();
+    cjCarrito.push({ id: null, nombre: t, precio: m, n: 1 }); $("#cj-o-txt").value = $("#cj-o-monto").value = ""; pinta(); cjLate();
   });
   $("#cj-mom-add").addEventListener("click", () => {
     const nombre = $("#cj-mom-nombre").value.trim().toUpperCase(), { precio } = precioMom();
     if (!nombre) return toast("Escribe el nombre");
     cjCarrito.push({ id: null, nombre: mom === "clicker" ? `Clicker «${nombre}»` : `Llavero de cordón «${nombre}»${charms ? ` + ${charms} charm${charms > 1 ? "s" : ""}` : ""}`, precio, n: 1 });
-    $("#cj-mom-nombre").value = ""; charms = 0; mom = null; pintaMom(); pinta();
+    $("#cj-mom-nombre").value = ""; charms = 0; mom = null; pintaMom(); pinta(); cjLate();
   });
   $("#cj-n-hoja").addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
     if (b.dataset.cjCat) { filtro = b.dataset.cjCat; pinta(); }
     if (b.dataset.cjMom) { mom = mom === b.dataset.cjMom ? null : b.dataset.cjMom; charms = 0; pintaMom(); if (mom) $("#cj-mom-nombre").focus(); }
     if (b.dataset.cjCh) { charms = Math.max(0, charms + Number(b.dataset.cjCh)); pintaMom(); }
-    if (b.dataset.cjAdd) { const p = cat.find(x => x.id === b.dataset.cjAdd); const y = cjCarrito.find(x => x.id === p.id); y ? y.n++ : cjCarrito.push({ id: p.id, nombre: p.nombre, precio: p.precio, n: 1 }); pinta(); toast(`+ ${p.nombre}`); }
+    const quita = e.target.closest("[data-cj-quita]");
+    if (quita) { const i = cjCarrito.findIndex(x => x.id === quita.dataset.cjQuita); if (i >= 0 && --cjCarrito[i].n <= 0) cjCarrito.splice(i, 1); pinta(); cjLate(); return; }
+    if (b.dataset.cjAdd) { const p = cat.find(x => x.id === b.dataset.cjAdd); const y = cjCarrito.find(x => x.id === p.id); y ? y.n++ : cjCarrito.push({ id: p.id, nombre: p.nombre, precio: p.precio, n: 1 }); pinta(); cjLate(); toast(`✓ ${p.nombre} — van ${cjCarrito.find(x => x.id === p.id).n}`); }
     if (b.dataset.cjMas) { cjCarrito[+b.dataset.cjMas].n++; pinta(); }
     if (b.dataset.cjMenos) { const x = cjCarrito[+b.dataset.cjMenos]; if (--x.n <= 0) cjCarrito.splice(+b.dataset.cjMenos, 1); pinta(); }
   });
   $$("#sheet-foot [data-cj-cobrar]").forEach(b => b.addEventListener("click", () => cjCobrar(b.dataset.cjCobrar)));
 }
+
+/* el total de abajo «brinca» para que se note que sí se agregó */
+function cjLate() { const p = $("#cj-pie"); if (!p) return; p.classList.remove("late"); void p.offsetWidth; p.classList.add("late"); navigator.vibrate?.(25); }
 
 async function cjCobrar(metodo) {
   const total = cjCarrito.reduce((s, x) => s + x.precio * x.n, 0); if (!total) return;

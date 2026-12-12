@@ -839,3 +839,15 @@ textarea { resize: vertical; line-height: 1.5; }
 #cj-n-hoja { min-width: 0; max-width: 100%; overflow-x: hidden; }
 #cj-n-carrito .mini { flex-wrap: nowrap; }
 #cj-n-carrito .mini .grow { white-space: normal; min-width: 0; overflow: visible; }
+
+/* Caja: cuántas piezas lleva cada producto y el total siempre a la vista */
+.cj-prod { position: relative; }
+.cj-prod.en { border: 3px solid #1d9b5c; }
+.cj-prod-foto { position: relative; }
+.cj-prod-n { position: absolute; top: 8px; right: 8px; min-width: 40px; height: 40px; padding: 0 8px; border-radius: 999px; background: #1d9b5c; color: #fff;
+  font-style: normal; font-weight: 800; font-size: 20px; display: grid; place-items: center; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+.cj-prod-quita { margin: 6px 10px 0; padding: 6px 0; border-radius: 10px; background: #fbe9e9; color: #b3261e; font-weight: 700; font-size: 13px; text-align: center; }
+.cj-pie { flex-basis: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border-radius: 14px; background: #fff8e1; font-size: 16px; }
+.cj-pie strong { font-size: 24px; }
+.cj-pie.late { animation: cj-late .45s cubic-bezier(.3,1.6,.5,1); }
+@keyframes cj-late { 40% { transform: scale(1.05); background: #d9f5e5; } }
