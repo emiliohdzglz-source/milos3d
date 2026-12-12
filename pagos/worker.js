@@ -788,6 +788,21 @@ async function feria(request, url, env) {
   return json({ error: "no encontrado" }, 404);
 }
 
+/* ---------- Espejo del sitio (segunda dirección de la feria) ---------- */
+function esArchivoDelSitio(p) {
+  if (p === "/feria" || p === "/feria-datos") return true;
+  if (!(p.startsWith("/feria/") || p.startsWith("/feria-datos/") || p.startsWith("/icons/") || p.startsWith("/img/") || p === "/favicon.png" || p === "/manifest.webmanifest" || p === "/catalogo.html")) return false;
+  return p.endsWith("/") || /\.[a-z0-9]{2,12}$/i.test(p);
+}
+async function espejo(url) {
+  const r = await fetch("https://milos3d.com" + url.pathname + url.search, { redirect: "manual", cf: { cacheTtl: 30 } });
+  const h = new Headers(r.headers);
+  const loc = h.get("location");
+  if (loc) h.set("location", loc.replace(/^https?:\/\/(www\.)?milos3d\.com/, url.origin));
+  h.delete("content-security-policy");
+  return new Response(r.body, { status: r.status, headers: h });
+}
+
 /* ---------- Router ---------- */
 export default {
   async fetch(request, env) {
@@ -816,6 +831,10 @@ export default {
         const r = await caja(request, url, env, { feria: feriaOk(request, env), panel: panelAbierto(request, env) });
         return new Response(r.body, { status: r.status, headers: { ...Object.fromEntries(r.headers), ...cabeceras } });
       }
+
+      // Segunda dirección de la app de la feria (por si una red no deja pasar milos3d.com):
+      // la misma app servida desde aquí. Las rutas de cobro /feria/<ruta> no terminan en "/" ni llevan extensión.
+      if (request.method === "GET" && esArchivoDelSitio(url.pathname)) return await espejo(url);
 
       if (url.pathname.startsWith("/feria/")) {
         const r = await feria(request, url, env);
