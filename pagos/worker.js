@@ -664,7 +664,7 @@ async function feriaTerminal(request, env) {
       type: "point", external_reference: ref, expiration_time: "PT10M",
       description: `MILO'S 3D feria ${c.folio}`.slice(0, 150),
       transactions: { payments: [{ amount: c.total.toFixed(2) }] },
-      config: { point: { terminal_id: terminal, print_on_terminal: "no_ticket" } }
+      config: { point: { terminal_id: terminal, print_on_terminal: "seller_ticket" } }
     })
   });
   const d = await r.json().catch(() => ({}));
