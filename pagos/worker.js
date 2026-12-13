@@ -42,6 +42,7 @@
 
 import { ia, casaLaminador } from "./ia.js";
 import { celu } from "./celu.js";
+import { registros } from "./registros.js";
 import { caja, pagadoPorMercadoPago, limpiarVentaTienda, ventaTiendaPagada, existenciasPublicas } from "./caja.js";
 
 const MP = "https://api.mercadopago.com";
@@ -832,6 +833,11 @@ export default {
 
       if (url.pathname.startsWith("/celu/")) {
         const r = await celu(request, url, env, { feria: feriaOk(request, env) });
+        return new Response(r.body, { status: r.status, headers: { ...Object.fromEntries(r.headers), ...cabeceras } });
+      }
+
+      if (url.pathname === "/registros") {
+        const r = await registros(request, url, env, { panel: panelAbierto(request, env) });
         return new Response(r.body, { status: r.status, headers: { ...Object.fromEntries(r.headers), ...cabeceras } });
       }
 

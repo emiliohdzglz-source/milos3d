@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="admin.css?v=20261212u">
+<link rel="stylesheet" href="admin.css?v=20261212v">
 </head>
 <body>
 
@@ -425,6 +425,7 @@ Bambu, PLA Basic, Yellow, 0.4"></textarea>
     <section class="view" id="view-pedidos" hidden>
       <h2 class="view-title">Pedidos</h2>
       <button class="btn btn-primary btn-block" id="btn-nuevo-ped">+ Nuevo pedido</button>
+      <p class="lb-estado" id="lb-estado"></p>
       <div class="seg" id="ped-filtro">
         <button class="seg-btn active" data-f="abiertos">Abiertos</button>
         <button class="seg-btn" data-f="recibido">Recibidos</button>
@@ -933,11 +934,13 @@ Bambu, PLA Basic, Yellow, 0.4"></textarea>
 <div class="busy" id="busy" hidden><div class="spinner"></div><span id="busy-msg"></span></div>
 
 <script src="seguridad.js"></script>
-<script src="admin.js?v=20261212a"></script>
+<script src="admin.js?v=20261212b"></script>
 <script src="xlsx.js?v=20261206c"></script>
 <script src="feria.js?v=20261212a"></script>
 <script src="estudio.js?v=20261206b"></script>
 <script src="caja.js?v=20261212u"></script>
+<script src="libreta.js?v=20261212a"></script>
+<script src="pedido-rapido.js?v=20261212a"></script>
 <script src="panel.js?v=20261212a"></script>
 </body>
 </html>

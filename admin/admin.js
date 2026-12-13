@@ -2839,7 +2839,7 @@ function renderPedidos() {
         <div class="item-name">${esc(p.cliente || "Sin nombre")} <span class="muted small">${p.folio}</span></div>
         <div class="item-meta"><span class="badge ${p.estado}">${NOMBRE_ESTADO[p.estado]}</span> ${esc(p.descripcion || "—")}</div>
         <div class="item-meta">
-          ${p.total ? `<span class="item-price">${money(p.total)}</span> · ` : ""}${cuando}
+          ${p.total ? `<span class="item-price">${money(p.total)}</span> · ` : ""}${num(p.pagado) >= num(p.total) && num(p.total) ? "pagado · " : num(p.pagado) ? `anticipo ${money(p.pagado)} · ` : ""}${cuando}
         </div>
       </div>
       <button class="icon-btn" data-ped="${p.id}">⋯</button>
@@ -3795,6 +3795,7 @@ function arrancar() {
   });
 
   $("#btn-nuevo-ped").addEventListener("click", () => {
+    if (window.pedidoRapido) return pedidoRapido();   // pedido-rapido.js: escoger producto y precio
     const p = nuevoPedido();
     renderPedidos();
     menuPedido(p.id);
