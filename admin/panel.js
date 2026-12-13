@@ -7,7 +7,7 @@ const SECCIONES = {
   inicio: "Inicio", nuevo: "Producto nuevo", catalogo: "Catálogo", cotiza: "Cotizaciones",
   inventario: "Inventario", pedidos: "Pedidos", feria: "Feria", caja: "Caja", estudio: "Estudio", ajustes: "Ajustes"
 };
-const FERIA_INICIO = "2026-12-11", FERIA_FIN = "2026-12-18";
+const FERIA_INICIO = "2026-12-12", FERIA_FIN = "2026-12-23";
 
 const ICONOS = {
   caja: '<path d="M4 7l8-4 8 4-8 4z"/><path d="M4 7v10l8 4 8-4V7"/><path d="M12 11v10"/>',
@@ -47,7 +47,7 @@ function diasFeria() {
   if (hoy > FERIA_FIN) return { num: "✓", tit: "Feria", det: "Ya terminó. Revisa lo vendido" };
   if (hoy >= FERIA_INICIO) {
     const dia = Math.round((fechaLocal(hoy) - fechaLocal(FERIA_INICIO)) / 86400000) + 1;
-    return { num: "Día " + dia, tit: "Feria en curso", det: "11 al 18 de diciembre" };
+    return { num: "Día " + dia, tit: "Feria en curso", det: "12 al 23 de diciembre" };
   }
   const faltan = Math.round((fechaLocal(FERIA_INICIO) - fechaLocal(hoy)) / 86400000);
   return { num: faltan, tit: faltan === 1 ? "día para la feria" : "días para la feria", det: "Precios, fotos y clickers" };

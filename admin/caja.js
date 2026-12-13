@@ -35,7 +35,7 @@ async function cjPedir(ruta, cuerpo) {
 function cjDesdeHasta() {
   const d = new Date(); d.setHours(0, 0, 0, 0);
   if (cjRango === "ayer") { const a = new Date(d); a.setDate(a.getDate() - 1); return [a, d]; }
-  if (cjRango === "feria") return [new Date(2026, 11, 11), new Date(2026, 11, 19)];
+  if (cjRango === "feria") return [new Date(2026, 11, 12), new Date(2026, 11, 24)];
   const m = new Date(d); m.setDate(m.getDate() + 1); return [d, m];
 }
 const cjHora = (iso) => iso ? new Date(iso).toLocaleTimeString("es-MX", { hour: "numeric", minute: "2-digit" }) : "";

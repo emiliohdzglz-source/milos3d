@@ -1,5 +1,5 @@
 /* ==========================================================
-   MILO'S 3D — 🎄 Feria (KRISTALL, 11–18 dic)
+   MILO'S 3D — 🎄 Feria (KRISTALL, 12–23 dic)
    ----------------------------------------------------------
    Lo que ve milos3d.com/feria vive en /feria-datos/:
      catalogo.json             precios, existencias, fotos
